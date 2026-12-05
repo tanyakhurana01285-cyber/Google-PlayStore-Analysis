@@ -1,0 +1,149 @@
+
+import streamlit as st
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import linkage
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+# Page settings
+st.set_page_config(
+    page_title="Google Play Store Analysis",
+    layout="wide"
+)
+
+# Load project files
+category_data = pd.read_csv(
+    "category_performance.csv", index_col=0
+)
+
+normalized_df = pd.read_csv(
+    "normalized_data.csv", index_col=0
+)
+
+top10_categories = pd.read_csv(
+    "top10_categories.csv"
+)["Category"].tolist()
+
+# Metrics
+metrics = [
+    "Weighted_Rating",
+    "Total_Reviews",
+    "Total_Installs",
+    "Average_Size"
+]
+
+# Calculate composite scores
+score_data = normalized_df[metrics].copy()
+score_data["Average_Size"] *= -1
+
+score_data["Composite_Score"] = (
+    score_data["Weighted_Rating"] * 0.35
+    + score_data["Total_Reviews"] * 0.25
+    + score_data["Total_Installs"] * 0.25
+    + score_data["Average_Size"] * 0.15
+)
+
+ranking = score_data.sort_values(
+    "Composite_Score", ascending=False
+)
+
+# Dashboard title
+st.title("Google Play Store App Performance Analysis")
+st.write("Interactive Clustered Heatmap Dashboard")
+
+st.divider()
+
+# Category ranking
+st.subheader("Category Performance Ranking")
+st.dataframe(ranking.round(2), use_container_width=True)
+
+# Top and bottom categories
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("Top 3 Categories")
+    st.dataframe(
+        ranking.head(3)[["Composite_Score"]].round(2)
+    )
+
+with col2:
+    st.subheader("Bottom 3 Categories")
+    st.dataframe(
+        ranking.tail(3)[["Composite_Score"]].round(2)
+    )
+
+st.divider()
+
+# Data selector
+st.subheader("Clustered Heatmap")
+
+choice = st.radio(
+    "Choose data type:",
+    ["Normalized Data", "Raw Data"],
+    horizontal=True
+)
+
+# Check Indian time
+now = datetime.now(ZoneInfo("Asia/Kolkata"))
+current_time = now.time()
+
+if current_time.hour >= 15 and current_time.hour < 17:
+
+    st.success("Heatmap is available.")
+
+    # Prepare normalized data for clustering
+    cluster_data = normalized_df.loc[
+        top10_categories, metrics
+    ].copy()
+
+    cluster_data["Average_Size"] *= -1
+
+    # Prepare selected display data
+    if choice == "Raw Data":
+        display_data = category_data.loc[
+            top10_categories, metrics
+        ].copy()
+    else:
+        display_data = cluster_data.copy()
+
+    # Hierarchical clustering
+    cluster_linkage = linkage(
+        cluster_data,
+        method="ward",
+        metric="euclidean"
+    )
+
+    # Create heatmap
+    graph = sns.clustermap(
+        display_data,
+        row_linkage=cluster_linkage,
+        col_cluster=False,
+        cmap="coolwarm",
+        annot=True,
+        fmt=".2f",
+        linewidths=0.5,
+        figsize=(12, 8)
+    )
+
+    graph.fig.suptitle(
+        "Google Play Store Clustered Performance Heatmap",
+        y=1.02
+    )
+
+    st.pyplot(graph.fig)
+    plt.close(graph.fig)
+
+else:
+    st.warning(
+        "The heatmap is available only between "
+        "3:00 PM and 5:00 PM IST."
+    )
+
+st.divider()
+
+st.caption(
+    "Note: Engagement Rate and Update Frequency "
+    "are unavailable in the original dataset."
+)
