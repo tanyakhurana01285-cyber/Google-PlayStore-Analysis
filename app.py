@@ -7,6 +7,7 @@ from scipy.cluster.hierarchy import linkage
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import plotly.express as px 
+import zipfile
 # Page settings
 st.set_page_config(
     page_title="Google Play Store Analysis",
@@ -25,7 +26,10 @@ normalized_df = pd.read_csv(
 top10_categories = pd.read_csv(
     "top10_categories.csv"
 )["Category"].tolist()
-
+# Load original Google Play Store dataset
+with zipfile.ZipFile("googleplaystore.csv.zip", "r") as zip_ref:
+    with zip_ref.open("googleplaystore.csv") as file:
+        df = pd.read_csv(file)
 # Metrics
 metrics = [
     "Weighted_Rating",
