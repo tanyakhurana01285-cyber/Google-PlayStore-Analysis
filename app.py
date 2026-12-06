@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import linkage
 from datetime import datetime
 from zoneinfo import ZoneInfo
-import ploty.express as px 
+import plotly.express as px 
 # Page settings
 st.set_page_config(
     page_title="Google Play Store Analysis",
