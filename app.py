@@ -322,3 +322,31 @@ st.subheader("Rating Band Distribution")
 st.write(
     sunburst_df["Rating_Band"].value_counts()
 )
+# Step 7: Calculate weighted rating and segment totals
+
+sunburst_summary = (
+    sunburst_df.groupby(
+        ["Category", "Type", "Rating_Band"],
+        observed=True
+    )
+    .apply(
+        lambda x: pd.Series({
+            "Total_Installs": x["Installs"].sum(),
+            "Total_Reviews": x["Reviews"].sum(),
+            "Weighted_Rating": (
+                (x["Rating"] * x["Reviews"]).sum()
+                / x["Reviews"].sum()
+            )
+        }),
+        include_groups=False
+    )
+    .reset_index()
+)
+
+# Display summary
+st.subheader("Sunburst Segment Calculations")
+
+st.dataframe(
+    sunburst_summary.round(2),
+    use_container_width=True
+)
