@@ -152,3 +152,54 @@ st.caption(
 # ==========================================
 
 st.header("Interactive Hierarchical Sunburst Chart")
+# Step 4: Prepare data for Sunburst Chart
+
+sunburst_df = df.copy()
+
+# Convert required columns into numeric format
+sunburst_df["Rating"] = pd.to_numeric(
+    sunburst_df["Rating"], errors="coerce"
+)
+
+sunburst_df["Reviews"] = pd.to_numeric(
+    sunburst_df["Reviews"], errors="coerce"
+)
+
+sunburst_df["Installs"] = pd.to_numeric(
+    sunburst_df["Installs"], errors="coerce"
+)
+
+sunburst_df["Size_MB"] = pd.to_numeric(
+    sunburst_df["Size_MB"], errors="coerce"
+)
+
+# Remove rows with missing values
+sunburst_df = sunburst_df.dropna(
+    subset=["Rating", "Reviews", "Installs", "Size_MB"]
+)
+
+# Apply eligibility filters
+sunburst_df = sunburst_df[
+    (sunburst_df["Rating"] >= 4.0) &
+    (sunburst_df["Installs"] > 10000) &
+    (sunburst_df["Reviews"] > 1000) &
+    (sunburst_df["Size_MB"] >= 15) &
+    (sunburst_df["Size_MB"] <= 80)
+]
+
+# Remove app names containing numbers
+sunburst_df = sunburst_df[
+    ~sunburst_df["App"].astype(str).str.contains(
+        r"\d", regex=True
+    )
+]
+
+# Exclude categories beginning with A, C, G, S
+sunburst_df = sunburst_df[
+    ~sunburst_df["Category"].astype(str).str.startswith(
+        ("A", "C", "G", "S")
+    )
+]
+
+st.write("Eligible apps for Sunburst Chart:", len(sunburst_df))
+st.write("Eligible categories:", sunburst_df["Category"].nunique())
