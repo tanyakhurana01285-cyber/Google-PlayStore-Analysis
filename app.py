@@ -350,3 +350,46 @@ st.dataframe(
     sunburst_summary.round(2),
     use_container_width=True
 )
+# Step 8: Calculate Parent Contribution
+
+# Calculate total installs for each category
+category_totals = (
+    sunburst_df.groupby("Category")["Installs"]
+    .sum()
+)
+
+# Calculate total installs for each App Type
+type_totals = (
+    sunburst_df.groupby(
+        ["Category", "Type"]
+    )["Installs"].sum()
+)
+
+# Calculate percentage contribution
+sunburst_summary["Parent_Contribution"] = (
+    sunburst_summary.apply(
+        lambda row: (
+            row["Total_Installs"] /
+            type_totals.loc[
+                (row["Category"], row["Type"])
+            ] * 100
+        ),
+        axis=1
+    )
+)
+
+# Display percentage contribution
+st.subheader("Parent Contribution Analysis")
+
+st.dataframe(
+    sunburst_summary[
+        [
+            "Category",
+            "Type",
+            "Rating_Band",
+            "Total_Installs",
+            "Parent_Contribution"
+        ]
+    ].round(2),
+    use_container_width=True
+)
