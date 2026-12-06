@@ -147,3 +147,8 @@ st.caption(
     "Note: Engagement Rate and Update Frequency "
     "are unavailable in the original dataset."
 )
+# ==========================================
+# STEP 10: INTERACTIVE HIERARCHICAL SUNBURST
+# ==========================================
+
+st.header("Interactive Hierarchical Sunburst Chart")
