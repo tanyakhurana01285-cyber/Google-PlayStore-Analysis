@@ -279,3 +279,46 @@ st.write(
     "Apps included in top 5 categories:",
     len(sunburst_df)
 )
+# Step 6: Create App Type and Rating Bands
+
+# Clean App Type column
+sunburst_df["Type"] = (
+    sunburst_df["Type"].astype(str).str.strip()
+)
+
+# Keep only Free and Paid apps
+sunburst_df = sunburst_df[
+    sunburst_df["Type"].isin(["Free", "Paid"])
+]
+
+# Create Rating Bands
+sunburst_df["Rating_Band"] = pd.cut(
+    sunburst_df["Rating"],
+    bins=[4.0, 4.2, 4.5, 4.7, 5.000001],
+    labels=[
+        "4.0–4.2",
+        "4.2–4.5",
+        "4.5–4.7",
+        "4.7–5.0"
+    ],
+    right=False
+)
+
+# Remove missing rating bands
+sunburst_df = sunburst_df.dropna(
+    subset=["Rating_Band"]
+)
+
+# Display App Type counts
+st.subheader("App Type Distribution")
+
+st.write(
+    sunburst_df["Type"].value_counts()
+)
+
+# Display Rating Band counts
+st.subheader("Rating Band Distribution")
+
+st.write(
+    sunburst_df["Rating_Band"].value_counts()
+)
