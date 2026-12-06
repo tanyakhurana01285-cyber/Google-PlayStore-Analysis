@@ -4,4 +4,4 @@ numpy
 seaborn
 matplotlib
 scipy
-ploty
+plotly
