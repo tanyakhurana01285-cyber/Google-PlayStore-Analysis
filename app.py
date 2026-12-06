@@ -157,29 +157,60 @@ st.caption(
 
 st.header("Interactive Hierarchical Sunburst Chart")
 # Step 4: Prepare data for Sunburst Chart
+# Step 4: Prepare data for Sunburst Chart
 
 sunburst_df = df.copy()
 
-# Convert required columns into numeric format
+# Convert Rating into numeric
 sunburst_df["Rating"] = pd.to_numeric(
     sunburst_df["Rating"], errors="coerce"
 )
 
+# Convert Reviews into numeric
 sunburst_df["Reviews"] = pd.to_numeric(
     sunburst_df["Reviews"], errors="coerce"
+)
+
+# Clean Installs column
+sunburst_df["Installs"] = (
+    sunburst_df["Installs"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+    .str.replace("+", "", regex=False)
 )
 
 sunburst_df["Installs"] = pd.to_numeric(
     sunburst_df["Installs"], errors="coerce"
 )
 
-sunburst_df["Size_MB"] = pd.to_numeric(
-    sunburst_df["Size_MB"], errors="coerce"
+# Convert Size into MB
+def convert_size_to_mb(size):
+    if pd.isna(size):
+        return None
+
+    size = str(size).strip()
+
+    if size.endswith("M"):
+        return float(size.replace("M", ""))
+
+    elif size.endswith("k"):
+        return float(size.replace("k", "")) / 1024
+
+    else:
+        return None
+
+sunburst_df["Size_MB"] = sunburst_df["Size"].apply(
+    convert_size_to_mb
 )
 
-# Remove rows with missing values
+# Remove missing values
 sunburst_df = sunburst_df.dropna(
-    subset=["Rating", "Reviews", "Installs", "Size_MB"]
+    subset=[
+        "Rating",
+        "Reviews",
+        "Installs",
+        "Size_MB"
+    ]
 )
 
 # Apply eligibility filters
@@ -205,5 +236,13 @@ sunburst_df = sunburst_df[
     )
 ]
 
-st.write("Eligible apps for Sunburst Chart:", len(sunburst_df))
-st.write("Eligible categories:", sunburst_df["Category"].nunique())
+# Display results
+st.write(
+    "Eligible apps for Sunburst Chart:",
+    len(sunburst_df)
+)
+
+st.write(
+    "Eligible categories:",
+    sunburst_df["Category"].nunique()
+)
