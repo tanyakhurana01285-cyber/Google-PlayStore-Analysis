@@ -841,3 +841,63 @@ selected_radar_category = st.selectbox(
 )
 
 st.write("Selected:", selected_radar_category)
+# ==========================================
+# STEP 8: PREPARE RADAR CHART DATA
+# ==========================================
+
+if selected_radar_category == "Overall Comparison":
+
+    radar_plot_data = (
+        radar_top5_df
+        .groupby("Type")
+        .agg(
+            Average_Installs=("Installs", "mean"),
+            Weighted_Rating_Sum=("Weighted_Rating", "sum"),
+            Total_Reviews=("Reviews", "sum"),
+            Average_Size=("Size_MB", "mean"),
+            Revenue=("Revenue", "sum"),
+            Total_Installs=("Installs", "sum"),
+            Total_Weighted_Reviews=("Reviews", "sum")
+        )
+        .reset_index()
+    )
+
+    radar_plot_data["Weighted_Rating"] = (
+        radar_plot_data["Weighted_Rating_Sum"] /
+        radar_plot_data["Total_Weighted_Reviews"]
+    )
+
+    radar_plot_data["Engagement_Rate"] = (
+        radar_plot_data["Total_Reviews"] /
+        radar_plot_data["Total_Installs"] * 100
+    )
+
+else:
+
+    radar_plot_data = radar_summary[
+        radar_summary["Category"] == selected_radar_category
+    ].copy()
+
+# Normalize selected data for the radar chart
+for metric in radar_metrics:
+
+    radar_plot_data[metric + "_Normalized"] = (
+        radar_plot_data[metric].rank(pct=True) * 100
+    )
+
+# Calculate selected comparison scores
+radar_plot_data["Performance_Score"] = (
+    radar_plot_data[
+        [metric + "_Normalized" for metric in radar_metrics]
+    ].mean(axis=1)
+)
+
+st.subheader("Prepared Radar Chart Data")
+
+st.dataframe(
+    radar_plot_data[
+        ["Type"] +
+        [metric + "_Normalized" for metric in radar_metrics] +
+        ["Performance_Score"]
+    ]
+)
