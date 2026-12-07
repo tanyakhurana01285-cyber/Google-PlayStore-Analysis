@@ -824,3 +824,20 @@ st.dataframe(
         ascending=False
     )
 )
+# ==========================================
+# STEP 7: CATEGORY DROPDOWN
+# ==========================================
+
+st.subheader("Select Category for Radar Chart")
+
+category_options = [
+    "Overall Comparison"
+] + top5_radar_categories
+
+selected_radar_category = st.selectbox(
+    "Choose a category:",
+    category_options,
+    key="radar_category_dropdown"
+)
+
+st.write("Selected:", selected_radar_category)
