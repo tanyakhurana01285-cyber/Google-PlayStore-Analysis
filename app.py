@@ -772,3 +772,30 @@ radar_summary["Engagement_Rate"] = (
 st.subheader("Free vs Paid Performance Metrics")
 
 st.dataframe(radar_summary)
+# ==========================================
+# STEP 5: PERCENTILE NORMALIZATION
+# ==========================================
+
+radar_metrics = [
+    "Average_Installs",
+    "Weighted_Rating",
+    "Total_Reviews",
+    "Average_Size",
+    "Revenue",
+    "Engagement_Rate"
+]
+
+# Normalize every metric using percentile ranking
+for metric in radar_metrics:
+    radar_summary[metric + "_Normalized"] = (
+        radar_summary[metric].rank(pct=True) * 100
+    )
+
+st.subheader("Normalized Performance Metrics")
+
+st.dataframe(
+    radar_summary[
+        ["Category", "Type"] +
+        [metric + "_Normalized" for metric in radar_metrics]
+    ]
+)
