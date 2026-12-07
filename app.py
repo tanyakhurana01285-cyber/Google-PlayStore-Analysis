@@ -1147,14 +1147,6 @@ fig_calendar.add_trace(go.Heatmap(
         "<b>Status:</b> %{customdata[3]}<extra></extra>"
 ))
 
-fig_calendar.update_layout(
-    title=f"Monthly App Update Activity - {selected_calendar_category}",
-    xaxis_title="Month",
-    yaxis_title="",
-    height=350
-)
-
-st.plotly_chart(fig_calendar, use_container_width=True)
 # Category translations
 category_translations = {
     "BEAUTY": "सुंदरता",
@@ -1168,7 +1160,14 @@ translated_category = category_translations.get(
 )
 
 fig_calendar.update_layout(
-    title=f"Monthly App Update Activity - {translated_category}"
+    title=f"Monthly App Update Activity - {translated_category}",
+    xaxis_title="Month",
+    yaxis_title="",
+    height=350
 )
 
-st.plotly_chart(fig_calendar, use_container_width=True)
+st.plotly_chart(
+    fig_calendar,
+    use_container_width=True,
+    key="monthly_calendar_heatmap"
+)
