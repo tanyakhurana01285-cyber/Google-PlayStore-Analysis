@@ -31,7 +31,6 @@ top10_categories = pd.read_csv(
 with zipfile.ZipFile("googleplaystore.csv.zip", "r") as zip_ref:
     with zip_ref.open("googleplaystore.csv") as file:
         df = pd.read_csv(file)
-        st.write(df.columns.tolist())
 # Metrics
 metrics = [
     "Weighted_Rating",
