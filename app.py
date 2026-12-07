@@ -1081,3 +1081,12 @@ monthly_data["Rolling Average"] = (
 )
 
 st.write("Monthly data:", monthly_data)
+# Identify high-growth months
+monthly_data["High Growth"] = (
+    monthly_data["Growth"] > 20
+)
+
+st.write(
+    "Months with growth above 20%:",
+    monthly_data[monthly_data["High Growth"]]["Month"].tolist()
+)
