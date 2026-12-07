@@ -799,3 +799,28 @@ st.dataframe(
         [metric + "_Normalized" for metric in radar_metrics]
     ]
 )
+# ==========================================
+# STEP 6: COMPOSITE PERFORMANCE SCORE
+# ==========================================
+
+normalized_columns = [
+    metric + "_Normalized"
+    for metric in radar_metrics
+]
+
+# Calculate average score across all six metrics
+radar_summary["Performance_Score"] = (
+    radar_summary[normalized_columns].mean(axis=1)
+)
+
+# Display better-performing app type
+st.subheader("Composite Performance Score")
+
+st.dataframe(
+    radar_summary[
+        ["Category", "Type", "Performance_Score"]
+    ].sort_values(
+        by="Performance_Score",
+        ascending=False
+    )
+)
