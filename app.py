@@ -1057,3 +1057,27 @@ st.write(
     "Apps in selected category:",
     len(selected_calendar_df)
 )
+# Monthly app update activity
+monthly_data = (
+    selected_calendar_df.groupby("Month")
+    .agg(
+        Installs=("Installs", "sum"),
+        Reviews=("Reviews", "sum")
+    )
+    .reset_index()
+    .sort_values("Month")
+)
+
+# Month-over-month growth
+monthly_data["Growth"] = (
+    monthly_data["Installs"].pct_change() * 100
+)
+
+# Three-month moving average
+monthly_data["Rolling Average"] = (
+    monthly_data["Installs"]
+    .rolling(window=3, min_periods=1)
+    .mean()
+)
+
+st.write("Monthly data:", monthly_data)
