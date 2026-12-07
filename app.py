@@ -901,3 +901,53 @@ st.dataframe(
         ["Performance_Score"]
     ]
 )
+# ==========================================
+# STEP 9: INTERACTIVE RADAR CHART
+# ==========================================
+
+st.subheader("Free vs Paid Apps Radar Chart")
+
+if not radar_plot_data.empty:
+
+    fig_radar = go.Figure()
+
+    for app_type in ["Free", "Paid"]:
+
+        app_data = radar_plot_data[
+            radar_plot_data["Type"] == app_type
+        ]
+
+        if not app_data.empty:
+
+            values = [
+                app_data.iloc[0][metric + "_Normalized"]
+                for metric in radar_metrics
+            ]
+
+            fig_radar.add_trace(
+                go.Scatterpolar(
+                    r=values + [values[0]],
+                    theta=radar_metrics + [radar_metrics[0]],
+                    fill="toself",
+                    name=app_type
+                )
+            )
+
+    fig_radar.update_layout(
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 100]
+            )
+        ),
+        title=f"Free vs Paid: {selected_radar_category}",
+        showlegend=True
+    )
+
+    st.plotly_chart(
+        fig_radar,
+        use_container_width=True
+    )
+
+else:
+    st.warning("No data available for this selection.")
