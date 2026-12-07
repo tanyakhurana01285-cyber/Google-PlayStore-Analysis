@@ -970,3 +970,66 @@ else:
         "The Free vs Paid Radar Chart is available only "
         "between 1:00 PM and 2:00 PM IST."
     )
+# ==========================================
+# STEP 1: MONTHLY APP UPDATE HEATMAP
+# ==========================================
+
+st.divider()
+st.subheader("Interactive Monthly App Update Heatmap")
+
+# Create a separate copy of the dataset
+calendar_df = df.copy()
+
+# Clean required columns
+calendar_df["Rating"] = pd.to_numeric(
+    calendar_df["Rating"], errors="coerce"
+)
+
+calendar_df["Reviews"] = pd.to_numeric(
+    calendar_df["Reviews"], errors="coerce"
+)
+
+calendar_df["Installs"] = pd.to_numeric(
+    calendar_df["Installs"].astype(str)
+    .str.replace(",", "")
+    .str.replace("+", ""),
+    errors="coerce"
+)
+
+# Convert app size into MB
+def convert_size(size):
+    try:
+        if "M" in str(size):
+            return float(str(size).replace("M", ""))
+        elif "k" in str(size):
+            return float(str(size).replace("k", "")) / 1024
+        else:
+            return None
+    except:
+        return None
+
+calendar_df["Size_MB"] = calendar_df["Size"].apply(convert_size)
+
+# Convert Last Updated into date
+calendar_df["Last Updated"] = pd.to_datetime(
+    calendar_df["Last Updated"],
+    errors="coerce"
+)
+
+# Apply available filters
+calendar_df = calendar_df[
+    (calendar_df["Rating"] >= 4.0) &
+    (calendar_df["Installs"] > 10000) &
+    (calendar_df["Reviews"] > 500) &
+    (calendar_df["Size_MB"].between(15, 80)) &
+    (calendar_df["Category"].str.startswith(("E", "C", "B"))) &
+    (~calendar_df["App"].str.upper().str.startswith(("X", "Y", "Z"))) &
+    (~calendar_df["App"].str.upper().str.contains("S", na=False))
+].copy()
+
+# Create month column from Last Updated
+calendar_df["Month"] = (
+    calendar_df["Last Updated"].dt.to_period("M").astype(str)
+)
+
+st.write("Eligible apps:", len(calendar_df))
