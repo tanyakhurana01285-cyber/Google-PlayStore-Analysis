@@ -1126,3 +1126,32 @@ combined_data = pd.concat(
 )
 
 st.write("Actual and forecast data:", combined_data)
+# Calendar-style heatmap
+fig_calendar = go.Figure()
+
+fig_calendar.add_trace(go.Heatmap(
+    x=combined_data["Month"],
+    y=["App Updates"] * len(combined_data),
+    z=[combined_data["Installs"].tolist()],
+    colorscale="YlGnBu",
+    colorbar=dict(title="Installs"),
+    customdata=combined_data[
+        ["Growth", "Rolling Average", "Reviews", "Status"]
+    ].to_numpy().reshape(1, -1, 4),
+    hovertemplate=
+        "<b>Month:</b> %{x}<br>" +
+        "<b>Installs:</b> %{z:,.0f}<br>" +
+        "<b>Growth:</b> %{customdata[0]:.2f}%<br>" +
+        "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>" +
+        "<b>Reviews:</b> %{customdata[2]}<br>" +
+        "<b>Status:</b> %{customdata[3]}<extra></extra>"
+))
+
+fig_calendar.update_layout(
+    title=f"Monthly App Update Activity - {selected_calendar_category}",
+    xaxis_title="Month",
+    yaxis_title="",
+    height=350
+)
+
+st.plotly_chart(fig_calendar, use_container_width=True)
