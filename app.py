@@ -571,3 +571,171 @@ st.plotly_chart(
     fig,
     use_container_width=True
 )
+# ==========================================
+# STEP 9: INTERACTIVE HIERARCHICAL SUNBURST
+# ==========================================
+
+st.subheader("Global App Performance – Sunburst Chart")
+
+# Category translations
+category_translation = {
+    "BUSINESS": "வணிகம்",
+    "TRAVEL_AND_LOCAL": "Voyages et infos locales",
+    "PRODUCTIVITY": "Productividad"
+}
+
+nodes = []
+
+# Calculate weighted rating
+def weighted_rating(data):
+    total_reviews = data["Reviews"].sum()
+
+    if total_reviews == 0:
+        return 0
+
+    return (
+        (data["Rating"] * data["Reviews"]).sum()
+        / total_reviews
+    )
+
+
+# Add a hierarchy node
+def add_node(node_id, label, parent, data, parent_installs):
+    installs = data["Installs"].sum()
+    reviews = data["Reviews"].sum()
+    rating = weighted_rating(data)
+
+    contribution = (
+        installs / parent_installs * 100
+        if parent_installs > 0 else 100
+    )
+
+    display_label = f"★ {label}" if installs > 1000000 else label
+
+    nodes.append({
+        "id": node_id,
+        "label": label,
+        "text": display_label,
+        "parent": parent,
+        "installs": installs,
+        "reviews": reviews,
+        "rating": rating,
+        "contribution": contribution
+    })
+
+
+# Root level
+global_installs = sunburst_df["Installs"].sum()
+
+add_node(
+    "Global",
+    "Global",
+    "",
+    sunburst_df,
+    global_installs
+)
+
+# Category level
+for category in sunburst_df["Category"].unique():
+
+    category_data = sunburst_df[
+        sunburst_df["Category"] == category
+    ]
+
+    category_label = category_translation.get(
+        category, category.replace("_", " ").title()
+    )
+
+    category_id = f"Global/{category}"
+
+    add_node(
+        category_id,
+        category_label,
+        "Global",
+        category_data,
+        global_installs
+    )
+
+    category_installs = category_data["Installs"].sum()
+
+    # App Type level
+    for app_type in category_data["Type"].unique():
+
+        type_data = category_data[
+            category_data["Type"] == app_type
+        ]
+
+        type_id = f"{category_id}/{app_type}"
+
+        add_node(
+            type_id,
+            app_type,
+            category_id,
+            type_data,
+            category_installs
+        )
+
+        type_installs = type_data["Installs"].sum()
+
+        # Rating Band level
+        for band in type_data["Rating_Band"].unique():
+
+            band_data = type_data[
+                type_data["Rating_Band"] == band
+            ]
+
+            add_node(
+                f"{type_id}/{band}",
+                str(band),
+                type_id,
+                band_data,
+                type_installs
+            )
+
+
+# Convert nodes into chart data
+chart_df = pd.DataFrame(nodes)
+
+fig = go.Figure(go.Sunburst(
+    ids=chart_df["id"],
+    labels=chart_df["label"],
+    parents=chart_df["parent"],
+    values=chart_df["installs"],
+    branchvalues="total",
+    text=chart_df["text"],
+    textinfo="text",
+    insidetextorientation="radial",
+    customdata=chart_df[
+        ["installs", "rating", "reviews", "contribution"]
+    ].to_numpy(),
+    hovertemplate=(
+        "<b>%{label}</b><br>"
+        "Total Installs: %{customdata[0]:,.0f}<br>"
+        "Weighted Rating: %{customdata[1]:.2f}<br>"
+        "Total Reviews: %{customdata[2]:,.0f}<br>"
+        "Parent Contribution: %{customdata[3]:.2f}%"
+        "<extra></extra>"
+    ),
+    marker=dict(
+        colors=chart_df["rating"],
+        colorscale="RdYlGn",
+        cmin=4,
+        cmax=5,
+        showscale=True,
+        colorbar=dict(title="Weighted Rating"),
+        line=dict(width=1, color="white")
+    )
+))
+
+fig.update_layout(
+    title="Global → Category → App Type → Rating Band",
+    height=750,
+    margin=dict(t=60, l=10, r=10, b=10)
+)
+
+st.plotly_chart(fig, use_container_width=True)
+
+st.caption(
+    "★ indicates segments with more than 1 million installs. "
+    "Click a segment to explore its subcategories."
+)
