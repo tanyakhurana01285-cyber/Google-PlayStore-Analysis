@@ -1042,3 +1042,18 @@ top5_calendar_categories = (
 )
 
 st.write("Top 5 Categories:", top5_calendar_categories)
+# Category selector
+selected_calendar_category = st.selectbox(
+    "Select App Category",
+    top5_calendar_categories
+)
+
+# Filter selected category
+selected_calendar_df = calendar_df[
+    calendar_df["Category"] == selected_calendar_category
+].copy()
+
+st.write(
+    "Apps in selected category:",
+    len(selected_calendar_df)
+)
