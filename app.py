@@ -1090,3 +1090,39 @@ st.write(
     "Months with growth above 20%:",
     monthly_data[monthly_data["High Growth"]]["Month"].tolist()
 )
+# Generate 3-month moving average forecast
+if len(monthly_data) >= 3:
+    forecast_value = monthly_data["Installs"].tail(3).mean()
+else:
+    forecast_value = monthly_data["Installs"].mean()
+
+# Create next 3 forecast months
+last_month = pd.Period(
+    monthly_data["Month"].max(),
+    freq="M"
+)
+
+forecast_months = pd.period_range(
+    start=last_month + 1,
+    periods=3,
+    freq="M"
+)
+
+forecast_df = pd.DataFrame({
+    "Month": forecast_months.astype(str),
+    "Installs": [forecast_value] * 3,
+    "Reviews": [None] * 3,
+    "Growth": [None] * 3,
+    "Rolling Average": [forecast_value] * 3,
+    "High Growth": [False] * 3,
+    "Status": ["Forecast"] * 3
+})
+
+monthly_data["Status"] = "Actual"
+
+combined_data = pd.concat(
+    [monthly_data, forecast_df],
+    ignore_index=True
+)
+
+st.write("Actual and forecast data:", combined_data)
