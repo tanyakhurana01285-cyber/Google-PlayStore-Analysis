@@ -1033,3 +1033,12 @@ calendar_df["Month"] = (
 )
 
 st.write("Eligible apps:", len(calendar_df))
+# Find top 5 eligible categories
+top5_calendar_categories = (
+    calendar_df.groupby("Category")["Installs"]
+    .sum()
+    .nlargest(5)
+    .index.tolist()
+)
+
+st.write("Top 5 Categories:", top5_calendar_categories)
