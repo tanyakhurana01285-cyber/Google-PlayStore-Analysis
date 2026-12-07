@@ -662,3 +662,47 @@ st.write(
         ]
     ].isna().sum()
 )
+
+# ==========================================
+# STEP 2: APPLY ELIGIBILITY FILTERS
+# ==========================================
+
+# Calculate paid app revenue
+radar_df["Revenue"] = (
+    radar_df["Installs"] * radar_df["Price"]
+)
+
+# Apply eligibility filters
+radar_df = radar_df[
+    (radar_df["Installs"] >= 10000) &
+    (radar_df["Android_Version"] > 4.0) &
+    (radar_df["Size_MB"] > 15) &
+    (radar_df["Content Rating"] == "Everyone") &
+    (radar_df["App"].astype(str).str.len() <= 30) &
+    (radar_df["Type"].isin(["Free", "Paid"])) &
+    (
+        (radar_df["Type"] == "Free") |
+        (radar_df["Revenue"] > 10000)
+    )
+].copy()
+
+# Display filtered results
+st.subheader("Radar Chart Eligibility Results")
+
+st.write(
+    "Eligible apps:",
+    len(radar_df)
+)
+
+st.write(
+    "Eligible categories:",
+    radar_df["Category"].nunique()
+)
+
+st.write(
+    "Free and Paid app counts:"
+)
+
+st.write(
+    radar_df["Type"].value_counts()
+)
