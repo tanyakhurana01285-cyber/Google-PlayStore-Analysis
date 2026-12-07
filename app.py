@@ -1155,3 +1155,20 @@ fig_calendar.update_layout(
 )
 
 st.plotly_chart(fig_calendar, use_container_width=True)
+# Category translations
+category_translations = {
+    "BEAUTY": "सुंदरता",
+    "BUSINESS": "வணிகம்",
+    "DATING": "Dating"
+}
+
+translated_category = category_translations.get(
+    selected_calendar_category,
+    selected_calendar_category
+)
+
+fig_calendar.update_layout(
+    title=f"Monthly App Update Activity - {translated_category}"
+)
+
+st.plotly_chart(fig_calendar, use_container_width=True)
