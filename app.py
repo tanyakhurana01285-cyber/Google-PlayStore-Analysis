@@ -902,66 +902,71 @@ st.dataframe(
     ]
 )
 # ==========================================
-# STEP 9: INTERACTIVE RADAR CHART
+# STEP 11: TIME-RESTRICTED RADAR CHART
 # ==========================================
 
-st.subheader("Free vs Paid Apps Radar Chart")
+now = datetime.now(ZoneInfo("Asia/Kolkata"))
 
-if not radar_plot_data.empty:
+if 13 <= now.hour < 14:
 
-    fig_radar = go.Figure()
+    st.subheader("Free vs Paid Apps Radar Chart")
 
-    for app_type in ["Free", "Paid"]:
+    if not radar_plot_data.empty:
 
-        app_data = radar_plot_data[
-            radar_plot_data["Type"] == app_type
-        ]
+        fig_radar = go.Figure()
 
-        if not app_data.empty:
+        for app_type in ["Free", "Paid"]:
 
-            values = [
-                app_data.iloc[0][metric + "_Normalized"]
-                for metric in radar_metrics
+            app_data = radar_plot_data[
+                radar_plot_data["Type"] == app_type
             ]
 
-            fig_radar.add_trace(
-                go.Scatterpolar(
-                    r=values + [values[0]],
-                    theta=radar_metrics + [radar_metrics[0]],
-                    fill="toself",
-                    name=app_type
+            if not app_data.empty:
+
+                values = [
+                    app_data.iloc[0][metric + "_Normalized"]
+                    for metric in radar_metrics
+                ]
+
+                fig_radar.add_trace(
+                    go.Scatterpolar(
+                        r=values + [values[0]],
+                        theta=radar_metrics + [radar_metrics[0]],
+                        fill="toself",
+                        name=app_type
+                    )
                 )
-            )
 
-    fig_radar.update_layout(
-        polar=dict(
-            radialaxis=dict(
-                visible=True,
-                range=[0, 100]
-            )
-        ),
-        title=f"Free vs Paid: {selected_radar_category}",
-        showlegend=True
-    )
+        fig_radar.update_layout(
+            polar=dict(
+                radialaxis=dict(
+                    visible=True,
+                    range=[0, 100]
+                )
+            ),
+            title=f"Free vs Paid: {selected_radar_category}",
+            showlegend=True
+        )
 
-    st.plotly_chart(
-        fig_radar,
-        use_container_width=True
-    )
+        st.plotly_chart(
+            fig_radar,
+            use_container_width=True
+        )
+
+        best_app = radar_plot_data.loc[
+            radar_plot_data["Performance_Score"].idxmax()
+        ]
+
+        st.success(
+            f"Better Performing App Type: {best_app['Type']} "
+            f"(Score: {best_app['Performance_Score']:.2f})"
+        )
+
+    else:
+        st.warning("No data available for this selection.")
 
 else:
-    st.warning("No data available for this selection.")
-# ==========================================
-# STEP 10: PERFORMANCE ANNOTATION
-# ==========================================
-
-if not radar_plot_data.empty:
-
-    best_app = radar_plot_data.loc[
-        radar_plot_data["Performance_Score"].idxmax()
-    ]
-
-    st.success(
-        f"Better Performing App Type: {best_app['Type']} "
-        f"(Score: {best_app['Performance_Score']:.2f})"
+    st.warning(
+        "The Free vs Paid Radar Chart is available only "
+        "between 1:00 PM and 2:00 PM IST."
     )
