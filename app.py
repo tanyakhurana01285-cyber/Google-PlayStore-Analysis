@@ -984,21 +984,21 @@ if 18 <= now.hour < 21:
     # Create a separate copy of the dataset
     calendar_df = df.copy()
 
-        # Clean required columns
-    calendar_df["Rating"] = pd.to_numeric(
-        calendar_df["Rating"], errors="coerce"
-    )
-
-    calendar_df["Reviews"] = pd.to_numeric(
-        calendar_df["Reviews"], errors="coerce"
-    )
-
-    calendar_df["Installs"] = pd.to_numeric(
-        calendar_df["Installs"].astype(str)
-        .str.replace(",", "")
-        .str.replace("+", ""),
-        errors="coerce"
-    )
+            # Clean required columns
+        calendar_df["Rating"] = pd.to_numeric(
+            calendar_df["Rating"], errors="coerce"
+        )
+    
+        calendar_df["Reviews"] = pd.to_numeric(
+            calendar_df["Reviews"], errors="coerce"
+        )
+    
+        calendar_df["Installs"] = pd.to_numeric(
+            calendar_df["Installs"].astype(str)
+            .str.replace(",", "")
+            .str.replace("+", ""),
+            errors="coerce"
+        )
     # Convert app size into MB
     def convert_size(size):
         try:
@@ -1132,14 +1132,14 @@ if 18 <= now.hour < 21:
     # Calendar-style heatmap
     fig_calendar = go.Figure()
     
-        # Separate actual and forecast values
-    actual_data = combined_data[
-        combined_data["Status"] == "Actual"
-    ]
-
-    forecast_data = combined_data[
-        combined_data["Status"] == "Forecast"
-    ]
+            # Separate actual and forecast values
+        actual_data = combined_data[
+            combined_data["Status"] == "Actual"
+        ]
+    
+        forecast_data = combined_data[
+            combined_data["Status"] == "Forecast"
+        ]
 
     # Actual values
     fig_calendar.add_trace(go.Heatmap(
@@ -1200,28 +1200,28 @@ if 18 <= now.hour < 21:
         yaxis_title="Data Type",
         height=350
     )
-        # Highlight months with growth above 20%
-    high_growth_data = combined_data[
-        combined_data["High Growth"] == True
-    ]
-
-    fig_calendar.add_trace(go.Scatter(
-        x=high_growth_data["Month"],
-        y=["App Updates"] * len(high_growth_data),
-        mode="markers",
-        marker=dict(
-            color="orange",
-            size=14,
-            symbol="star"
-        ),
-        name="Growth Above 20%",
-        hovertemplate="High Growth: %{x}<extra></extra>"
-    ))
-    st.plotly_chart(
-        fig_calendar,
-        use_container_width=True,
-        key="monthly_calendar_heatmap"
-    )
+            # Highlight months with growth above 20%
+        high_growth_data = combined_data[
+            combined_data["High Growth"] == True
+        ]
+    
+        fig_calendar.add_trace(go.Scatter(
+            x=high_growth_data["Month"],
+            y=["Actual"],
+            mode="markers",
+            marker=dict(
+                color="orange",
+                size=14,
+                symbol="star"
+            ),
+            name="Growth Above 20%",
+            hovertemplate="High Growth: %{x}<extra></extra>"
+        ))
+        st.plotly_chart(
+            fig_calendar,
+            use_container_width=True,
+            key="monthly_calendar_heatmap"
+        )
 else:
     st.warning(
         "The Monthly App Update Heatmap is available only "
