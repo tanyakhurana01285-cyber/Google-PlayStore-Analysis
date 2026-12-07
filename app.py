@@ -572,3 +572,93 @@ else:
         "The Sunburst Chart is available only between "
         "6:00 PM and 8:00 PM IST."
     )
+
+# ==========================================
+# STEP 11: FREE VS PAID RADAR CHART
+# STEP 1: CLEAN DATA
+# ==========================================
+
+radar_df = df.copy()
+
+# Clean Rating
+radar_df["Rating"] = pd.to_numeric(
+    radar_df["Rating"], errors="coerce"
+)
+
+# Clean Reviews
+radar_df["Reviews"] = pd.to_numeric(
+    radar_df["Reviews"], errors="coerce"
+)
+
+# Clean Installs
+radar_df["Installs"] = (
+    radar_df["Installs"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+    .str.replace("+", "", regex=False)
+)
+
+radar_df["Installs"] = pd.to_numeric(
+    radar_df["Installs"], errors="coerce"
+)
+
+# Clean Size into MB
+def radar_size_to_mb(size):
+    if pd.isna(size):
+        return None
+
+    size = str(size).strip()
+
+    if size.endswith("M"):
+        return float(size.replace("M", ""))
+
+    elif size.endswith("k"):
+        return float(size.replace("k", "")) / 1024
+
+    return None
+
+radar_df["Size_MB"] = radar_df["Size"].apply(
+    radar_size_to_mb
+)
+
+# Clean Price into numeric dollars
+radar_df["Price"] = (
+    radar_df["Price"]
+    .astype(str)
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+)
+
+radar_df["Price"] = pd.to_numeric(
+    radar_df["Price"], errors="coerce"
+)
+
+# Clean Android Version
+radar_df["Android_Version"] = pd.to_numeric(
+    radar_df["Android Ver"]
+    .astype(str)
+    .str.extract(r"(\d+(?:\.\d+)?)")[0],
+    errors="coerce"
+)
+
+# Display cleaning results
+st.subheader("Radar Chart Data Cleaning")
+
+st.write("Total records:", len(radar_df))
+
+st.write(
+    "Missing values after cleaning:"
+)
+
+st.write(
+    radar_df[
+        [
+            "Rating",
+            "Reviews",
+            "Installs",
+            "Size_MB",
+            "Price",
+            "Android_Version"
+        ]
+    ].isna().sum()
+)
