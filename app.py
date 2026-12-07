@@ -1132,13 +1132,21 @@ if 18 <= now.hour < 21:
     # Calendar-style heatmap
     fig_calendar = go.Figure()
     
+        # Separate actual and forecast values
+    actual_data = combined_data[
+        combined_data["Status"] == "Actual"
+    ]
+
+    forecast_data = combined_data[
+        combined_data["Status"] == "Forecast"
+    ]
+
+    # Actual values
     fig_calendar.add_trace(go.Heatmap(
-        x=combined_data["Month"],
-        y=["App Updates"] * len(combined_data),
-        z=[combined_data["Installs"].tolist()],
-        colorscale="YlGnBu",
-        colorbar=dict(title="Installs"),
-        customdata=combined_data[
+        x=actual_data["Month"],
+        y=["Actual"],
+        z=[actual_data["Installs"].tolist()],
+                customdata=actual_data[
             ["Growth", "Rolling Average", "Reviews", "Status"]
         ].to_numpy().reshape(1, -1, 4),
         hovertemplate=
@@ -1147,7 +1155,31 @@ if 18 <= now.hour < 21:
             "<b>Growth:</b> %{customdata[0]:.2f}%<br>" +
             "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>" +
             "<b>Reviews:</b> %{customdata[2]}<br>" +
-            "<b>Status:</b> %{customdata[3]}<extra></extra>"
+            "<b>Status:</b> %{customdata[3]}<extra></extra>",
+        colorscale="Blues",
+        name="Actual",
+        showscale=True,
+        colorbar=dict(title="Installs")
+    ))
+
+    # Forecast values
+    fig_calendar.add_trace(go.Heatmap(
+        x=forecast_data["Month"],
+        y=["Forecast"],
+        z=[forecast_data["Installs"].tolist()],
+                customdata=forecast_data[
+            ["Growth", "Rolling Average", "Reviews", "Status"]
+        ].to_numpy().reshape(1, -1, 4),
+        hovertemplate=
+            "<b>Month:</b> %{x}<br>" +
+            "<b>Installs:</b> %{z:,.0f}<br>" +
+            "<b>Growth:</b> %{customdata[0]}<br>" +
+            "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>" +
+            "<b>Reviews:</b> %{customdata[2]}<br>" +
+            "<b>Status:</b> %{customdata[3]}<extra></extra>",
+        colorscale="Oranges",
+        name="Forecast",
+        showscale=False
     ))
     
     # Category translations
@@ -1165,10 +1197,26 @@ if 18 <= now.hour < 21:
     fig_calendar.update_layout(
         title=f"Monthly App Update Activity - {translated_category}",
         xaxis_title="Month",
-        yaxis_title="",
+        yaxis_title="Data Type",
         height=350
     )
-    
+        # Highlight months with growth above 20%
+    high_growth_data = combined_data[
+        combined_data["High Growth"] == True
+    ]
+
+    fig_calendar.add_trace(go.Scatter(
+        x=high_growth_data["Month"],
+        y=["App Updates"] * len(high_growth_data),
+        mode="markers",
+        marker=dict(
+            color="orange",
+            size=14,
+            symbol="star"
+        ),
+        name="Growth Above 20%",
+        hovertemplate="High Growth: %{x}<extra></extra>"
+    ))
     st.plotly_chart(
         fig_calendar,
         use_container_width=True,
