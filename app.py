@@ -396,346 +396,179 @@ st.dataframe(
 )
 
 # ==========================================
-# STEP 9: INTERACTIVE SUNBURST CHART
+# STEP 9: INTERACTIVE HIERARCHICAL SUNBURST
 # ==========================================
 
-st.divider()
-st.subheader("Global App Performance Sunburst")
+# Sunburst Chart: Visible only from 6 PM to 8 PM IST
+now = datetime.now(ZoneInfo("Asia/Kolkata"))
 
-# Category translations
-category_translations = {
-    "BUSINESS": "வணிகம்",
-    "TRAVEL_AND_LOCAL": "Voyages et infos locales",
-    "PRODUCTIVITY": "Productividad",
-    "HEALTH_AND_FITNESS": "Health & Fitness"
-}
+if 18 <= now.hour < 20:
+    st.subheader("Global App Performance – Sunburst Chart")
+    
+    # Category translations
+    category_translation = {
+        "BUSINESS": "வணிகம்",
+        "TRAVEL_AND_LOCAL": "Voyages et infos locales",
+        "PRODUCTIVITY": "Productividad"
+    }
+    
+    nodes = []
 
-# Prepare hierarchical nodes
-nodes = []
-
-total_global_installs = sunburst_summary["Total_Installs"].sum()
-
-total_global_reviews = sunburst_summary["Total_Reviews"].sum()
-
-global_rating = (
-    (sunburst_summary["Weighted_Rating"] *
-     sunburst_summary["Total_Reviews"]).sum()
-    / total_global_reviews
-)
-
-# Root node
-nodes.append({
-    "id": "Global",
-    "parent": "",
-    "label": "Global",
-    "installs": total_global_installs,
-    "rating": global_rating,
-    "reviews": total_global_reviews,
-    "contribution": 100
-})
-
-# Category level
-for category in sunburst_summary["Category"].unique():
-
-    cat_df = sunburst_summary[
-        sunburst_summary["Category"] == category
-    ]
-
-    cat_installs = cat_df["Total_Installs"].sum()
-    cat_reviews = cat_df["Total_Reviews"].sum()
-
-    cat_rating = (
-        (cat_df["Weighted_Rating"] *
-         cat_df["Total_Reviews"]).sum()
-        / cat_reviews
-    )
-
-    category_id = f"Global/{category}"
-
-    nodes.append({
-        "id": category_id,
-        "parent": "Global",
-        "label": category_translations.get(
-            category, category.replace("_", " ")
-        ),
-        "installs": cat_installs,
-        "rating": cat_rating,
-        "reviews": cat_reviews,
-        "contribution": (
-            cat_installs / total_global_installs * 100
+    # Calculate weighted rating
+    def weighted_rating(data):
+        total_reviews = data["Reviews"].sum()
+    
+        if total_reviews == 0:
+            return 0
+    
+        return (
+            (data["Rating"] * data["Reviews"]).sum()
+            / total_reviews
         )
-    })
-
-    # App Type level
-    for app_type in cat_df["Type"].unique():
-
-        type_df = cat_df[cat_df["Type"] == app_type]
-
-        type_installs = type_df["Total_Installs"].sum()
-        type_reviews = type_df["Total_Reviews"].sum()
-
-        type_rating = (
-            (type_df["Weighted_Rating"] *
-             type_df["Total_Reviews"]).sum()
-            / type_reviews
+    
+    
+    # Add a hierarchy node
+    def add_node(node_id, label, parent, data, parent_installs):
+        installs = data["Installs"].sum()
+        reviews = data["Reviews"].sum()
+        rating = weighted_rating(data)
+    
+        contribution = (
+            installs / parent_installs * 100
+            if parent_installs > 0 else 100
         )
-
-        type_id = f"{category_id}/{app_type}"
-
+    
+        display_label = f"★ {label}" if installs > 1000000 else label
+    
         nodes.append({
-            "id": type_id,
-            "parent": category_id,
-            "label": app_type,
-            "installs": type_installs,
-            "rating": type_rating,
-            "reviews": type_reviews,
-            "contribution": (
-                type_installs / cat_installs * 100
-            )
+            "id": node_id,
+            "label": label,
+            "text": display_label,
+            "parent": parent,
+            "installs": installs,
+            "reviews": reviews,
+            "rating": rating,
+            "contribution": contribution
         })
-
-        # Rating Band level
-        for _, row in type_df.iterrows():
-
-            band_id = (
-                f"{type_id}/{row['Rating_Band']}"
+    
+    
+    # Root level
+    global_installs = sunburst_df["Installs"].sum()
+    
+    add_node(
+        "Global",
+        "Global",
+        "",
+        sunburst_df,
+        global_installs
+    )
+    
+    # Category level
+    for category in sunburst_df["Category"].unique():
+    
+        category_data = sunburst_df[
+            sunburst_df["Category"] == category
+        ]
+    
+        category_label = category_translation.get(
+            category, category.replace("_", " ").title()
+        )
+    
+        category_id = f"Global/{category}"
+    
+        add_node(
+            category_id,
+            category_label,
+            "Global",
+            category_data,
+            global_installs
+        )
+    
+        category_installs = category_data["Installs"].sum()
+    
+        # App Type level
+        for app_type in category_data["Type"].unique():
+    
+            type_data = category_data[
+                category_data["Type"] == app_type
+            ]
+    
+            type_id = f"{category_id}/{app_type}"
+    
+            add_node(
+                type_id,
+                app_type,
+                category_id,
+                type_data,
+                category_installs
             )
-
-            nodes.append({
-                "id": band_id,
-                "parent": type_id,
-                "label": str(row["Rating_Band"]),
-                "installs": row["Total_Installs"],
-                "rating": row["Weighted_Rating"],
-                "reviews": row["Total_Reviews"],
-                "contribution": (
-                    row["Total_Installs"] /
-                    type_installs * 100
+    
+            type_installs = type_data["Installs"].sum()
+    
+            # Rating Band level
+            for band in type_data["Rating_Band"].unique():
+    
+                band_data = type_data[
+                    type_data["Rating_Band"] == band
+                ]
+    
+                add_node(
+                    f"{type_id}/{band}",
+                    str(band),
+                    type_id,
+                    band_data,
+                    type_installs
                 )
-            })
-
-# Convert nodes to DataFrame
-chart_df = pd.DataFrame(nodes)
-
-# Highlight segments above one million installs
-highlight_width = [
-    3 if value > 1000000 else 0.5
-    for value in chart_df["installs"]
-]
-
-# Create interactive chart
-fig = go.Figure(
-    go.Sunburst(
+    
+    
+    # Convert nodes into chart data
+    chart_df = pd.DataFrame(nodes)
+    
+    fig = go.Figure(go.Sunburst(
         ids=chart_df["id"],
         labels=chart_df["label"],
         parents=chart_df["parent"],
         values=chart_df["installs"],
         branchvalues="total",
-        marker=dict(
-            colors=chart_df["rating"],
-            colorscale="RdYlGn",
-            cmin=4.0,
-            cmax=5.0,
-            colorbar=dict(
-                title="Weighted Rating"
-            ),
-            line=dict(
-                color="white",
-                width=highlight_width
-            )
-        ),
+        text=chart_df["text"],
+        textinfo="text",
+        insidetextorientation="radial",
         customdata=chart_df[
-            ["installs", "rating", "reviews",
-             "contribution"]
-        ].values,
+            ["installs", "rating", "reviews", "contribution"]
+        ].to_numpy(),
         hovertemplate=(
             "<b>%{label}</b><br>"
             "Total Installs: %{customdata[0]:,.0f}<br>"
             "Weighted Rating: %{customdata[1]:.2f}<br>"
             "Total Reviews: %{customdata[2]:,.0f}<br>"
-            "Parent Contribution: "
-            "%{customdata[3]:.2f}%"
+            "Parent Contribution: %{customdata[3]:.2f}%"
             "<extra></extra>"
         ),
-        maxdepth=4
-    )
-)
-
-fig.update_layout(
-    title="Global Google Play Store App Analysis",
-    height=750,
-    margin=dict(t=60, l=10, r=10, b=10)
-)
-
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
-# ==========================================
-# STEP 9: INTERACTIVE HIERARCHICAL SUNBURST
-# ==========================================
-
-st.subheader("Global App Performance – Sunburst Chart")
-
-# Category translations
-category_translation = {
-    "BUSINESS": "வணிகம்",
-    "TRAVEL_AND_LOCAL": "Voyages et infos locales",
-    "PRODUCTIVITY": "Productividad"
-}
-
-nodes = []
-
-# Calculate weighted rating
-def weighted_rating(data):
-    total_reviews = data["Reviews"].sum()
-
-    if total_reviews == 0:
-        return 0
-
-    return (
-        (data["Rating"] * data["Reviews"]).sum()
-        / total_reviews
-    )
-
-
-# Add a hierarchy node
-def add_node(node_id, label, parent, data, parent_installs):
-    installs = data["Installs"].sum()
-    reviews = data["Reviews"].sum()
-    rating = weighted_rating(data)
-
-    contribution = (
-        installs / parent_installs * 100
-        if parent_installs > 0 else 100
-    )
-
-    display_label = f"★ {label}" if installs > 1000000 else label
-
-    nodes.append({
-        "id": node_id,
-        "label": label,
-        "text": display_label,
-        "parent": parent,
-        "installs": installs,
-        "reviews": reviews,
-        "rating": rating,
-        "contribution": contribution
-    })
-
-
-# Root level
-global_installs = sunburst_df["Installs"].sum()
-
-add_node(
-    "Global",
-    "Global",
-    "",
-    sunburst_df,
-    global_installs
-)
-
-# Category level
-for category in sunburst_df["Category"].unique():
-
-    category_data = sunburst_df[
-        sunburst_df["Category"] == category
-    ]
-
-    category_label = category_translation.get(
-        category, category.replace("_", " ").title()
-    )
-
-    category_id = f"Global/{category}"
-
-    add_node(
-        category_id,
-        category_label,
-        "Global",
-        category_data,
-        global_installs
-    )
-
-    category_installs = category_data["Installs"].sum()
-
-    # App Type level
-    for app_type in category_data["Type"].unique():
-
-        type_data = category_data[
-            category_data["Type"] == app_type
-        ]
-
-        type_id = f"{category_id}/{app_type}"
-
-        add_node(
-            type_id,
-            app_type,
-            category_id,
-            type_data,
-            category_installs
+        marker=dict(
+            colors=chart_df["rating"],
+            colorscale="RdYlGn",
+            cmin=4,
+            cmax=5,
+            showscale=True,
+            colorbar=dict(title="Weighted Rating"),
+            line=dict(width=1, color="white")
         )
-
-        type_installs = type_data["Installs"].sum()
-
-        # Rating Band level
-        for band in type_data["Rating_Band"].unique():
-
-            band_data = type_data[
-                type_data["Rating_Band"] == band
-            ]
-
-            add_node(
-                f"{type_id}/{band}",
-                str(band),
-                type_id,
-                band_data,
-                type_installs
-            )
-
-
-# Convert nodes into chart data
-chart_df = pd.DataFrame(nodes)
-
-fig = go.Figure(go.Sunburst(
-    ids=chart_df["id"],
-    labels=chart_df["label"],
-    parents=chart_df["parent"],
-    values=chart_df["installs"],
-    branchvalues="total",
-    text=chart_df["text"],
-    textinfo="text",
-    insidetextorientation="radial",
-    customdata=chart_df[
-        ["installs", "rating", "reviews", "contribution"]
-    ].to_numpy(),
-    hovertemplate=(
-        "<b>%{label}</b><br>"
-        "Total Installs: %{customdata[0]:,.0f}<br>"
-        "Weighted Rating: %{customdata[1]:.2f}<br>"
-        "Total Reviews: %{customdata[2]:,.0f}<br>"
-        "Parent Contribution: %{customdata[3]:.2f}%"
-        "<extra></extra>"
-    ),
-    marker=dict(
-        colors=chart_df["rating"],
-        colorscale="RdYlGn",
-        cmin=4,
-        cmax=5,
-        showscale=True,
-        colorbar=dict(title="Weighted Rating"),
-        line=dict(width=1, color="white")
+    ))
+    
+    fig.update_layout(
+        title="Global → Category → App Type → Rating Band",
+        height=750,
+        margin=dict(t=60, l=10, r=10, b=10)
     )
-))
-
-fig.update_layout(
-    title="Global → Category → App Type → Rating Band",
-    height=750,
-    margin=dict(t=60, l=10, r=10, b=10)
-)
-
-st.plotly_chart(fig, use_container_width=True)
-
-st.caption(
-    "★ indicates segments with more than 1 million installs. "
-    "Click a segment to explore its subcategories."
-)
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    st.caption(
+        "★ indicates segments with more than 1 million installs. "
+        "Click a segment to explore its subcategories."
+    )
+else:
+    st.warning(
+        "The Sunburst Chart is available only between "
+        "6:00 PM and 8:00 PM IST."
+    )
