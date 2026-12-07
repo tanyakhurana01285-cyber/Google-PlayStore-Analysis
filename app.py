@@ -8,6 +8,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import plotly.express as px 
 import zipfile
+import plotly.graph_objects as go
 # Page settings
 st.set_page_config(
     page_title="Google Play Store Analysis",
@@ -391,5 +392,182 @@ st.dataframe(
             "Parent_Contribution"
         ]
     ].round(2),
+    use_container_width=True
+)
+
+# ==========================================
+# STEP 9: INTERACTIVE SUNBURST CHART
+# ==========================================
+
+st.divider()
+st.subheader("Global App Performance Sunburst")
+
+# Category translations
+category_translations = {
+    "BUSINESS": "வணிகம்",
+    "TRAVEL_AND_LOCAL": "Voyages et infos locales",
+    "PRODUCTIVITY": "Productividad",
+    "HEALTH_AND_FITNESS": "Health & Fitness"
+}
+
+# Prepare hierarchical nodes
+nodes = []
+
+total_global_installs = sunburst_summary["Total_Installs"].sum()
+
+total_global_reviews = sunburst_summary["Total_Reviews"].sum()
+
+global_rating = (
+    (sunburst_summary["Weighted_Rating"] *
+     sunburst_summary["Total_Reviews"]).sum()
+    / total_global_reviews
+)
+
+# Root node
+nodes.append({
+    "id": "Global",
+    "parent": "",
+    "label": "Global",
+    "installs": total_global_installs,
+    "rating": global_rating,
+    "reviews": total_global_reviews,
+    "contribution": 100
+})
+
+# Category level
+for category in sunburst_summary["Category"].unique():
+
+    cat_df = sunburst_summary[
+        sunburst_summary["Category"] == category
+    ]
+
+    cat_installs = cat_df["Total_Installs"].sum()
+    cat_reviews = cat_df["Total_Reviews"].sum()
+
+    cat_rating = (
+        (cat_df["Weighted_Rating"] *
+         cat_df["Total_Reviews"]).sum()
+        / cat_reviews
+    )
+
+    category_id = f"Global/{category}"
+
+    nodes.append({
+        "id": category_id,
+        "parent": "Global",
+        "label": category_translations.get(
+            category, category.replace("_", " ")
+        ),
+        "installs": cat_installs,
+        "rating": cat_rating,
+        "reviews": cat_reviews,
+        "contribution": (
+            cat_installs / total_global_installs * 100
+        )
+    })
+
+    # App Type level
+    for app_type in cat_df["Type"].unique():
+
+        type_df = cat_df[cat_df["Type"] == app_type]
+
+        type_installs = type_df["Total_Installs"].sum()
+        type_reviews = type_df["Total_Reviews"].sum()
+
+        type_rating = (
+            (type_df["Weighted_Rating"] *
+             type_df["Total_Reviews"]).sum()
+            / type_reviews
+        )
+
+        type_id = f"{category_id}/{app_type}"
+
+        nodes.append({
+            "id": type_id,
+            "parent": category_id,
+            "label": app_type,
+            "installs": type_installs,
+            "rating": type_rating,
+            "reviews": type_reviews,
+            "contribution": (
+                type_installs / cat_installs * 100
+            )
+        })
+
+        # Rating Band level
+        for _, row in type_df.iterrows():
+
+            band_id = (
+                f"{type_id}/{row['Rating_Band']}"
+            )
+
+            nodes.append({
+                "id": band_id,
+                "parent": type_id,
+                "label": str(row["Rating_Band"]),
+                "installs": row["Total_Installs"],
+                "rating": row["Weighted_Rating"],
+                "reviews": row["Total_Reviews"],
+                "contribution": (
+                    row["Total_Installs"] /
+                    type_installs * 100
+                )
+            })
+
+# Convert nodes to DataFrame
+chart_df = pd.DataFrame(nodes)
+
+# Highlight segments above one million installs
+highlight_width = [
+    3 if value > 1000000 else 0.5
+    for value in chart_df["installs"]
+]
+
+# Create interactive chart
+fig = go.Figure(
+    go.Sunburst(
+        ids=chart_df["id"],
+        labels=chart_df["label"],
+        parents=chart_df["parent"],
+        values=chart_df["installs"],
+        branchvalues="total",
+        marker=dict(
+            colors=chart_df["rating"],
+            colorscale="RdYlGn",
+            cmin=4.0,
+            cmax=5.0,
+            colorbar=dict(
+                title="Weighted Rating"
+            ),
+            line=dict(
+                color="white",
+                width=highlight_width
+            )
+        ),
+        customdata=chart_df[
+            ["installs", "rating", "reviews",
+             "contribution"]
+        ].values,
+        hovertemplate=(
+            "<b>%{label}</b><br>"
+            "Total Installs: %{customdata[0]:,.0f}<br>"
+            "Weighted Rating: %{customdata[1]:.2f}<br>"
+            "Total Reviews: %{customdata[2]:,.0f}<br>"
+            "Parent Contribution: "
+            "%{customdata[3]:.2f}%"
+            "<extra></extra>"
+        ),
+        maxdepth=4
+    )
+)
+
+fig.update_layout(
+    title="Global Google Play Store App Analysis",
+    height=750,
+    margin=dict(t=60, l=10, r=10, b=10)
+)
+
+st.plotly_chart(
+    fig,
     use_container_width=True
 )
