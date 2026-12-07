@@ -974,200 +974,208 @@ else:
 # STEP 1: MONTHLY APP UPDATE HEATMAP
 # ==========================================
 
-st.divider()
-st.subheader("Interactive Monthly App Update Heatmap")
+now = datetime.now(ZoneInfo("Asia/Kolkata"))
 
-# Create a separate copy of the dataset
-calendar_df = df.copy()
+if 18 <= now.hour < 21:
 
-# Clean required columns
-calendar_df["Rating"] = pd.to_numeric(
-    calendar_df["Rating"], errors="coerce"
-)
+    st.divider()
+    st.subheader("Interactive Monthly App Update Heatmap")
 
-calendar_df["Reviews"] = pd.to_numeric(
-    calendar_df["Reviews"], errors="coerce"
-)
+    # Create a separate copy of the dataset
+    calendar_df = df.copy()
 
-calendar_df["Installs"] = pd.to_numeric(
-    calendar_df["Installs"].astype(str)
-    .str.replace(",", "")
-    .str.replace("+", ""),
-    errors="coerce"
-)
-
-# Convert app size into MB
-def convert_size(size):
-    try:
-        if "M" in str(size):
-            return float(str(size).replace("M", ""))
-        elif "k" in str(size):
-            return float(str(size).replace("k", "")) / 1024
-        else:
-            return None
-    except:
-        return None
-
-calendar_df["Size_MB"] = calendar_df["Size"].apply(convert_size)
-
-# Convert Last Updated into date
-calendar_df["Last Updated"] = pd.to_datetime(
-    calendar_df["Last Updated"],
-    errors="coerce"
-)
-
-# Apply available filters
-calendar_df = calendar_df[
-    (calendar_df["Rating"] >= 4.0) &
-    (calendar_df["Installs"] > 10000) &
-    (calendar_df["Reviews"] > 500) &
-    (calendar_df["Size_MB"].between(15, 80)) &
-    (calendar_df["Category"].str.startswith(("E", "C", "B"))) &
-    (~calendar_df["App"].str.upper().str.startswith(("X", "Y", "Z"))) &
-    (~calendar_df["App"].str.upper().str.contains("S", na=False))
-].copy()
-
-# Create month column from Last Updated
-calendar_df["Month"] = (
-    calendar_df["Last Updated"].dt.to_period("M").astype(str)
-)
-
-st.write("Eligible apps:", len(calendar_df))
-# Find top 5 eligible categories
-top5_calendar_categories = (
-    calendar_df.groupby("Category")["Installs"]
-    .sum()
-    .nlargest(5)
-    .index.tolist()
-)
-
-st.write("Top 5 Categories:", top5_calendar_categories)
-# Category selector
-selected_calendar_category = st.selectbox(
-    "Select App Category",
-    top5_calendar_categories
-)
-
-# Filter selected category
-selected_calendar_df = calendar_df[
-    calendar_df["Category"] == selected_calendar_category
-].copy()
-
-st.write(
-    "Apps in selected category:",
-    len(selected_calendar_df)
-)
-# Monthly app update activity
-monthly_data = (
-    selected_calendar_df.groupby("Month")
-    .agg(
-        Installs=("Installs", "sum"),
-        Reviews=("Reviews", "sum")
+        # Clean required columns
+    calendar_df["Rating"] = pd.to_numeric(
+        calendar_df["Rating"], errors="coerce"
     )
-    .reset_index()
-    .sort_values("Month")
-)
 
-# Month-over-month growth
-monthly_data["Growth"] = (
-    monthly_data["Installs"].pct_change() * 100
-)
+    calendar_df["Reviews"] = pd.to_numeric(
+        calendar_df["Reviews"], errors="coerce"
+    )
 
-# Three-month moving average
-monthly_data["Rolling Average"] = (
-    monthly_data["Installs"]
-    .rolling(window=3, min_periods=1)
-    .mean()
-)
-
-st.write("Monthly data:", monthly_data)
-# Identify high-growth months
-monthly_data["High Growth"] = (
-    monthly_data["Growth"] > 20
-)
-
-st.write(
-    "Months with growth above 20%:",
-    monthly_data[monthly_data["High Growth"]]["Month"].tolist()
-)
-# Generate 3-month moving average forecast
-if len(monthly_data) >= 3:
-    forecast_value = monthly_data["Installs"].tail(3).mean()
+    calendar_df["Installs"] = pd.to_numeric(
+        calendar_df["Installs"].astype(str)
+        .str.replace(",", "")
+        .str.replace("+", ""),
+        errors="coerce"
+    )
+    # Convert app size into MB
+    def convert_size(size):
+        try:
+            if "M" in str(size):
+                return float(str(size).replace("M", ""))
+            elif "k" in str(size):
+                return float(str(size).replace("k", "")) / 1024
+            else:
+                return None
+        except:
+            return None
+    
+    calendar_df["Size_MB"] = calendar_df["Size"].apply(convert_size)
+    
+    # Convert Last Updated into date
+    calendar_df["Last Updated"] = pd.to_datetime(
+        calendar_df["Last Updated"],
+        errors="coerce"
+    )
+    
+    # Apply available filters
+    calendar_df = calendar_df[
+        (calendar_df["Rating"] >= 4.0) &
+        (calendar_df["Installs"] > 10000) &
+        (calendar_df["Reviews"] > 500) &
+        (calendar_df["Size_MB"].between(15, 80)) &
+        (calendar_df["Category"].str.startswith(("E", "C", "B"))) &
+        (~calendar_df["App"].str.upper().str.startswith(("X", "Y", "Z"))) &
+        (~calendar_df["App"].str.upper().str.contains("S", na=False))
+    ].copy()
+    
+    # Create month column from Last Updated
+    calendar_df["Month"] = (
+        calendar_df["Last Updated"].dt.to_period("M").astype(str)
+    )
+    
+    st.write("Eligible apps:", len(calendar_df))
+    # Find top 5 eligible categories
+    top5_calendar_categories = (
+        calendar_df.groupby("Category")["Installs"]
+        .sum()
+        .nlargest(5)
+        .index.tolist()
+    )
+    
+    st.write("Top 5 Categories:", top5_calendar_categories)
+    # Category selector
+    selected_calendar_category = st.selectbox(
+        "Select App Category",
+        top5_calendar_categories
+    )
+    
+    # Filter selected category
+    selected_calendar_df = calendar_df[
+        calendar_df["Category"] == selected_calendar_category
+    ].copy()
+    
+    st.write(
+        "Apps in selected category:",
+        len(selected_calendar_df)
+    )
+    # Monthly app update activity
+    monthly_data = (
+        selected_calendar_df.groupby("Month")
+        .agg(
+            Installs=("Installs", "sum"),
+            Reviews=("Reviews", "sum")
+        )
+        .reset_index()
+        .sort_values("Month")
+    )
+    
+    # Month-over-month growth
+    monthly_data["Growth"] = (
+        monthly_data["Installs"].pct_change() * 100
+    )
+    
+    # Three-month moving average
+    monthly_data["Rolling Average"] = (
+        monthly_data["Installs"]
+        .rolling(window=3, min_periods=1)
+        .mean()
+    )
+    
+    st.write("Monthly data:", monthly_data)
+    # Identify high-growth months
+    monthly_data["High Growth"] = (
+        monthly_data["Growth"] > 20
+    )
+    
+    st.write(
+        "Months with growth above 20%:",
+        monthly_data[monthly_data["High Growth"]]["Month"].tolist()
+    )
+    # Generate 3-month moving average forecast
+    if len(monthly_data) >= 3:
+        forecast_value = monthly_data["Installs"].tail(3).mean()
+    else:
+        forecast_value = monthly_data["Installs"].mean()
+    
+    # Create next 3 forecast months
+    last_month = pd.Period(
+        monthly_data["Month"].max(),
+        freq="M"
+    )
+    
+    forecast_months = pd.period_range(
+        start=last_month + 1,
+        periods=3,
+        freq="M"
+    )
+    
+    forecast_df = pd.DataFrame({
+        "Month": forecast_months.astype(str),
+        "Installs": [forecast_value] * 3,
+        "Reviews": [None] * 3,
+        "Growth": [None] * 3,
+        "Rolling Average": [forecast_value] * 3,
+        "High Growth": [False] * 3,
+        "Status": ["Forecast"] * 3
+    })
+    
+    monthly_data["Status"] = "Actual"
+    
+    combined_data = pd.concat(
+        [monthly_data, forecast_df],
+        ignore_index=True
+    )
+    
+    st.write("Actual and forecast data:", combined_data)
+    # Calendar-style heatmap
+    fig_calendar = go.Figure()
+    
+    fig_calendar.add_trace(go.Heatmap(
+        x=combined_data["Month"],
+        y=["App Updates"] * len(combined_data),
+        z=[combined_data["Installs"].tolist()],
+        colorscale="YlGnBu",
+        colorbar=dict(title="Installs"),
+        customdata=combined_data[
+            ["Growth", "Rolling Average", "Reviews", "Status"]
+        ].to_numpy().reshape(1, -1, 4),
+        hovertemplate=
+            "<b>Month:</b> %{x}<br>" +
+            "<b>Installs:</b> %{z:,.0f}<br>" +
+            "<b>Growth:</b> %{customdata[0]:.2f}%<br>" +
+            "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>" +
+            "<b>Reviews:</b> %{customdata[2]}<br>" +
+            "<b>Status:</b> %{customdata[3]}<extra></extra>"
+    ))
+    
+    # Category translations
+    category_translations = {
+        "BEAUTY": "सुंदरता",
+        "BUSINESS": "வணிகம்",
+        "DATING": "Dating"
+    }
+    
+    translated_category = category_translations.get(
+        selected_calendar_category,
+        selected_calendar_category
+    )
+    
+    fig_calendar.update_layout(
+        title=f"Monthly App Update Activity - {translated_category}",
+        xaxis_title="Month",
+        yaxis_title="",
+        height=350
+    )
+    
+    st.plotly_chart(
+        fig_calendar,
+        use_container_width=True,
+        key="monthly_calendar_heatmap"
+    )
 else:
-    forecast_value = monthly_data["Installs"].mean()
-
-# Create next 3 forecast months
-last_month = pd.Period(
-    monthly_data["Month"].max(),
-    freq="M"
-)
-
-forecast_months = pd.period_range(
-    start=last_month + 1,
-    periods=3,
-    freq="M"
-)
-
-forecast_df = pd.DataFrame({
-    "Month": forecast_months.astype(str),
-    "Installs": [forecast_value] * 3,
-    "Reviews": [None] * 3,
-    "Growth": [None] * 3,
-    "Rolling Average": [forecast_value] * 3,
-    "High Growth": [False] * 3,
-    "Status": ["Forecast"] * 3
-})
-
-monthly_data["Status"] = "Actual"
-
-combined_data = pd.concat(
-    [monthly_data, forecast_df],
-    ignore_index=True
-)
-
-st.write("Actual and forecast data:", combined_data)
-# Calendar-style heatmap
-fig_calendar = go.Figure()
-
-fig_calendar.add_trace(go.Heatmap(
-    x=combined_data["Month"],
-    y=["App Updates"] * len(combined_data),
-    z=[combined_data["Installs"].tolist()],
-    colorscale="YlGnBu",
-    colorbar=dict(title="Installs"),
-    customdata=combined_data[
-        ["Growth", "Rolling Average", "Reviews", "Status"]
-    ].to_numpy().reshape(1, -1, 4),
-    hovertemplate=
-        "<b>Month:</b> %{x}<br>" +
-        "<b>Installs:</b> %{z:,.0f}<br>" +
-        "<b>Growth:</b> %{customdata[0]:.2f}%<br>" +
-        "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>" +
-        "<b>Reviews:</b> %{customdata[2]}<br>" +
-        "<b>Status:</b> %{customdata[3]}<extra></extra>"
-))
-
-# Category translations
-category_translations = {
-    "BEAUTY": "सुंदरता",
-    "BUSINESS": "வணிகம்",
-    "DATING": "Dating"
-}
-
-translated_category = category_translations.get(
-    selected_calendar_category,
-    selected_calendar_category
-)
-
-fig_calendar.update_layout(
-    title=f"Monthly App Update Activity - {translated_category}",
-    xaxis_title="Month",
-    yaxis_title="",
-    height=350
-)
-
-st.plotly_chart(
-    fig_calendar,
-    use_container_width=True,
-    key="monthly_calendar_heatmap"
-)
+    st.warning(
+        "The Monthly App Update Heatmap is available only "
+        "between 6:00 PM and 9:00 PM IST."
+    )
