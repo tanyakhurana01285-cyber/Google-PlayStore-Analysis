@@ -951,3 +951,17 @@ if not radar_plot_data.empty:
 
 else:
     st.warning("No data available for this selection.")
+# ==========================================
+# STEP 10: PERFORMANCE ANNOTATION
+# ==========================================
+
+if not radar_plot_data.empty:
+
+    best_app = radar_plot_data.loc[
+        radar_plot_data["Performance_Score"].idxmax()
+    ]
+
+    st.success(
+        f"Better Performing App Type: {best_app['Type']} "
+        f"(Score: {best_app['Performance_Score']:.2f})"
+    )
