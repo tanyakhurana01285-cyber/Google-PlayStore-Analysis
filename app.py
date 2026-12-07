@@ -706,3 +706,18 @@ st.write(
 st.write(
     radar_df["Type"].value_counts()
 )
+# ==========================================
+# STEP 3: FIND TOP 5 CATEGORIES
+# ==========================================
+
+top5_radar_categories = (
+    radar_df.groupby("Category")["Installs"]
+    .sum()
+    .sort_values(ascending=False)
+    .head(5)
+    .index.tolist()
+)
+
+st.subheader("Top 5 Categories by Installs")
+
+st.write(top5_radar_categories)
