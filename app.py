@@ -721,3 +721,54 @@ top5_radar_categories = (
 st.subheader("Top 5 Categories by Installs")
 
 st.write(top5_radar_categories)
+# ==========================================
+# STEP 4: CALCULATE PERFORMANCE METRICS
+# ==========================================
+
+# Calculate weighted rating
+radar_df["Weighted_Rating"] = (
+    radar_df["Rating"] * radar_df["Reviews"]
+)
+
+# Calculate engagement rate
+radar_df["Engagement_Rate"] = (
+    radar_df["Reviews"] /
+    radar_df["Installs"] * 100
+)
+
+# Keep only top 5 categories
+radar_top5_df = radar_df[
+    radar_df["Category"].isin(top5_radar_categories)
+].copy()
+
+# Calculate metrics for Free and Paid apps
+radar_summary = (
+    radar_top5_df
+    .groupby(["Category", "Type"])
+    .agg(
+        Average_Installs=("Installs", "mean"),
+        Weighted_Rating_Sum=("Weighted_Rating", "sum"),
+        Total_Reviews=("Reviews", "sum"),
+        Average_Size=("Size_MB", "mean"),
+        Revenue=("Revenue", "sum"),
+        Total_Installs=("Installs", "sum"),
+        Total_Weighted_Reviews=("Reviews", "sum")
+    )
+    .reset_index()
+)
+
+# Final weighted rating
+radar_summary["Weighted_Rating"] = (
+    radar_summary["Weighted_Rating_Sum"] /
+    radar_summary["Total_Weighted_Reviews"]
+)
+
+# Overall engagement rate
+radar_summary["Engagement_Rate"] = (
+    radar_summary["Total_Reviews"] /
+    radar_summary["Total_Installs"] * 100
+)
+
+st.subheader("Free vs Paid Performance Metrics")
+
+st.dataframe(radar_summary)
