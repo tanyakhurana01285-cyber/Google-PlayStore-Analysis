@@ -1293,9 +1293,6 @@ if 18 <= now.hour < 21:
        # Generate rolling three-month moving-average forecast
 monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
 
-history = monthly_data["Installs"].dropna().astype(float).tolist()
-
-forecast_values = []
         # Prepare historical installs for forecasting
         history = (
             monthly_data["Installs"]
@@ -1305,12 +1302,13 @@ forecast_values = []
         )
 
         forecast_values = []
-for _ in range(3):
-    recent_values = history[-3:]
-    next_forecast = sum(recent_values) / len(recent_values)
 
-    forecast_values.append(next_forecast)
-    history.append(next_forecast)
+        for _ in range(3):
+            recent_values = history[-3:]
+            next_forecast = sum(recent_values) / len(recent_values)
+
+            forecast_values.append(next_forecast)
+            history.append(next_forecast)
 
         last_month = pd.Period(
             monthly_data["Month"].max(), freq="M"
