@@ -983,6 +983,32 @@ if 18 <= now.hour < 21:
     st.subheader("Interactive Monthly App Update Heatmap")
 
     calendar_df = df.copy()
+    # Load Google Play Store user reviews
+    reviews_df = pd.read_csv("googleplaystore_user_reviews.csv")
+
+    # Clean sentiment subjectivity
+    reviews_df["Sentiment_Subjectivity"] = pd.to_numeric(
+        reviews_df["Sentiment_Subjectivity"],
+        errors="coerce"
+    )
+
+    reviews_df["App"] = reviews_df["App"].astype(str).str.strip()
+    calendar_df["App"] = calendar_df["App"].astype(str).str.strip()
+
+    # Calculate average subjectivity for each app
+    app_subjectivity = (
+        reviews_df.dropna(subset=["Sentiment_Subjectivity"])
+        .groupby("App")["Sentiment_Subjectivity"]
+        .mean()
+        .reset_index(name="Average_Subjectivity")
+    )
+
+    # Merge subjectivity into app data
+    calendar_df = calendar_df.merge(
+        app_subjectivity,
+        on="App",
+        how="left"
+    )
 
     # Clean required columns
     calendar_df["Rating"] = pd.to_numeric(
@@ -1024,6 +1050,7 @@ if 18 <= now.hour < 21:
         (calendar_df["Installs"] > 10000) &
         (calendar_df["Reviews"] > 500) &
         (calendar_df["Size_MB"].between(15, 80)) &
+        (calendar_df["Average_Subjectivity"] > 0.5) &
         (calendar_df["Category"].str.startswith(("E", "C", "B"), na=False)) &
         (~calendar_df["App"].str.upper().str.startswith(("X", "Y", "Z"), na=False)) &
         (~calendar_df["App"].str.upper().str.contains("S", na=False))
