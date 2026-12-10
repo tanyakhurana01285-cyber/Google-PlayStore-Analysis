@@ -315,426 +315,434 @@ else:
         "The Clustered Heatmap is available only "
         "between 3:00 PM and 5:00 PM IST."
     )
+
 # ==========================================
 # STEP 10: INTERACTIVE HIERARCHICAL SUNBURST
 # ==========================================
 
 st.header("Interactive Hierarchical Sunburst Chart")
-# Step 4: Prepare data for Sunburst Chart
-# Step 4: Prepare data for Sunburst Chart
 
-sunburst_df = df.copy()
+# Load the prepared country-level dataset
+sunburst_df = pd.read_csv("sunburst_country_data.csv")
 
-# Convert Rating into numeric
-sunburst_df["Rating"] = pd.to_numeric(
-    sunburst_df["Rating"], errors="coerce"
-)
+# ------------------------------------------
+# STEP 1: CLEAN AND PREPARE DATA
+# ------------------------------------------
 
-# Convert Reviews into numeric
-sunburst_df["Reviews"] = pd.to_numeric(
-    sunburst_df["Reviews"], errors="coerce"
-)
-
-# Clean Installs column
-sunburst_df["Installs"] = (
-    sunburst_df["Installs"]
-    .astype(str)
-    .str.replace(",", "", regex=False)
-    .str.replace("+", "", regex=False)
-)
-
-sunburst_df["Installs"] = pd.to_numeric(
-    sunburst_df["Installs"], errors="coerce"
-)
-
-# Convert Size into MB
-def convert_size_to_mb(size):
-    if pd.isna(size):
-        return None
-
-    size = str(size).strip()
-
-    if size.endswith("M"):
-        return float(size.replace("M", ""))
-
-    elif size.endswith("k"):
-        return float(size.replace("k", "")) / 1024
-
-    else:
-        return None
-
-sunburst_df["Size_MB"] = sunburst_df["Size"].apply(
-    convert_size_to_mb
-)
-
-# Remove missing values
-sunburst_df = sunburst_df.dropna(
-    subset=[
-        "Rating",
-        "Reviews",
-        "Installs",
-        "Size_MB"
-    ]
-)
-
-# Apply eligibility filters
-sunburst_df = sunburst_df[
-    (sunburst_df["Rating"] >= 4.0) &
-    (sunburst_df["Installs"] > 10000) &
-    (sunburst_df["Reviews"] > 1000) &
-    (sunburst_df["Size_MB"] >= 15) &
-    (sunburst_df["Size_MB"] <= 80)
+required_columns = [
+    "Country",
+    "Category",
+    "Category Display",
+    "App Type",
+    "Rating",
+    "Rating Band",
+    "Installs",
+    "Reviews"
 ]
 
-# Remove app names containing numbers
-sunburst_df = sunburst_df[
-    ~sunburst_df["App"].astype(str).str.contains(
-        r"\d", regex=True
-    )
+missing_columns = [
+    col for col in required_columns
+    if col not in sunburst_df.columns
 ]
 
-# Exclude categories beginning with A, C, G, S
-sunburst_df = sunburst_df[
-    ~sunburst_df["Category"].astype(str).str.startswith(
-        ("A", "C", "G", "S")
-    )
-]
+if missing_columns:
+    st.error(f"Missing columns in sunburst dataset: {missing_columns}")
 
-# Display results
-st.write(
-    "Eligible apps for Sunburst Chart:",
-    len(sunburst_df)
-)
+else:
+    # Convert numeric columns
+    for col in ["Rating", "Installs", "Reviews"]:
+        sunburst_df[col] = pd.to_numeric(
+            sunburst_df[col],
+            errors="coerce"
+        )
 
-st.write(
-    "Eligible categories:",
-    sunburst_df["Category"].nunique()
-)
+    # Remove incomplete records
+    sunburst_df = sunburst_df.dropna(
+        subset=required_columns
+    ).copy()
 
-# Step 6: Create App Type and Rating Bands
+    # Keep valid records
+    sunburst_df = sunburst_df[
+        (sunburst_df["Installs"] > 0) &
+        (sunburst_df["Reviews"] >= 0) &
+        (sunburst_df["Rating"].between(0, 5))
+    ].copy()
 
-# Clean App Type column
-sunburst_df["Type"] = (
-    sunburst_df["Type"].astype(str).str.strip()
-)
+    # Make text columns consistent
+    for col in [
+        "Country",
+        "Category",
+        "Category Display",
+        "App Type",
+        "Rating Band"
+    ]:
+        sunburst_df[col] = (
+            sunburst_df[col].astype(str).str.strip()
+        )
 
-# Keep only Free and Paid apps
-sunburst_df = sunburst_df[
-    sunburst_df["Type"].isin(["Free", "Paid"])
-]
+    # ------------------------------------------
+    # STEP 2: CATEGORY TRANSLATIONS
+    # ------------------------------------------
 
-# Create Rating Bands
-sunburst_df["Rating_Band"] = pd.cut(
-    sunburst_df["Rating"],
-    bins=[4.0, 4.2, 4.5, 4.7, 5.000001],
-    labels=[
-        "4.0–4.2",
-        "4.2–4.5",
-        "4.5–4.7",
-        "4.7–5.0"
-    ],
-    right=False
-)
-
-# Remove missing rating bands
-sunburst_df = sunburst_df.dropna(
-    subset=["Rating_Band"]
-)
-# Step 5: Select Top 5 Eligible Categories
-
-# Calculate total installs for each category
-category_installs = (
-    sunburst_df.groupby("Category")["Installs"]
-    .sum()
-    .sort_values(ascending=False)
-)
-
-# Select top 5 categories
-top5_sunburst_categories = (
-    category_installs.head(5).index.tolist()
-)
-
-# Keep only top 5 categories
-sunburst_df = sunburst_df[
-    sunburst_df["Category"].isin(
-        top5_sunburst_categories
-    )
-]
-
-# Display App Type counts
-st.subheader("App Type Distribution")
-
-st.write(
-    sunburst_df["Type"].value_counts()
-)
-# Display top 5 categories
-st.subheader("Top 5 Categories by Global Installs")
-
-st.dataframe(
-    category_installs.head(5).reset_index(),
-    use_container_width=True
-)
-
-st.write(
-    "Apps included in top 5 categories:",
-    len(sunburst_df)
-)
-
-# Display Rating Band counts
-st.subheader("Rating Band Distribution")
-
-st.write(
-    sunburst_df["Rating_Band"].value_counts()
-)
-# Step 7: Calculate weighted rating and segment totals
-
-sunburst_summary = (
-    sunburst_df.groupby(
-        ["Category", "Type", "Rating_Band"],
-        observed=True
-    )
-    .apply(
-        lambda x: pd.Series({
-            "Total_Installs": x["Installs"].sum(),
-            "Total_Reviews": x["Reviews"].sum(),
-            "Weighted_Rating": (
-                (x["Rating"] * x["Reviews"]).sum()
-                / x["Reviews"].sum()
-            )
-        }),
-        include_groups=False
-    )
-    .reset_index()
-)
-
-# Display summary
-st.subheader("Sunburst Segment Calculations")
-
-st.dataframe(
-    sunburst_summary.round(2),
-    use_container_width=True
-)
-# Step 8: Calculate Parent Contribution
-
-# Calculate total installs for each category
-category_totals = (
-    sunburst_df.groupby("Category")["Installs"]
-    .sum()
-)
-
-# Calculate total installs for each App Type
-type_totals = (
-    sunburst_df.groupby(
-        ["Category", "Type"]
-    )["Installs"].sum()
-)
-
-# Calculate percentage contribution
-sunburst_summary["Parent_Contribution"] = (
-    sunburst_summary.apply(
-        lambda row: (
-            row["Total_Installs"] /
-            type_totals.loc[
-                (row["Category"], row["Type"])
-            ] * 100
-        ),
-        axis=1
-    )
-)
-
-# Display percentage contribution
-st.subheader("Parent Contribution Analysis")
-
-st.dataframe(
-    sunburst_summary[
-        [
-            "Category",
-            "Type",
-            "Rating_Band",
-            "Total_Installs",
-            "Parent_Contribution"
-        ]
-    ].round(2),
-    use_container_width=True
-)
-
-# ==========================================
-# STEP 9: INTERACTIVE HIERARCHICAL SUNBURST
-# ==========================================
-
-# Sunburst Chart: Visible only from 6 PM to 8 PM IST
-now = datetime.now(ZoneInfo("Asia/Kolkata"))
-
-if 18 <= now.hour < 20:
-    st.subheader("Global App Performance – Sunburst Chart")
-    
-    # Category translations
     category_translation = {
         "BUSINESS": "வணிகம்",
         "TRAVEL_AND_LOCAL": "Voyages et infos locales",
         "PRODUCTIVITY": "Productividad"
     }
-    
-    nodes = []
 
-    # Calculate weighted rating
-    def weighted_rating(data):
-        total_reviews = data["Reviews"].sum()
-    
-        if total_reviews == 0:
-            return 0
-    
-        return (
-            (data["Rating"] * data["Reviews"]).sum()
-            / total_reviews
+    def get_category_label(category, display_name):
+        translated = category_translation.get(
+            str(category).upper()
         )
-    
-    
-    # Add a hierarchy node
-    def add_node(node_id, label, parent, data, parent_installs):
-        installs = data["Installs"].sum()
-        reviews = data["Reviews"].sum()
-        rating = weighted_rating(data)
-    
-        contribution = (
-            installs / parent_installs * 100
-            if parent_installs > 0 else 100
-        )
-    
-        display_label = f"★ {label}" if installs > 1000000 else label
-    
-        nodes.append({
-            "id": node_id,
-            "label": label,
-            "text": display_label,
-            "parent": parent,
-            "installs": installs,
-            "reviews": reviews,
-            "rating": rating,
-            "contribution": contribution
-        })
-    
-    
-    # Root level
-    global_installs = sunburst_df["Installs"].sum()
-    
-    add_node(
-        "Global",
-        "Global",
-        "",
-        sunburst_df,
-        global_installs
+
+        if translated:
+            return translated
+
+        if pd.notna(display_name) and str(display_name).strip():
+            return str(display_name)
+
+        return str(category)
+
+    # ------------------------------------------
+    # STEP 3: SELECT TOP FIVE CATEGORIES
+    # ------------------------------------------
+
+    category_totals = (
+        sunburst_df.groupby("Category")["Installs"]
+        .sum()
+        .sort_values(ascending=False)
     )
-    
-    # Category level
-    for category in sunburst_df["Category"].unique():
-    
-        category_data = sunburst_df[
-            sunburst_df["Category"] == category
-        ]
-    
-        category_label = category_translation.get(
-            category, category.replace("_", " ").title()
+
+    top_five_categories = category_totals.head(5).index.tolist()
+
+    sunburst_df = sunburst_df[
+        sunburst_df["Category"].isin(top_five_categories)
+    ].copy()
+
+    # ------------------------------------------
+    # STEP 4: INTERACTIVE FILTERS
+    # ------------------------------------------
+
+    st.subheader("Filter Sunburst Chart")
+
+    filter_col1, filter_col2 = st.columns(2)
+
+    with filter_col1:
+        country_options = ["All Countries"] + sorted(
+            sunburst_df["Country"].unique().tolist()
         )
-    
-        category_id = f"Global/{category}"
-    
-        add_node(
-            category_id,
-            category_label,
-            "Global",
-            category_data,
-            global_installs
+
+        selected_country = st.selectbox(
+            "Select Country",
+            country_options,
+            key="sunburst_country_filter"
         )
-    
-        category_installs = category_data["Installs"].sum()
-    
-        # App Type level
-        for app_type in category_data["Type"].unique():
-    
-            type_data = category_data[
-                category_data["Type"] == app_type
-            ]
-    
-            type_id = f"{category_id}/{app_type}"
-    
-            add_node(
-                type_id,
-                app_type,
-                category_id,
-                type_data,
-                category_installs
-            )
-    
-            type_installs = type_data["Installs"].sum()
-    
-            # Rating Band level
-            for band in type_data["Rating_Band"].unique():
-    
-                band_data = type_data[
-                    type_data["Rating_Band"] == band
-                ]
-    
-                add_node(
-                    f"{type_id}/{band}",
-                    str(band),
-                    type_id,
-                    band_data,
-                    type_installs
+
+    with filter_col2:
+        category_options = ["All Categories"] + top_five_categories
+
+        selected_category = st.selectbox(
+            "Select Category",
+            category_options,
+            format_func=lambda x: (
+                "All Categories"
+                if x == "All Categories"
+                else get_category_label(
+                    x,
+                    sunburst_df.loc[
+                        sunburst_df["Category"] == x,
+                        "Category Display"
+                    ].iloc[0]
                 )
-    
-    
-    # Convert nodes into chart data
-    chart_df = pd.DataFrame(nodes)
-    
-    fig = go.Figure(go.Sunburst(
-        ids=chart_df["id"],
-        labels=chart_df["label"],
-        parents=chart_df["parent"],
-        values=chart_df["installs"],
-        branchvalues="total",
-        text=chart_df["text"],
-        textinfo="text",
-        insidetextorientation="radial",
-        customdata=chart_df[
-            ["installs", "rating", "reviews", "contribution"]
-        ].to_numpy(),
-        hovertemplate=(
-            "<b>%{label}</b><br>"
-            "Total Installs: %{customdata[0]:,.0f}<br>"
-            "Weighted Rating: %{customdata[1]:.2f}<br>"
-            "Total Reviews: %{customdata[2]:,.0f}<br>"
-            "Parent Contribution: %{customdata[3]:.2f}%"
-            "<extra></extra>"
-        ),
-        marker=dict(
-            colors=chart_df["rating"],
-            colorscale="RdYlGn",
-            cmin=4,
-            cmax=5,
-            showscale=True,
-            colorbar=dict(title="Weighted Rating"),
-            line=dict(width=1, color="white")
+            ),
+            key="sunburst_category_filter"
         )
-    ))
-    
-    fig.update_layout(
-        title="Global → Category → App Type → Rating Band",
-        height=750,
-        margin=dict(t=60, l=10, r=10, b=10)
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
-    
-    st.caption(
-        "★ indicates segments with more than 1 million installs. "
-        "Click a segment to explore its subcategories."
-    )
-else:
-    st.warning(
-        "The Sunburst Chart is available only between "
-        "6:00 PM and 8:00 PM IST."
-    )
+
+    filtered_sunburst_df = sunburst_df.copy()
+
+    if selected_country != "All Countries":
+        filtered_sunburst_df = filtered_sunburst_df[
+            filtered_sunburst_df["Country"] == selected_country
+        ]
+
+    if selected_category != "All Categories":
+        filtered_sunburst_df = filtered_sunburst_df[
+            filtered_sunburst_df["Category"] == selected_category
+        ]
+
+    # ------------------------------------------
+    # STEP 5: CALCULATE WEIGHTED RATINGS
+    # ------------------------------------------
+
+    def calculate_weighted_rating(group):
+        total_reviews = group["Reviews"].sum()
+
+        if total_reviews > 0:
+            return (
+                (group["Rating"] * group["Reviews"]).sum()
+                / total_reviews
+            )
+
+        return group["Rating"].mean()
+
+    # ------------------------------------------
+    # STEP 6: BUILD HIERARCHICAL SUNBURST NODES
+    # ------------------------------------------
+
+    if filtered_sunburst_df.empty:
+        st.warning("No records available for the selected filters.")
+
+    else:
+        nodes = []
+
+        def add_sunburst_node(
+            node_id,
+            label,
+            parent_id,
+            group,
+            parent_installs
+        ):
+            installs = float(group["Installs"].sum())
+            reviews = float(group["Reviews"].sum())
+
+            weighted_rating = calculate_weighted_rating(group)
+
+            contribution = (
+                (installs / parent_installs) * 100
+                if parent_installs > 0
+                else 0
+            )
+
+            nodes.append({
+                "id": node_id,
+                "label": label,
+                "parent": parent_id,
+                "installs": installs,
+                "rating": weighted_rating,
+                "reviews": reviews,
+                "contribution": contribution
+            })
+
+        # Root node
+        total_installs = float(
+            filtered_sunburst_df["Installs"].sum()
+        )
+
+        add_sunburst_node(
+            "root",
+            "All Countries",
+            "",
+            filtered_sunburst_df,
+            total_installs
+        )
+
+        # Country level
+        for country, country_group in filtered_sunburst_df.groupby(
+            "Country"
+        ):
+            country_id = f"country|{country}"
+
+            country_installs = country_group["Installs"].sum()
+
+            add_sunburst_node(
+                country_id,
+                country,
+                "root",
+                country_group,
+                total_installs
+            )
+
+            # Category level
+            for category, category_group in country_group.groupby(
+                "Category"
+            ):
+                category_id = (
+                    f"{country_id}|category|{category}"
+                )
+
+                category_display = category_group[
+                    "Category Display"
+                ].iloc[0]
+
+                category_label = get_category_label(
+                    category,
+                    category_display
+                )
+
+                category_installs = category_group[
+                    "Installs"
+                ].sum()
+
+                add_sunburst_node(
+                    category_id,
+                    category_label,
+                    country_id,
+                    category_group,
+                    country_installs
+                )
+
+                # App Type level
+                for app_type, type_group in category_group.groupby(
+                    "App Type"
+                ):
+                    type_id = (
+                        f"{category_id}|type|{app_type}"
+                    )
+
+                    type_installs = type_group[
+                        "Installs"
+                    ].sum()
+
+                    add_sunburst_node(
+                        type_id,
+                        app_type,
+                        category_id,
+                        type_group,
+                        category_installs
+                    )
+
+                    # Rating Band level
+                    for rating_band, band_group in type_group.groupby(
+                        "Rating Band"
+                    ):
+                        band_id = (
+                            f"{type_id}|band|{rating_band}"
+                        )
+
+                        add_sunburst_node(
+                            band_id,
+                            str(rating_band),
+                            type_id,
+                            band_group,
+                            type_installs
+                        )
+
+        # ------------------------------------------
+        # STEP 7: CREATE SUNBURST DATAFRAME
+        # ------------------------------------------
+
+        chart_df = pd.DataFrame(nodes)
+
+        # Add star marker for nodes with over 1 million installs
+        chart_df["text"] = chart_df["installs"].apply(
+            lambda x: "★" if x > 1000000 else ""
+        )
+
+        # ------------------------------------------
+        # STEP 8: DISPLAY SUMMARY
+        # ------------------------------------------
+
+        summary_col1, summary_col2, summary_col3 = st.columns(3)
+
+        summary_col1.metric(
+            "Country-App Records",
+            f"{len(filtered_sunburst_df):,}"
+        )
+
+        summary_col2.metric(
+            "Total Installs",
+            f"{filtered_sunburst_df['Installs'].sum():,.0f}"
+        )
+
+        summary_col3.metric(
+            "Countries",
+            filtered_sunburst_df["Country"].nunique()
+        )
+
+        st.caption(
+            "Install values are country-level minimum-install estimates "
+            "from the prepared dataset."
+        )
+
+        # ------------------------------------------
+        # STEP 9: TIME-BASED VISUALIZATION
+        # ------------------------------------------
+
+        now = datetime.now(ZoneInfo("Asia/Kolkata"))
+
+        if 18 <= now.hour < 20:
+
+            st.subheader(
+                "Country → Category → App Type → Rating Band"
+            )
+
+            # ------------------------------------------
+            # STEP 10: INTERACTIVE SUNBURST CHART
+            # ------------------------------------------
+
+            fig = go.Figure(
+                go.Sunburst(
+                    ids=chart_df["id"],
+                    labels=chart_df["label"],
+                    parents=chart_df["parent"],
+                    values=chart_df["installs"],
+                    branchvalues="total",
+                    sort=False,
+                    maxdepth=-1,
+                    text=chart_df["text"],
+                    textinfo="label+text",
+                    insidetextorientation="radial",
+
+                    marker=dict(
+                        colors=chart_df["rating"],
+                        colorscale="RdYlGn",
+                        cmin=4,
+                        cmax=5,
+                        colorbar=dict(
+                            title="Weighted Rating"
+                        ),
+                        line=dict(
+                            color="white",
+                            width=1
+                        )
+                    ),
+
+                    customdata=chart_df[
+                        ["rating", "reviews", "contribution"]
+                    ].values,
+
+                    hovertemplate=(
+                        "<b>%{label}</b><br>"
+                        "Installs: %{value:,.0f}<br>"
+                        "Weighted Rating: %{customdata[0]:.2f}<br>"
+                        "Total Reviews: %{customdata[1]:,.0f}<br>"
+                        "Parent Contribution: %{customdata[2]:.2f}%"
+                        "<extra></extra>"
+                    )
+                )
+            )
+
+            fig.update_layout(
+                title=(
+                    "Google Play Store: Country-Based "
+                    "Hierarchical App Analysis"
+                ),
+                height=750,
+                margin=dict(
+                    t=70,
+                    l=10,
+                    r=10,
+                    b=10
+                )
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+            st.info(
+                "Click any segment to drill down into its child level. "
+                "Use the center of the chart to move back to the parent level. "
+                "★ indicates more than 1 million installs."
+            )
+
+        else:
+            st.warning(
+                "The interactive Sunburst Chart is available "
+                "only between 6:00 PM and 8:00 PM IST."
+            )
+
 
 # ==========================================
 # STEP 11: FREE VS PAID RADAR CHART
