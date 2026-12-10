@@ -411,18 +411,6 @@ st.write(
     sunburst_df["Category"].nunique()
 )
 
-# Display top 5 categories
-st.subheader("Top 5 Categories by Global Installs")
-
-st.dataframe(
-    category_installs.head(5).reset_index(),
-    use_container_width=True
-)
-
-st.write(
-    "Apps included in top 5 categories:",
-    len(sunburst_df)
-)
 # Step 6: Create App Type and Rating Bands
 
 # Clean App Type column
@@ -478,6 +466,18 @@ st.subheader("App Type Distribution")
 
 st.write(
     sunburst_df["Type"].value_counts()
+)
+# Display top 5 categories
+st.subheader("Top 5 Categories by Global Installs")
+
+st.dataframe(
+    category_installs.head(5).reset_index(),
+    use_container_width=True
+)
+
+st.write(
+    "Apps included in top 5 categories:",
+    len(sunburst_df)
 )
 
 # Display Rating Band counts
