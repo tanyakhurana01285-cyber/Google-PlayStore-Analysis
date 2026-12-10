@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import seaborn as sns
@@ -31,6 +30,153 @@ top10_categories = pd.read_csv(
 with zipfile.ZipFile("googleplaystore.csv.zip", "r") as zip_ref:
     with zip_ref.open("googleplaystore.csv") as file:
         df = pd.read_csv(file)
+# ==========================================
+# CLUSTERED HEATMAP DATA CLEANING
+# ==========================================
+
+cluster_df = df.copy()
+
+# Clean Rating and Reviews
+cluster_df["Rating"] = pd.to_numeric(
+    cluster_df["Rating"], errors="coerce"
+)
+
+cluster_df["Reviews"] = pd.to_numeric(
+    cluster_df["Reviews"], errors="coerce"
+)
+
+# Clean Installs
+cluster_df["Installs"] = pd.to_numeric(
+    cluster_df["Installs"].astype(str)
+    .str.replace(",", "", regex=False)
+    .str.replace("+", "", regex=False),
+    errors="coerce"
+)
+
+# Convert Size into MB
+def cluster_size_to_mb(size):
+    try:
+        size = str(size).strip()
+
+        if size.endswith("M"):
+            return float(size.replace("M", ""))
+
+        elif size.endswith("k"):
+            return float(size.replace("k", "")) / 1024
+
+        return None
+    except:
+        return None
+
+cluster_df["Size_MB"] = cluster_df["Size"].apply(
+    cluster_size_to_mb
+)
+
+# Convert Last Updated into datetime
+cluster_df["Last Updated"] = pd.to_datetime(
+    cluster_df["Last Updated"],
+    errors="coerce"
+)
+
+# Apply January and eligibility filters
+cluster_df = cluster_df[
+    (cluster_df["Rating"] >= 4.0) &
+    (cluster_df["Size_MB"] > 10) &
+    (cluster_df["Installs"] >= 10000) &
+    (cluster_df["Reviews"] > 1000) &
+    (cluster_df["Last Updated"].dt.month == 1) &
+    (~cluster_df["App"].astype(str).str.contains(
+        r"\d", regex=True
+    ))
+].copy()
+# ==========================================
+# CALCULATE CATEGORY PERFORMANCE METRICS
+# ==========================================
+
+# Calculate metrics for each category
+category_metrics = (
+    cluster_df.groupby("Category")
+    .apply(
+        lambda x: pd.Series({
+            "Weighted_Rating": (
+                (x["Rating"] * x["Reviews"]).sum()
+                / x["Reviews"].sum()
+            ),
+            "Total_Reviews": x["Reviews"].sum(),
+            "Total_Installs": x["Installs"].sum(),
+            "Average_Size": x["Size_MB"].mean(),
+            "Engagement_Rate": (
+                x["Reviews"].sum()
+                / x["Installs"].sum() * 100
+            ),
+            "Update_Frequency": x["App"].nunique()
+        }),
+        include_groups=False
+    )
+    .reset_index()
+)
+
+# Select top 10 categories by total installs
+category_metrics = (
+    category_metrics
+    .sort_values("Total_Installs", ascending=False)
+    .head(10)
+    .set_index("Category")
+)
+
+st.subheader("Top 10 Category Performance Metrics")
+
+st.dataframe(
+    category_metrics.round(2),
+    use_container_width=True
+)
+# ==========================================
+# Z-SCORE NORMALIZATION
+# ==========================================
+
+cluster_metrics = [
+    "Weighted_Rating",
+    "Total_Reviews",
+    "Total_Installs",
+    "Average_Size",
+    "Engagement_Rate",
+    "Update_Frequency"
+]
+
+# Normalize all six metrics using Z-score
+normalized_cluster_metrics = category_metrics[cluster_metrics].copy()
+
+for metric in cluster_metrics:
+    mean_value = normalized_cluster_metrics[metric].mean()
+    std_value = normalized_cluster_metrics[metric].std(ddof=0)
+
+    if std_value == 0:
+        normalized_cluster_metrics[metric] = 0
+    else:
+        normalized_cluster_metrics[metric] = (
+            normalized_cluster_metrics[metric] - mean_value
+        ) / std_value
+
+# Calculate equal-weighted composite score
+category_metrics["Composite_Score"] = (
+    normalized_cluster_metrics[cluster_metrics].mean(axis=1)
+)
+
+# Dynamically rank categories
+category_metrics["Rank"] = (
+    category_metrics["Composite_Score"]
+    .rank(ascending=False, method="dense")
+    .astype(int)
+)
+
+st.subheader("Category Composite Performance Ranking")
+
+st.dataframe(
+    category_metrics[
+        ["Composite_Score", "Rank"]
+    ].sort_values("Rank"),
+    use_container_width=True
+)
 # Metrics
 metrics = [
     "Weighted_Rating",
@@ -81,46 +227,66 @@ with col2:
 
 st.divider()
 
-# Data selector
-st.subheader("Clustered Heatmap")
+# ==========================================
+# INTERACTIVE CLUSTERED HEATMAP
+# ==========================================
 
-choice = st.radio(
-    "Choose data type:",
-    ["Normalized Data", "Raw Data"],
-    horizontal=True
-)
-
-# Check Indian time
 now = datetime.now(ZoneInfo("Asia/Kolkata"))
-current_time = now.time()
 
-if current_time.hour >= 15 and current_time.hour < 17:
+if 15 <= now.hour < 17:
 
-    st.success("Heatmap is available.")
+    st.subheader("Interactive Clustered Heatmap")
 
-    # Prepare normalized data for clustering
-    cluster_data = normalized_df.loc[
-        top10_categories, metrics
-    ].copy()
+    choice = st.radio(
+        "Choose data type:",
+        ["Normalized Data", "Raw Data"],
+        horizontal=True,
+        key="cluster_data_choice"
+    )
 
-    cluster_data["Average_Size"] *= -1
-
-    # Prepare selected display data
+    # Select raw or normalized values
     if choice == "Raw Data":
-        display_data = category_data.loc[
-            top10_categories, metrics
-        ].copy()
+        display_data = category_metrics[cluster_metrics].copy()
     else:
-        display_data = cluster_data.copy()
+        display_data = normalized_cluster_metrics.copy()
 
-    # Hierarchical clustering
+    # Identify top 3 and bottom 3 categories
+    top3 = set(
+        category_metrics.nlargest(
+            3, "Composite_Score"
+        ).index
+    )
+
+    bottom3 = set(
+        category_metrics.nsmallest(
+            3, "Composite_Score"
+        ).index
+    )
+
+    # Add ranking annotations to category names
+    display_labels = []
+
+    for category in display_data.index:
+
+        if category in top3:
+            display_labels.append(f"★ {category} (Top 3)")
+
+        elif category in bottom3:
+            display_labels.append(f"▼ {category} (Bottom 3)")
+
+        else:
+            display_labels.append(category)
+
+    display_data.index = display_labels
+
+    # Hierarchical clustering based on normalized metrics
     cluster_linkage = linkage(
-        cluster_data,
+        normalized_cluster_metrics[cluster_metrics],
         method="ward",
         metric="euclidean"
     )
 
-    # Create heatmap
+    # Create clustered heatmap
     graph = sns.clustermap(
         display_data,
         row_linkage=cluster_linkage,
@@ -129,29 +295,26 @@ if current_time.hour >= 15 and current_time.hour < 17:
         annot=True,
         fmt=".2f",
         linewidths=0.5,
-        figsize=(12, 8)
+        figsize=(14, 9)
     )
 
     graph.fig.suptitle(
-        "Google Play Store Clustered Performance Heatmap",
+        "Top 10 App Categories – Performance Heatmap",
         y=1.02
     )
 
     st.pyplot(graph.fig)
     plt.close(graph.fig)
 
-else:
-    st.warning(
-        "The heatmap is available only between "
-        "3:00 PM and 5:00 PM IST."
+    st.caption(
+        "★ Top 3 categories | ▼ Bottom 3 categories"
     )
 
-st.divider()
-
-st.caption(
-    "Note: Engagement Rate and Update Frequency "
-    "are unavailable in the original dataset."
-)
+else:
+    st.warning(
+        "The Clustered Heatmap is available only "
+        "between 3:00 PM and 5:00 PM IST."
+    )
 # ==========================================
 # STEP 10: INTERACTIVE HIERARCHICAL SUNBURST
 # ==========================================
