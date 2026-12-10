@@ -1290,8 +1290,27 @@ if 18 <= now.hour < 21:
             monthly_data[monthly_data["High Growth"]]["Month"].tolist()
         )
 
-        # Generate forecast
-        forecast_value = monthly_data["Installs"].tail(3).mean()
+       # Generate rolling three-month moving-average forecast
+monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
+
+history = monthly_data["Installs"].dropna().astype(float).tolist()
+
+forecast_values = []
+        # Prepare historical installs for forecasting
+        history = (
+            monthly_data["Installs"]
+            .dropna()
+            .astype(float)
+            .tolist()
+        )
+
+        forecast_values = []
+for _ in range(3):
+    recent_values = history[-3:]
+    next_forecast = sum(recent_values) / len(recent_values)
+
+    forecast_values.append(next_forecast)
+    history.append(next_forecast)
 
         last_month = pd.Period(
             monthly_data["Month"].max(), freq="M"
@@ -1305,10 +1324,10 @@ if 18 <= now.hour < 21:
 
         forecast_df = pd.DataFrame({
             "Month": forecast_months.astype(str),
-            "Installs": [forecast_value] * 3,
+            "Installs": forecast_values,
             "Reviews": [None] * 3,
             "Growth": [None] * 3,
-            "Rolling Average": [forecast_value] * 3,
+            "Rolling Average": forecast_values,
             "High Growth": [False] * 3,
             "Status": ["Forecast"] * 3
         })
@@ -1353,7 +1372,28 @@ if 18 <= now.hour < 21:
             showscale=True,
             colorbar=dict(title="Installs")
         ))
+        # Highlight months with growth above 20%
+        high_growth_data = actual_data[
+            actual_data["Growth"] > 20
+        ]
 
+        fig_calendar.add_trace(go.Scatter(
+            x=high_growth_data["Month"],
+            y=["Actual"] * len(high_growth_data),
+            mode="markers",
+            marker=dict(
+                symbol="square",
+                size=18,
+                color="red",
+                line=dict(color="black", width=1)
+            ),
+            name="Growth Above 20%",
+            hovertemplate=(
+                "<b>High Growth Month</b><br>"
+                "Month: %{x}<br>"
+                "Growth exceeded 20%<extra></extra>"
+            )
+        ))
         # Forecast values
         fig_calendar.add_trace(go.Heatmap(
             x=forecast_data["Month"],
@@ -1379,7 +1419,7 @@ if 18 <= now.hour < 21:
         category_translations = {
             "BEAUTY": "सुंदरता",
             "BUSINESS": "வணிகம்",
-            "DATING": "Dating"
+            "DATING": "Partnersuche"
         }
 
         translated_category = category_translations.get(
