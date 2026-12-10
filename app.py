@@ -1290,8 +1290,8 @@ if 18 <= now.hour < 21:
             monthly_data[monthly_data["High Growth"]]["Month"].tolist()
         )
 
-       # Generate rolling three-month moving-average forecast
-monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
+               # Generate rolling three-month moving-average forecast
+        monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
 
         # Prepare historical installs for forecasting
         history = (
@@ -1312,12 +1312,6 @@ monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
 
         last_month = pd.Period(
             monthly_data["Month"].max(), freq="M"
-        )
-
-        forecast_months = pd.period_range(
-            start=last_month + 1,
-            periods=3,
-            freq="M"
         )
 
         forecast_df = pd.DataFrame({
