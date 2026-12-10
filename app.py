@@ -410,26 +410,6 @@ st.write(
     "Eligible categories:",
     sunburst_df["Category"].nunique()
 )
-# Step 5: Select Top 5 Eligible Categories
-
-# Calculate total installs for each category
-category_installs = (
-    sunburst_df.groupby("Category")["Installs"]
-    .sum()
-    .sort_values(ascending=False)
-)
-
-# Select top 5 categories
-top5_sunburst_categories = (
-    category_installs.head(5).index.tolist()
-)
-
-# Keep only top 5 categories
-sunburst_df = sunburst_df[
-    sunburst_df["Category"].isin(
-        top5_sunburst_categories
-    )
-]
 
 # Display top 5 categories
 st.subheader("Top 5 Categories by Global Installs")
@@ -472,6 +452,26 @@ sunburst_df["Rating_Band"] = pd.cut(
 sunburst_df = sunburst_df.dropna(
     subset=["Rating_Band"]
 )
+# Step 5: Select Top 5 Eligible Categories
+
+# Calculate total installs for each category
+category_installs = (
+    sunburst_df.groupby("Category")["Installs"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# Select top 5 categories
+top5_sunburst_categories = (
+    category_installs.head(5).index.tolist()
+)
+
+# Keep only top 5 categories
+sunburst_df = sunburst_df[
+    sunburst_df["Category"].isin(
+        top5_sunburst_categories
+    )
+]
 
 # Display App Type counts
 st.subheader("App Type Distribution")
