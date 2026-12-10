@@ -1004,35 +1004,23 @@ selected_radar_category = st.selectbox(
 )
 
 st.write("Selected:", selected_radar_category)
+
 # ==========================================
 # STEP 8: PREPARE RADAR CHART DATA
 # ==========================================
 
+normalized_columns = [
+    metric + "_Normalized"
+    for metric in radar_metrics
+]
+
 if selected_radar_category == "Overall Comparison":
 
     radar_plot_data = (
-        radar_top5_df
-        .groupby("Type")
-        .agg(
-            Average_Installs=("Installs", "mean"),
-            Weighted_Rating_Sum=("Weighted_Rating", "sum"),
-            Total_Reviews=("Reviews", "sum"),
-            Average_Size=("Size_MB", "mean"),
-            Revenue=("Revenue", "sum"),
-            Total_Installs=("Installs", "sum"),
-            Total_Weighted_Reviews=("Reviews", "sum")
-        )
+        radar_summary
+        .groupby("Type")[normalized_columns]
+        .mean()
         .reset_index()
-    )
-
-    radar_plot_data["Weighted_Rating"] = (
-        radar_plot_data["Weighted_Rating_Sum"] /
-        radar_plot_data["Total_Weighted_Reviews"]
-    )
-
-    radar_plot_data["Engagement_Rate"] = (
-        radar_plot_data["Total_Reviews"] /
-        radar_plot_data["Total_Installs"] * 100
     )
 
 else:
@@ -1041,18 +1029,9 @@ else:
         radar_summary["Category"] == selected_radar_category
     ].copy()
 
-# Normalize selected data for the radar chart
-for metric in radar_metrics:
-
-    radar_plot_data[metric + "_Normalized"] = (
-        radar_plot_data[metric].rank(pct=True) * 100
-    )
-
-# Calculate selected comparison scores
+# Calculate composite performance score
 radar_plot_data["Performance_Score"] = (
-    radar_plot_data[
-        [metric + "_Normalized" for metric in radar_metrics]
-    ].mean(axis=1)
+    radar_plot_data[normalized_columns].mean(axis=1)
 )
 
 st.subheader("Prepared Radar Chart Data")
@@ -1060,10 +1039,12 @@ st.subheader("Prepared Radar Chart Data")
 st.dataframe(
     radar_plot_data[
         ["Type"] +
-        [metric + "_Normalized" for metric in radar_metrics] +
+        normalized_columns +
         ["Performance_Score"]
-    ]
+    ].round(2)
 )
+
+
 # ==========================================
 # STEP 11: TIME-RESTRICTED RADAR CHART
 # ==========================================
@@ -1312,6 +1293,11 @@ if 18 <= now.hour < 21:
 
         last_month = pd.Period(
             monthly_data["Month"].max(), freq="M"
+        )
+        forecast_months = pd.period_range(
+            start=last_month + 1,
+            periods=3,
+            freq="M"
         )
 
         forecast_df = pd.DataFrame({
