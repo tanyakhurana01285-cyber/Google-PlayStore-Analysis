@@ -1,0 +1,842 @@
+Country,country,App Name,app_id,Category,Category Display,App Type,Rating,Rating Band,Installs,Reviews,Size (MB)
+India,in,Kundli - Free Horoscope,com.vedicrishiastro.kundli,Lifestyle,Lifestyle,Free,4.0973077,4.0–4.2,1000000.0,10962.0,24.0
+United States,us,iLovePDF - PDF Editor & Reader,com.ilovepdf.www,Productivity,Productividad,Free,4.5184464,4.5–4.7,10000000.0,1299.0,50.0
+India,in,iLovePDF - PDF Editor & Reader,com.ilovepdf.www,Productivity,Productividad,Free,4.531695,4.5–4.7,10000000.0,10819.0,50.0
+Brazil,br,iLovePDF - PDF Editor & Reader,com.ilovepdf.www,Productivity,Productividad,Free,4.8305445,4.7–5.0,10000000.0,7827.0,50.0
+Indonesia,id,iLovePDF - PDF Editor & Reader,com.ilovepdf.www,Productivity,Productividad,Free,4.8064322,4.7–5.0,10000000.0,7646.0,50.0
+Mexico,mx,iLovePDF - PDF Editor & Reader,com.ilovepdf.www,Productivity,Productividad,Free,4.8330536,4.7–5.0,10000000.0,5254.0,50.0
+India,in,Document Scanner - (Made in India) PDF Creator,com.cv.docscanner,Productivity,Productividad,Free,4.577592,4.5–4.7,50000000.0,211287.0,33.0
+Indonesia,id,Document Scanner - (Made in India) PDF Creator,com.cv.docscanner,Productivity,Productividad,Free,4.8460526,4.7–5.0,50000000.0,1270.0,33.0
+United States,us,AstroTalk - Astrology Predictions by Astrologers,com.astrotalk,Lifestyle,Lifestyle,Free,4.7134504,4.7–5.0,50000000.0,1653.0,32.0
+India,in,AstroTalk - Astrology Predictions by Astrologers,com.astrotalk,Lifestyle,Lifestyle,Free,4.6079164,4.5–4.7,50000000.0,255693.0,32.0
+United States,us,Resume Builder App Free - PDF Templates & CV Maker,app.uncaughtexception.snapresume2,Productivity,Productividad,Free,4.5544267,4.5–4.7,500000.0,2995.0,40.0
+India,in,"Astroyogi Astrologer: Best Psychic, Tarot Reader",com.netway.phone.advice,Lifestyle,Lifestyle,Free,4.602671,4.5–4.7,10000000.0,81355.0,42.0
+United States,us,Resume Builder - Free Resume App + PDF Templates,com.resume.builder.resumecom,Productivity,Productividad,Free,4.4755783,4.2–4.5,500000.0,1286.0,19.0
+United States,us,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.8389997,4.7–5.0,100000000.0,132482.0,46.0
+India,in,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.702582,4.7–5.0,100000000.0,310931.0,46.0
+Brazil,br,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.894318,4.7–5.0,100000000.0,432205.0,46.0
+Indonesia,id,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.8677564,4.7–5.0,100000000.0,148027.0,46.0
+Mexico,mx,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.892705,4.7–5.0,100000000.0,143752.0,46.0
+United Kingdom,gb,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.8456764,4.7–5.0,100000000.0,34109.0,46.0
+Germany,de,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.83371,4.7–5.0,100000000.0,51850.0,46.0
+Japan,jp,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.770587,4.7–5.0,100000000.0,10636.0,46.0
+South Korea,kr,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.9191813,4.7–5.0,100000000.0,46145.0,46.0
+Philippines,ph,"YouCut - Video Editor & Video Maker, No Watermark",com.camerasideas.trimmer,Video Players & Editors,Video Players & Editors,Free,4.8654947,4.7–5.0,100000000.0,47208.0,46.0
+United States,us,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.79077,4.7–5.0,100000000.0,42785.0,52.0
+India,in,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.5787387,4.5–4.7,100000000.0,176446.0,52.0
+Brazil,br,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.837104,4.7–5.0,100000000.0,193711.0,52.0
+Indonesia,id,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.8416405,4.7–5.0,100000000.0,54744.0,52.0
+Mexico,mx,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.847227,4.7–5.0,100000000.0,74279.0,52.0
+United Kingdom,gb,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.7544503,4.7–5.0,100000000.0,8503.0,52.0
+Germany,de,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.7525706,4.7–5.0,100000000.0,12484.0,52.0
+Japan,jp,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.7130656,4.7–5.0,100000000.0,4052.0,52.0
+South Korea,kr,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.877493,4.7–5.0,100000000.0,10877.0,52.0
+Philippines,ph,Video Maker,videoeditor.videomaker.videoeditorforyoutube,Video Players & Editors,Video Players & Editors,Free,4.8201675,4.7–5.0,100000000.0,16008.0,52.0
+United States,us,TimePassages,com.astrograph.timepassages,Lifestyle,Lifestyle,Free,4.64346,4.5–4.7,500000.0,1752.0,22.0
+United States,us,PDF Scanner App - Free Document Scanner & Scan PDF,com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner,Tools,Tools,Free,4.723056,4.7–5.0,50000000.0,3118.0,24.0
+Brazil,br,PDF Scanner App - Free Document Scanner & Scan PDF,com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner,Tools,Tools,Free,4.869144,4.7–5.0,50000000.0,25106.0,24.0
+Indonesia,id,PDF Scanner App - Free Document Scanner & Scan PDF,com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner,Tools,Tools,Free,4.903637,4.7–5.0,50000000.0,19398.0,24.0
+Mexico,mx,PDF Scanner App - Free Document Scanner & Scan PDF,com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner,Tools,Tools,Free,4.858209,4.7–5.0,50000000.0,19490.0,24.0
+Germany,de,PDF Scanner App - Free Document Scanner & Scan PDF,com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner,Tools,Tools,Free,4.3966036,4.2–4.5,50000000.0,4095.0,24.0
+United States,us,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.543015,4.5–4.7,100000000.0,100073.0,41.0
+India,in,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.5515676,4.5–4.7,100000000.0,166378.0,41.0
+Brazil,br,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.675559,4.5–4.7,100000000.0,427675.0,41.0
+Indonesia,id,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.7602625,4.7–5.0,100000000.0,136534.0,41.0
+Mexico,mx,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.711548,4.7–5.0,100000000.0,95093.0,41.0
+United Kingdom,gb,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.491265,4.2–4.5,100000000.0,15770.0,41.0
+Germany,de,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.5866776,4.5–4.7,100000000.0,36674.0,41.0
+Japan,jp,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.0980163,4.0–4.2,100000000.0,12812.0,41.0
+South Korea,kr,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.3536987,4.2–4.5,100000000.0,50561.0,41.0
+Philippines,ph,"VideoShow Video Editor, Video Maker, Photo Editor",com.xvideostudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.694109,4.5–4.7,100000000.0,14971.0,41.0
+United States,us,Co–Star Personalized Astrology,com.costarastrology,Lifestyle,Lifestyle,Free,4.5749736,4.5–4.7,5000000.0,15905.0,29.0
+United States,us,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.4209743,4.2–4.5,100000000.0,23564.0,44.0
+India,in,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.2922745,4.2–4.5,100000000.0,168386.0,44.0
+Brazil,br,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.5855455,4.5–4.7,100000000.0,124325.0,44.0
+Mexico,mx,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.5664754,4.5–4.7,100000000.0,35693.0,44.0
+United Kingdom,gb,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.427972,4.2–4.5,100000000.0,2003.0,44.0
+Germany,de,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.3690886,4.2–4.5,100000000.0,2327.0,44.0
+Japan,jp,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.1660233,4.0–4.2,100000000.0,1513.0,44.0
+South Korea,kr,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.6857076,4.5–4.7,100000000.0,10083.0,44.0
+Philippines,ph,TeraBox Cloud Storage: Cloud Backup & Data backup,com.dubox.drive,Tools,Tools,Free,4.576053,4.5–4.7,100000000.0,22101.0,44.0
+Brazil,br,Astrolink - Mapa Astral Grátis,com.astrolink.webapp,Lifestyle,Lifestyle,Free,4.5379148,4.5–4.7,1000000.0,4494.0,29.0
+India,in,"MyPandit-Talk to Astro, Online Kundali, Horoscope",com.gspeaks.mypandit,Lifestyle,Lifestyle,Free,4.339309,4.2–4.5,1000000.0,7053.0,36.0
+United States,us,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.367816,4.2–4.5,1000000000.0,137207.0,78.0
+Brazil,br,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.2546,4.2–4.5,1000000000.0,264486.0,78.0
+Indonesia,id,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.2201304,4.2–4.5,1000000000.0,799420.0,78.0
+Mexico,mx,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.365921,4.2–4.5,1000000000.0,176561.0,78.0
+United Kingdom,gb,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.299748,4.2–4.5,1000000000.0,12305.0,78.0
+Germany,de,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.342412,4.2–4.5,1000000000.0,29043.0,78.0
+Philippines,ph,Likee - Let You Shine,video.like,Video Players & Editors,Video Players & Editors,Free,4.2716255,4.2–4.5,1000000000.0,11238.0,78.0
+United States,us,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.3867493,4.2–4.5,100000000.0,16135.0,40.0
+India,in,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.387318,4.2–4.5,100000000.0,108859.0,40.0
+Brazil,br,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.411777,4.2–4.5,100000000.0,24087.0,40.0
+Indonesia,id,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.7320614,4.7–5.0,100000000.0,60441.0,40.0
+Mexico,mx,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.6708245,4.5–4.7,100000000.0,40312.0,40.0
+United Kingdom,gb,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.350769,4.2–4.5,100000000.0,2995.0,40.0
+Germany,de,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.387222,4.2–4.5,100000000.0,4285.0,40.0
+Philippines,ph,Video Maker of Photos with Music & Video Editor,com.funcamerastudio.videomaker,Video Players & Editors,Video Players & Editors,Free,4.732081,4.7–5.0,100000000.0,5505.0,40.0
+United States,us,Routinery: Ritual/Routine,com.alt.goodmorning,Productivity,Productividad,Free,4.576389,4.5–4.7,1000000.0,1176.0,62.0
+India,in,Smiles UAE,ae.etisalat.smiles,Lifestyle,Lifestyle,Free,4.4004297,4.2–4.5,1000000.0,1581.0,34.0
+United States,us,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.6167727,4.5–4.7,10000000.0,3339.0,35.0
+India,in,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.477143,4.2–4.5,10000000.0,8828.0,35.0
+Brazil,br,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.7857685,4.7–5.0,10000000.0,8225.0,35.0
+Indonesia,id,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.843338,4.7–5.0,10000000.0,2224.0,35.0
+Mexico,mx,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.7119856,4.7–5.0,10000000.0,3762.0,35.0
+Germany,de,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.450151,4.2–4.5,10000000.0,1055.0,35.0
+Japan,jp,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.5693693,4.5–4.7,10000000.0,1179.0,35.0
+South Korea,kr,Focus To-Do: Pomodoro Timer & To Do List,com.superelement.pomodoro,Productivity,Productividad,Free,4.7168283,4.7–5.0,10000000.0,1980.0,35.0
+United States,us,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.686691,4.5–4.7,100000000.0,6819.0,22.0
+India,in,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.350383,4.2–4.5,100000000.0,11029.0,22.0
+Brazil,br,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.713316,4.7–5.0,100000000.0,11303.0,22.0
+Indonesia,id,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.6959953,4.5–4.7,100000000.0,16032.0,22.0
+Mexico,mx,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.710421,4.7–5.0,100000000.0,47458.0,22.0
+United Kingdom,gb,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.559957,4.5–4.7,100000000.0,1025.0,22.0
+Germany,de,Sticker maker,com.marsvard.stickermakerforwhatsapp,Tools,Tools,Free,4.4116745,4.2–4.5,100000000.0,6430.0,22.0
+United States,us,Sticker.ly - Sticker Maker & WhatsApp Status Video,com.snowcorp.stickerly.android,Tools,Tools,Free,4.41754,4.2–4.5,100000000.0,5613.0,37.0
+India,in,Sticker.ly - Sticker Maker & WhatsApp Status Video,com.snowcorp.stickerly.android,Tools,Tools,Free,4.3296676,4.2–4.5,100000000.0,49813.0,37.0
+Brazil,br,Sticker.ly - Sticker Maker & WhatsApp Status Video,com.snowcorp.stickerly.android,Tools,Tools,Free,4.6168923,4.5–4.7,100000000.0,315734.0,37.0
+Indonesia,id,Sticker.ly - Sticker Maker & WhatsApp Status Video,com.snowcorp.stickerly.android,Tools,Tools,Free,4.54668,4.5–4.7,100000000.0,96727.0,37.0
+Mexico,mx,Sticker.ly - Sticker Maker & WhatsApp Status Video,com.snowcorp.stickerly.android,Tools,Tools,Free,4.593041,4.5–4.7,100000000.0,127647.0,37.0
+United States,us,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.8227563,4.7–5.0,50000000.0,4227.0,31.0
+India,in,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.575131,4.5–4.7,50000000.0,17031.0,31.0
+Mexico,mx,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.812291,4.7–5.0,50000000.0,6610.0,31.0
+United Kingdom,gb,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.797079,4.7–5.0,50000000.0,7802.0,31.0
+Germany,de,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.6116056,4.5–4.7,50000000.0,27314.0,31.0
+Japan,jp,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.4710016,4.2–4.5,50000000.0,1196.0,31.0
+South Korea,kr,H&M - we love fashion,com.hm.goe,Lifestyle,Lifestyle,Free,4.1496477,4.0–4.2,50000000.0,1807.0,31.0
+United States,us,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.3009233,4.2–4.5,100000000.0,15024.0,62.0
+India,in,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.229606,4.2–4.5,100000000.0,16128.0,62.0
+Mexico,mx,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.1206155,4.0–4.2,100000000.0,46389.0,62.0
+United Kingdom,gb,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.3039217,4.2–4.5,100000000.0,2208.0,62.0
+Germany,de,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.388235,4.2–4.5,100000000.0,5458.0,62.0
+Philippines,ph,Video Editor APP - VivaCut,com.videoeditorpro.android,Video Players & Editors,Video Players & Editors,Free,4.2324495,4.2–4.5,100000000.0,2969.0,62.0
+United States,us,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.127214,4.0–4.2,1000000000.0,356511.0,36.0
+India,in,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.0607457,4.0–4.2,1000000000.0,40955.0,36.0
+Brazil,br,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.419142,4.2–4.5,1000000000.0,135601.0,36.0
+Indonesia,id,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.363987,4.2–4.5,1000000000.0,6329.0,36.0
+Mexico,mx,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.440531,4.2–4.5,1000000000.0,61196.0,36.0
+Germany,de,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.1583242,4.0–4.2,1000000000.0,94271.0,36.0
+Japan,jp,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.0528846,4.0–4.2,1000000000.0,1127.0,36.0
+South Korea,kr,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.562741,4.5–4.7,1000000000.0,7193.0,36.0
+Philippines,ph,HP Print Service Plugin,com.hp.android.printservice,Productivity,Productividad,Free,4.2844386,4.2–4.5,1000000000.0,2618.0,36.0
+United States,us,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.5943556,4.5–4.7,10000000.0,4619.0,35.0
+India,in,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.607917,4.5–4.7,10000000.0,5209.0,35.0
+Brazil,br,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.821878,4.7–5.0,10000000.0,8151.0,35.0
+Indonesia,id,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.7807016,4.7–5.0,10000000.0,2139.0,35.0
+Mexico,mx,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.8110013,4.7–5.0,10000000.0,1994.0,35.0
+Germany,de,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.548922,4.5–4.7,10000000.0,1263.0,35.0
+South Korea,kr,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.703911,4.7–5.0,10000000.0,2066.0,35.0
+Philippines,ph,"Notion - Notes, Tasks, Wikis",notion.id,Productivity,Productividad,Free,4.6563706,4.5–4.7,10000000.0,1066.0,35.0
+India,in,"vFlat Scan - PDF Scanner, OCR",com.voyagerx.scanner,Productivity,Productividad,Free,4.5445213,4.5–4.7,10000000.0,11960.0,23.0
+Indonesia,id,"vFlat Scan - PDF Scanner, OCR",com.voyagerx.scanner,Productivity,Productividad,Free,4.8197575,4.7–5.0,10000000.0,2737.0,23.0
+South Korea,kr,"vFlat Scan - PDF Scanner, OCR",com.voyagerx.scanner,Productivity,Productividad,Free,4.7934155,4.7–5.0,10000000.0,5011.0,23.0
+United States,us,Daily Horoscope AstrologyZone® by Susan Miller,com.handson.h2o.az2014,Lifestyle,Lifestyle,Free,4.6094003,4.5–4.7,500000.0,1769.0,32.0
+Brazil,br,Splice - Free Video Editor & Maker,com.splice.video.editor,Video Players & Editors,Video Players & Editors,Free,4.4987803,4.2–4.5,10000000.0,1167.0,46.0
+United States,us,AstroMatrix Birth Chart Synastry Horoscopes,io.cordova.astromatrix,Lifestyle,Lifestyle,Free,4.674229,4.5–4.7,1000000.0,7882.0,29.0
+Brazil,br,Sticker Maker: Make Stickers for Whatsapp,com.lyrebirdstudio.sticker_maker,Tools,Tools,Free,4.835668,4.7–5.0,10000000.0,23963.0,18.0
+Indonesia,id,Sticker Maker: Make Stickers for Whatsapp,com.lyrebirdstudio.sticker_maker,Tools,Tools,Free,4.8,4.7–5.0,10000000.0,1384.0,18.0
+Mexico,mx,Sticker Maker: Make Stickers for Whatsapp,com.lyrebirdstudio.sticker_maker,Tools,Tools,Free,4.852053,4.7–5.0,10000000.0,34397.0,18.0
+Germany,de,Sticker Maker: Make Stickers for Whatsapp,com.lyrebirdstudio.sticker_maker,Tools,Tools,Free,4.512626,4.5–4.7,10000000.0,1330.0,18.0
+United States,us,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.3428574,4.2–4.5,100000000.0,2532.0,15.0
+Brazil,br,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.428826,4.2–4.5,100000000.0,4637.0,15.0
+Indonesia,id,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.3809843,4.2–4.5,100000000.0,41211.0,15.0
+Mexico,mx,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.495161,4.2–4.5,100000000.0,2568.0,15.0
+Germany,de,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.3515625,4.2–4.5,100000000.0,1572.0,15.0
+Philippines,ph,"SHAREit Lite - Share & File Transfer App, Share it",shareit.lite,Productivity,Productividad,Free,4.360828,4.2–4.5,100000000.0,7805.0,15.0
+United States,us,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.30573,4.2–4.5,1000000000.0,56765.0,41.0
+Brazil,br,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.4479165,4.2–4.5,1000000000.0,137428.0,41.0
+Indonesia,id,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.3707213,4.2–4.5,1000000000.0,1269441.0,41.0
+Mexico,mx,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.605558,4.5–4.7,1000000000.0,37936.0,41.0
+United Kingdom,gb,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.3739386,4.2–4.5,1000000000.0,15256.0,41.0
+Germany,de,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.3664083,4.2–4.5,1000000000.0,21266.0,41.0
+Japan,jp,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.4505496,4.2–4.5,1000000000.0,1506.0,41.0
+South Korea,kr,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.634771,4.5–4.7,1000000000.0,2620.0,41.0
+Philippines,ph,SHAREit - Transfer & Share,com.lenovo.anyshare.gps,Tools,Tools,Free,4.470135,4.2–4.5,1000000000.0,226539.0,41.0
+India,in,DashaSpeaks- Live Chat With Astrologers & Psychics,com.dashaspeaks.astrology.online.chat,Lifestyle,Lifestyle,Free,4.450205,4.2–4.5,5000000.0,10761.0,18.0
+United States,us,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.5059447,4.5–4.7,10000000.0,3439.0,33.0
+India,in,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.4434743,4.2–4.5,10000000.0,15862.0,33.0
+Brazil,br,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.5564203,4.5–4.7,10000000.0,5313.0,33.0
+Indonesia,id,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.2773333,4.2–4.5,10000000.0,4620.0,33.0
+Mexico,mx,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.5985036,4.5–4.7,10000000.0,2118.0,33.0
+Philippines,ph,Motion Ninja - Pro Video Editor & Animation Maker,com.accarunit.motionvideoeditor,Video Players & Editors,Video Players & Editors,Free,4.6409774,4.5–4.7,10000000.0,2422.0,33.0
+United States,us,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.554278,4.5–4.7,10000000.0,7175.0,30.0
+India,in,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.4989533,4.2–4.5,10000000.0,25315.0,30.0
+Brazil,br,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.726075,4.7–5.0,10000000.0,5433.0,30.0
+Indonesia,id,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.4989533,4.2–4.5,10000000.0,25315.0,30.0
+Mexico,mx,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.715159,4.7–5.0,10000000.0,1237.0,30.0
+United Kingdom,gb,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.5137396,4.5–4.7,10000000.0,1562.0,30.0
+Germany,de,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.505147,4.5–4.7,10000000.0,2719.0,30.0
+Japan,jp,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.4989533,4.2–4.5,10000000.0,25315.0,30.0
+South Korea,kr,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.7558336,4.7–5.0,10000000.0,2094.0,30.0
+Philippines,ph,Bybit: Crypto Trading & Bitcoin Futures App,com.bybit.app,Tools,Tools,Free,4.58037,4.5–4.7,10000000.0,5090.0,30.0
+United States,us,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.190853,4.0–4.2,1000000000.0,369972.0,59.0
+India,in,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.032405,4.0–4.2,1000000000.0,473989.0,59.0
+Brazil,br,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.32111,4.2–4.5,1000000000.0,229614.0,59.0
+Indonesia,id,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.2255225,4.2–4.5,1000000000.0,134877.0,59.0
+Mexico,mx,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.336283,4.2–4.5,1000000000.0,67061.0,59.0
+United Kingdom,gb,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.1899896,4.0–4.2,1000000000.0,102100.0,59.0
+Germany,de,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.1311927,4.0–4.2,1000000000.0,85736.0,59.0
+Philippines,ph,Hill Climb Racing,com.fingersoft.hillclimb,Racing,Racing,Free,4.1940084,4.0–4.2,1000000000.0,17883.0,59.0
+United States,us,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.4062185,4.2–4.5,100000000.0,118038.0,80.0
+India,in,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.0783143,4.0–4.2,100000000.0,213083.0,80.0
+Brazil,br,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.4386044,4.2–4.5,100000000.0,283212.0,80.0
+Mexico,mx,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.5592203,4.5–4.7,100000000.0,81301.0,80.0
+United Kingdom,gb,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.1702385,4.0–4.2,100000000.0,20409.0,80.0
+Germany,de,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.208493,4.2–4.5,100000000.0,42818.0,80.0
+Japan,jp,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.0058823,4.0–4.2,100000000.0,5713.0,80.0
+South Korea,kr,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.1282744,4.0–4.2,100000000.0,17026.0,80.0
+Philippines,ph,Need for Speed™ No Limits,com.ea.game.nfs14_row,Racing,Racing,Free,4.3741865,4.2–4.5,100000000.0,25273.0,80.0
+Brazil,br,"Weekly Planning - Monthly, Annual, Daily",com.jonasbernardo.developer.planejamento_semanal,Productivity,Productividad,Free,4.8204083,4.7–5.0,1000000.0,2161.0,17.0
+United States,us,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.723497,4.7–5.0,100000000.0,40936.0,54.0
+India,in,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.533417,4.5–4.7,100000000.0,20956.0,54.0
+Brazil,br,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.7369423,4.7–5.0,100000000.0,111398.0,54.0
+Indonesia,id,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.642963,4.5–4.7,100000000.0,83096.0,54.0
+Mexico,mx,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.7633743,4.7–5.0,100000000.0,28390.0,54.0
+United Kingdom,gb,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.65323,4.5–4.7,100000000.0,6411.0,54.0
+Germany,de,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.6536813,4.5–4.7,100000000.0,8368.0,54.0
+Japan,jp,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.5174823,4.5–4.7,100000000.0,1231.0,54.0
+Philippines,ph,Drift Max Pro - Car Drifting Game with Racing Cars,com.tiramisu.driftmax2,Racing,Racing,Free,4.64128,4.5–4.7,100000000.0,6144.0,54.0
+United States,us,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.4838076,4.2–4.5,10000000.0,5135.0,61.0
+India,in,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.461639,4.2–4.5,10000000.0,8801.0,61.0
+Brazil,br,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.5213523,4.5–4.7,10000000.0,3023.0,61.0
+Indonesia,id,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.518343,4.5–4.7,10000000.0,4268.0,61.0
+Mexico,mx,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.7095914,4.7–5.0,10000000.0,5883.0,61.0
+Germany,de,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.3508196,4.2–4.5,10000000.0,1474.0,61.0
+Japan,jp,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.226537,4.2–4.5,10000000.0,1118.0,61.0
+Philippines,ph,"ActionDirector - Video Editor, Video Editing Tool",com.cyberlink.actiondirector,Video Players & Editors,Video Players & Editors,Free,4.571429,4.5–4.7,10000000.0,1091.0,61.0
+United States,us,Cute CUT - Video Editor & Movie Maker,com.mobivio.android.cutecut,Video Players & Editors,Video Players & Editors,Free,4.1297674,4.0–4.2,10000000.0,12760.0,33.0
+Indonesia,id,Cute CUT - Video Editor & Movie Maker,com.mobivio.android.cutecut,Video Players & Editors,Video Players & Editors,Free,4.2081323,4.2–4.5,10000000.0,53000.0,33.0
+Mexico,mx,Cute CUT - Video Editor & Movie Maker,com.mobivio.android.cutecut,Video Players & Editors,Video Players & Editors,Free,4.0503497,4.0–4.2,10000000.0,4550.0,33.0
+Germany,de,Cute CUT - Video Editor & Movie Maker,com.mobivio.android.cutecut,Video Players & Editors,Video Players & Editors,Free,4.0117188,4.0–4.2,10000000.0,1388.0,33.0
+India,in,Habit Tracker App - HabitTracker,habittracker.todolist.tickit.daily.planner,Productivity,Productividad,Free,4.7952127,4.7–5.0,5000000.0,2611.0,19.0
+Brazil,br,Habit Tracker App - HabitTracker,habittracker.todolist.tickit.daily.planner,Productivity,Productividad,Free,4.8933268,4.7–5.0,5000000.0,4884.0,19.0
+Mexico,mx,Habit Tracker App - HabitTracker,habittracker.todolist.tickit.daily.planner,Productivity,Productividad,Free,4.8816633,4.7–5.0,5000000.0,2580.0,19.0
+India,in,Tamil Keyboard,com.clusterdev.tamilkeyboard,Productivity,Productividad,Free,4.6556344,4.5–4.7,10000000.0,56804.0,21.0
+United States,us,HP Smart,com.hp.printercontrol,Productivity,Productividad,Free,4.0967937,4.0–4.2,100000000.0,35167.0,79.0
+India,in,HP Smart,com.hp.printercontrol,Productivity,Productividad,Free,4.3246894,4.2–4.5,100000000.0,9870.0,79.0
+Brazil,br,HP Smart,com.hp.printercontrol,Productivity,Productividad,Free,4.552145,4.5–4.7,100000000.0,16173.0,79.0
+Indonesia,id,HP Smart,com.hp.printercontrol,Productivity,Productividad,Free,4.4207315,4.2–4.5,100000000.0,2009.0,79.0
+Mexico,mx,HP Smart,com.hp.printercontrol,Productivity,Productividad,Free,4.656749,4.5–4.7,100000000.0,7888.0,79.0
+India,in,Astrology & Horoscope,com.webjyotishi.astrologyandhoroscope,Lifestyle,Lifestyle,Free,4.350731,4.2–4.5,1000000.0,4721.0,17.0
+United States,us,"Week Planner Diary, Organizer, Calendar, Daybook",com.weeklyplannerapp.weekplan,Productivity,Productividad,Free,4.55665,4.5–4.7,5000000.0,1035.0,32.0
+United States,us,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.376605,4.2–4.5,100000000.0,3990.0,22.0
+Brazil,br,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.6683354,4.5–4.7,100000000.0,28393.0,22.0
+Indonesia,id,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.6912174,4.5–4.7,100000000.0,15538.0,22.0
+Mexico,mx,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.658241,4.5–4.7,100000000.0,7174.0,22.0
+United Kingdom,gb,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.180778,4.0–4.2,100000000.0,1408.0,22.0
+Germany,de,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.260714,4.2–4.5,100000000.0,1730.0,22.0
+Philippines,ph,"PDF Reader - Free PDF Viewer, Read PDF Files",pdfreader.pdfviewer.officetool.pdfscanner,Tools,Tools,Free,4.6272545,4.5–4.7,100000000.0,1153.0,22.0
+United States,us,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.615867,4.5–4.7,10000000.0,13451.0,18.0
+India,in,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.701642,4.7–5.0,10000000.0,9865.0,18.0
+Brazil,br,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.8283195,4.7–5.0,10000000.0,7623.0,18.0
+Indonesia,id,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.835038,4.7–5.0,10000000.0,1854.0,18.0
+Mexico,mx,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.8425303,4.7–5.0,10000000.0,3654.0,18.0
+United Kingdom,gb,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.58798,4.5–4.7,10000000.0,3559.0,18.0
+Germany,de,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.5511894,4.5–4.7,10000000.0,6397.0,18.0
+South Korea,kr,"Microsoft To Do: List, Task & Reminder",com.microsoft.todos,Productivity,Productividad,Free,4.6293206,4.5–4.7,10000000.0,1688.0,18.0
+United States,us,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.700527,4.7–5.0,100000000.0,17849.0,75.0
+India,in,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.5995274,4.5–4.7,100000000.0,37984.0,75.0
+Brazil,br,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.7982326,4.7–5.0,100000000.0,62344.0,75.0
+Indonesia,id,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.744994,4.7–5.0,100000000.0,25783.0,75.0
+Mexico,mx,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.796802,4.7–5.0,100000000.0,28348.0,75.0
+United Kingdom,gb,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.6360393,4.5–4.7,100000000.0,2673.0,75.0
+Germany,de,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.660436,4.5–4.7,100000000.0,4576.0,75.0
+Philippines,ph,CarX Highway Racing,com.CarXTech.highWay,Racing,Racing,Free,4.7821493,4.7–5.0,100000000.0,6345.0,75.0
+United States,us,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.4978685,4.2–4.5,50000000.0,2757.0,45.0
+India,in,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.319739,4.2–4.5,50000000.0,3838.0,45.0
+Brazil,br,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.538533,4.5–4.7,50000000.0,8457.0,45.0
+Indonesia,id,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.338198,4.2–4.5,50000000.0,9491.0,45.0
+Mexico,mx,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.5046115,4.5–4.7,50000000.0,6639.0,45.0
+Philippines,ph,Hot Wheels Unlimited,com.budgestudios.googleplay.HotWheelsUnlimited,Racing,Racing,Free,4.5544305,4.5–4.7,50000000.0,1638.0,45.0
+United States,us,Cloud: Free Photo Storage. Video & Photo Backup,ru.mail.cloud,Productivity,Productividad,Free,4.3053436,4.2–4.5,10000000.0,2656.0,76.0
+Germany,de,Cloud: Free Photo Storage. Video & Photo Backup,ru.mail.cloud,Productivity,Productividad,Free,4.1275964,4.0–4.2,10000000.0,1034.0,76.0
+United States,us,PrettyUp- Video Face & Body Editor & Selfie Camera,com.accordion.prettyo,Video Players & Editors,Video Players & Editors,Free,4.4591837,4.2–4.5,10000000.0,1092.0,48.0
+India,in,PrettyUp- Video Face & Body Editor & Selfie Camera,com.accordion.prettyo,Video Players & Editors,Video Players & Editors,Free,4.438095,4.2–4.5,10000000.0,2311.0,48.0
+Brazil,br,PrettyUp- Video Face & Body Editor & Selfie Camera,com.accordion.prettyo,Video Players & Editors,Video Players & Editors,Free,4.516432,4.5–4.7,10000000.0,2538.0,48.0
+Mexico,mx,PrettyUp- Video Face & Body Editor & Selfie Camera,com.accordion.prettyo,Video Players & Editors,Video Players & Editors,Free,4.6829267,4.5–4.7,10000000.0,1349.0,48.0
+United States,us,Habitica: Gamify Your Tasks,com.habitrpg.android.habitica,Productivity,Productividad,Free,4.6842937,4.5–4.7,5000000.0,3860.0,20.0
+Brazil,br,Habitica: Gamify Your Tasks,com.habitrpg.android.habitica,Productivity,Productividad,Free,4.848635,4.7–5.0,5000000.0,1679.0,20.0
+United States,us,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.5656223,4.5–4.7,1000000000.0,13795.0,20.0
+India,in,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.418371,4.2–4.5,1000000000.0,337138.0,20.0
+Brazil,br,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.703583,4.7–5.0,1000000000.0,49592.0,20.0
+Indonesia,id,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.7489424,4.7–5.0,1000000000.0,169954.0,20.0
+Mexico,mx,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.7029037,4.7–5.0,1000000000.0,32487.0,20.0
+United Kingdom,gb,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.3120775,4.2–4.5,1000000000.0,2996.0,20.0
+Germany,de,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.3084044,4.2–4.5,1000000000.0,7342.0,20.0
+Philippines,ph,File Manager : free and easily,com.mi.android.globalFileexplorer,Tools,Tools,Free,4.5892587,4.5–4.7,1000000000.0,7254.0,20.0
+United States,us,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.487147,4.2–4.5,10000000.0,25117.0,64.0
+India,in,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.469038,4.2–4.5,10000000.0,3077.0,64.0
+Brazil,br,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.516264,4.5–4.7,10000000.0,17207.0,64.0
+Indonesia,id,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.421181,4.2–4.5,10000000.0,14937.0,64.0
+Mexico,mx,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.6397758,4.5–4.7,10000000.0,9267.0,64.0
+United Kingdom,gb,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.285235,4.2–4.5,10000000.0,3268.0,64.0
+Germany,de,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.420245,4.2–4.5,10000000.0,3017.0,64.0
+Philippines,ph,Pixel Car Racer,com.StudioFurukawa.PixelCarRacer,Racing,Racing,Free,4.361972,4.2–4.5,10000000.0,7773.0,64.0
+India,in,CamScanner - Indian PaperScanner Ads Free,in.insomniactech.proscanner,Productivity,Productividad,Free,4.1864624,4.0–4.2,1000000.0,3489.0,46.0
+Brazil,br,CamScanner - Indian PaperScanner Ads Free,in.insomniactech.proscanner,Productivity,Productividad,Free,4.1864624,4.0–4.2,1000000.0,3489.0,46.0
+Germany,de,CamScanner - Indian PaperScanner Ads Free,in.insomniactech.proscanner,Productivity,Productividad,Free,4.1864624,4.0–4.2,1000000.0,3489.0,46.0
+United States,us,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.2593975,4.2–4.5,100000000.0,75714.0,33.0
+India,in,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.2023435,4.2–4.5,100000000.0,43319.0,33.0
+Brazil,br,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.3924866,4.2–4.5,100000000.0,328635.0,33.0
+Indonesia,id,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.334027,4.2–4.5,100000000.0,120490.0,33.0
+Mexico,mx,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.330667,4.2–4.5,100000000.0,86368.0,33.0
+United Kingdom,gb,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.1919355,4.0–4.2,100000000.0,10491.0,33.0
+Germany,de,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.206255,4.2–4.5,100000000.0,18088.0,33.0
+South Korea,kr,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.113648,4.0–4.2,100000000.0,94129.0,33.0
+Philippines,ph,Mobizen Screen Recorder,com.rsupport.mvagent,Productivity,Productividad,Free,4.1672826,4.0–4.2,100000000.0,21724.0,33.0
+India,in,Bangla Keyboard,com.bangla.keyboard.for.android,Tools,Tools,Free,4.538405,4.5–4.7,10000000.0,22349.0,21.0
+India,in,"Astroswamig – Consult Astrologer Online, Chat/Call",com.astroswamig.mobile,Lifestyle,Lifestyle,Free,4.3054395,4.2–4.5,100000.0,1890.0,31.0
+India,in,Hindi Keyboard,com.clusterdev.hindikeyboard,Productivity,Productividad,Free,4.5694046,4.5–4.7,10000000.0,73326.0,25.0
+United States,us,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.648371,4.5–4.7,10000000.0,73293.0,47.0
+India,in,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.5229216,4.5–4.7,10000000.0,19164.0,47.0
+Brazil,br,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.5086555,4.5–4.7,10000000.0,23985.0,47.0
+Indonesia,id,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.6302333,4.5–4.7,10000000.0,15108.0,47.0
+Mexico,mx,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.6875463,4.5–4.7,10000000.0,22389.0,47.0
+United Kingdom,gb,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.6521535,4.5–4.7,10000000.0,10467.0,47.0
+Germany,de,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.6129403,4.5–4.7,10000000.0,7401.0,47.0
+Philippines,ph,Videoshop - Video Editor,com.videoshop.app,Video Players & Editors,Video Players & Editors,Free,4.653149,4.5–4.7,10000000.0,4572.0,47.0
+United States,us,Parrot Voice Recorder,com.SearingMedia.Parrot,Tools,Tools,Free,4.253659,4.2–4.5,1000000.0,1142.0,16.0
+United States,us,Planner Pro - Personal Organizer,com.appxy.planner,Productivity,Productividad,Free,4.2747254,4.2–4.5,1000000.0,2073.0,36.0
+United States,us,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.4276123,4.2–4.5,100000000.0,318547.0,31.0
+India,in,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.044399,4.0–4.2,100000000.0,100249.0,31.0
+Brazil,br,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.3763127,4.2–4.5,100000000.0,92854.0,31.0
+Indonesia,id,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.115411,4.0–4.2,100000000.0,9587.0,31.0
+Mexico,mx,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.4846277,4.2–4.5,100000000.0,33908.0,31.0
+United Kingdom,gb,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.408475,4.2–4.5,100000000.0,47087.0,31.0
+Germany,de,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.0577483,4.0–4.2,100000000.0,42989.0,31.0
+South Korea,kr,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.148472,4.0–4.2,100000000.0,3589.0,31.0
+Philippines,ph,Bike Race Free - Top Motorcycle Racing Games,com.topfreegames.bikeracefreeworld,Racing,Racing,Free,4.392157,4.2–4.5,100000000.0,1528.0,31.0
+United States,us,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.0825686,4.0–4.2,10000000.0,5156.0,73.0
+India,in,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.5992723,4.5–4.7,10000000.0,6688.0,73.0
+Brazil,br,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.716851,4.7–5.0,10000000.0,11035.0,73.0
+Indonesia,id,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.797078,4.7–5.0,10000000.0,2450.0,73.0
+United Kingdom,gb,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.0958905,4.0–4.2,10000000.0,1297.0,73.0
+Germany,de,Foxit PDF Editor,com.foxit.mobile.pdf.lite,Productivity,Productividad,Free,4.196476,4.0–4.2,10000000.0,4348.0,73.0
+United States,us,"Mobile Scanner - PDF Scanner App, Scan to PDF",com.glority.everlens,Productivity,Productividad,Free,4.644524,4.5–4.7,10000000.0,1934.0,52.0
+Mexico,mx,"Mobile Scanner - PDF Scanner App, Scan to PDF",com.glority.everlens,Productivity,Productividad,Free,4.6053863,4.5–4.7,10000000.0,1926.0,52.0
+United States,us,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.3679485,4.2–4.5,10000000.0,6564.0,17.0
+India,in,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.269354,4.2–4.5,10000000.0,7210.0,17.0
+Brazil,br,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.339372,4.2–4.5,10000000.0,3412.0,17.0
+Indonesia,id,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.2987804,4.2–4.5,10000000.0,1393.0,17.0
+Mexico,mx,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.3639293,4.2–4.5,10000000.0,2644.0,17.0
+Germany,de,Solid Explorer File Manager,pl.solidexplorer2,Productivity,Productividad,Free,4.2440944,4.2–4.5,10000000.0,2660.0,17.0
+United States,us,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.535714,4.5–4.7,50000000.0,2959.0,64.0
+India,in,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.5608616,4.5–4.7,50000000.0,81818.0,64.0
+Brazil,br,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.434629,4.2–4.5,50000000.0,1414.0,64.0
+Indonesia,id,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.2313843,4.2–4.5,50000000.0,11454.0,64.0
+Mexico,mx,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.415686,4.2–4.5,50000000.0,1403.0,64.0
+Philippines,ph,Video Editor & Free Video Maker - EasyCut,com.video.editor.greattalent,Video Players & Editors,Video Players & Editors,Free,4.5111113,4.5–4.7,50000000.0,1673.0,64.0
+United States,us,"VideoShow Pro - Video Editor, music, no watermark",com.xvideostudio.videoeditorpro,Video Players & Editors,Video Players & Editors,Paid,4.4860334,4.2–4.5,100000.0,3555.0,36.0
+Brazil,br,"VideoShow Pro - Video Editor, music, no watermark",com.xvideostudio.videoeditorpro,Video Players & Editors,Video Players & Editors,Paid,4.6058393,4.5–4.7,100000.0,2685.0,36.0
+Indonesia,id,"VideoShow Pro - Video Editor, music, no watermark",com.xvideostudio.videoeditorpro,Video Players & Editors,Video Players & Editors,Paid,4.7431192,4.7–5.0,100000.0,1878.0,36.0
+Mexico,mx,"VideoShow Pro - Video Editor, music, no watermark",com.xvideostudio.videoeditorpro,Video Players & Editors,Video Players & Editors,Paid,4.6574073,4.5–4.7,100000.0,1315.0,36.0
+Germany,de,"VideoShow Pro - Video Editor, music, no watermark",com.xvideostudio.videoeditorpro,Video Players & Editors,Video Players & Editors,Paid,4.5285716,4.5–4.7,100000.0,1092.0,36.0
+United States,us,gov.br,br.gov.meugovbr,Tools,Tools,Free,4.515237,4.5–4.7,100000000.0,1481.0,71.0
+Brazil,br,gov.br,br.gov.meugovbr,Tools,Tools,Free,4.6789565,4.5–4.7,100000000.0,731357.0,71.0
+Brazil,br,Carteira Digital de Trânsito,br.gov.serpro.cnhe,Tools,Tools,Free,4.873112,4.7–5.0,50000000.0,851157.0,31.0
+Brazil,br,Carteira de Trabalho Digital,br.gov.dataprev.carteiradigital,Tools,Tools,Free,4.5173373,4.5–4.7,100000000.0,615998.0,50.0
+United States,us,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.6933355,4.5–4.7,50000000.0,20870.0,64.0
+India,in,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.7772946,4.7–5.0,50000000.0,14728.0,64.0
+Brazil,br,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.806281,4.7–5.0,50000000.0,28823.0,64.0
+Indonesia,id,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.822748,4.7–5.0,50000000.0,6079.0,64.0
+Mexico,mx,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.8469167,4.7–5.0,50000000.0,13672.0,64.0
+United Kingdom,gb,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.554194,4.5–4.7,50000000.0,4471.0,64.0
+Germany,de,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.6556907,4.5–4.7,50000000.0,5278.0,64.0
+Japan,jp,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.524376,4.5–4.7,50000000.0,2021.0,64.0
+South Korea,kr,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.8543305,4.7–5.0,50000000.0,1560.0,64.0
+Philippines,ph,TP-Link Tether,com.tplink.tether,Tools,Tools,Free,4.8586435,4.7–5.0,50000000.0,2285.0,64.0
+India,in,"Airtel Thanks – Recharge, Bill Pay, UPI & Bank",com.myairtelapp,Productivity,Productividad,Free,4.133813,4.0–4.2,500000000.0,2458947.0,53.0
+United Kingdom,gb,"Airtel Thanks – Recharge, Bill Pay, UPI & Bank",com.myairtelapp,Productivity,Productividad,Free,4.1892524,4.0–4.2,500000000.0,4582.0,53.0
+Mexico,mx,Scan & Translate+ Text Grabber,com.datacomprojects.scanandtranslate,Productivity,Productividad,Free,4.401487,4.2–4.5,5000000.0,2491.0,74.0
+Brazil,br,RaceCraft - Build & Race,com.budgestudios.googleplay.BudgeRacing,Racing,Racing,Free,4.581818,4.5–4.7,10000000.0,1595.0,47.0
+Indonesia,id,RaceCraft - Build & Race,com.budgestudios.googleplay.BudgeRacing,Racing,Racing,Free,4.5064936,4.5–4.7,10000000.0,1217.0,47.0
+Indonesia,id,"Sajda - Muslim Prayer times, Azan, Quran & Qibla",com.raimbekov.android.sajde,Lifestyle,Lifestyle,Free,4.882719,4.7–5.0,10000000.0,7561.0,20.0
+India,in,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.0629854,4.0–4.2,1000000000.0,25370.0,42.0
+Brazil,br,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.360752,4.2–4.5,1000000000.0,15502.0,42.0
+Indonesia,id,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.5164638,4.5–4.7,1000000000.0,6852.0,42.0
+Mexico,mx,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.3371415,4.2–4.5,1000000000.0,11666.0,42.0
+South Korea,kr,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.184345,4.0–4.2,1000000000.0,4324.0,42.0
+Philippines,ph,Your Phone Companion - Link to Windows,com.microsoft.appmanager,Productivity,Productividad,Free,4.3710117,4.2–4.5,1000000000.0,2192.0,42.0
+India,in,DigiLocker,com.digilocker.android,Productivity,Productividad,Free,4.228011,4.2–4.5,100000000.0,167149.0,56.0
+United States,us,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.597884,4.5–4.7,10000000.0,18190.0,62.0
+India,in,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.6055408,4.5–4.7,10000000.0,2524.0,62.0
+Brazil,br,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.8413167,4.7–5.0,10000000.0,10677.0,62.0
+Indonesia,id,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.8060837,4.7–5.0,10000000.0,2177.0,62.0
+Mexico,mx,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.8221574,4.7–5.0,10000000.0,7676.0,62.0
+United Kingdom,gb,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.586614,4.5–4.7,10000000.0,6246.0,62.0
+Germany,de,Smart Life - Smart Living,com.tuya.smartlife,Lifestyle,Lifestyle,Free,4.4571157,4.2–4.5,10000000.0,12709.0,62.0
+United States,us,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.570922,4.5–4.7,10000000.0,2667.0,50.0
+India,in,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.3031173,4.2–4.5,10000000.0,6462.0,50.0
+Brazil,br,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.7361703,4.7–5.0,10000000.0,1746.0,50.0
+Indonesia,id,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.806845,4.7–5.0,10000000.0,8057.0,50.0
+Mexico,mx,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.696756,4.5–4.7,10000000.0,1969.0,50.0
+Germany,de,Text Fairy (OCR Text Scanner),com.renard.ocr,Productivity,Productividad,Free,4.415913,4.2–4.5,10000000.0,2434.0,50.0
+India,in,"PDF Utils: Merge, Reorder, Split, Extract & Delete",pdf.shash.com.pdfutility,Productivity,Productividad,Free,4.4896264,4.2–4.5,1000000.0,3030.0,20.0
+United States,us,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.6872725,4.5–4.7,10000000.0,7288.0,38.0
+Brazil,br,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.897959,4.7–5.0,10000000.0,1093.0,38.0
+United Kingdom,gb,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.6399455,4.5–4.7,10000000.0,3068.0,38.0
+Germany,de,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.55849,4.5–4.7,10000000.0,16499.0,38.0
+Japan,jp,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.329209,4.2–4.5,10000000.0,18737.0,38.0
+South Korea,kr,TimeTree - Free Shared Calendar,works.jubilee.timetree,Productivity,Productividad,Free,4.7662244,4.7–5.0,10000000.0,4899.0,38.0
+Japan,jp,"Simple Calendar: daily planner, schedule maker",com.komorebi.SimpleCalendar,Productivity,Productividad,Free,4.7502604,4.7–5.0,5000000.0,2040.0,18.0
+India,in,Marathi Keyboard,com.marathi.keyboard.for.android,Tools,Tools,Free,4.6645794,4.5–4.7,10000000.0,48584.0,22.0
+Brazil,br,CSR Racing,com.naturalmotion.csrracing,Racing,Racing,Free,4.061615,4.0–4.2,50000000.0,80654.0,76.0
+Mexico,mx,CSR Racing,com.naturalmotion.csrracing,Racing,Racing,Free,4.1069736,4.0–4.2,50000000.0,31038.0,76.0
+India,in,Aisle — Dating App For Indians,com.aisle.app,Lifestyle,Lifestyle,Free,4.553279,4.5–4.7,10000000.0,29435.0,46.0
+United States,us,MyJio: For Everything Jio,com.jio.myjio,Productivity,Productividad,Free,4.4116454,4.2–4.5,500000000.0,6968.0,52.0
+India,in,MyJio: For Everything Jio,com.jio.myjio,Productivity,Productividad,Free,4.4989076,4.2–4.5,500000000.0,5291002.0,52.0
+United States,us,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.0566835,4.0–4.2,1000000000.0,172776.0,63.0
+India,in,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.16351,4.0–4.2,1000000000.0,61184.0,63.0
+Brazil,br,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.460297,4.2–4.5,1000000000.0,72191.0,63.0
+Indonesia,id,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.5868077,4.5–4.7,1000000000.0,9829.0,63.0
+Mexico,mx,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.442759,4.2–4.5,1000000000.0,50608.0,63.0
+South Korea,kr,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.419656,4.2–4.5,1000000000.0,4156.0,63.0
+Philippines,ph,Google Home,com.google.android.apps.chromecast.app,Lifestyle,Lifestyle,Free,4.497768,4.2–4.5,1000000000.0,4513.0,63.0
+India,in,"Kaagaz Scanner - Camera Scanner, PDF Reader & Scan",kaagaz.scanner.docs.pdf,Productivity,Productividad,Free,4.403664,4.2–4.5,10000000.0,44762.0,29.0
+United States,us,"Astro Guru: Astrology, Horoscope & Palmistry",com.fortune.astroguru,Lifestyle,Lifestyle,Free,4.2380953,4.2–4.5,10000000.0,1427.0,26.0
+Brazil,br,"Astro Guru: Astrology, Horoscope & Palmistry",com.fortune.astroguru,Lifestyle,Lifestyle,Free,4.397129,4.2–4.5,10000000.0,1967.0,26.0
+United States,us,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.3021317,4.2–4.5,500000000.0,121276.0,69.0
+India,in,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.3044467,4.2–4.5,500000000.0,300353.0,69.0
+Brazil,br,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.4748936,4.2–4.5,500000000.0,183117.0,69.0
+Indonesia,id,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.29377,4.2–4.5,500000000.0,79203.0,69.0
+Mexico,mx,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.4750686,4.2–4.5,500000000.0,119507.0,69.0
+United Kingdom,gb,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.3059897,4.2–4.5,500000000.0,22071.0,69.0
+Germany,de,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.332255,4.2–4.5,500000000.0,27510.0,69.0
+Japan,jp,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.218894,4.2–4.5,500000000.0,2181.0,69.0
+South Korea,kr,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.223535,4.2–4.5,500000000.0,21357.0,69.0
+Philippines,ph,Extreme Car Driving Simulator,com.aim.racing,Racing,Racing,Free,4.3047743,4.2–4.5,500000000.0,12893.0,69.0
+United States,us,Bitwarden Password Manager,com.x8bit.bitwarden,Productivity,Productividad,Free,4.7631083,4.7–5.0,5000000.0,6282.0,42.0
+India,in,Bitwarden Password Manager,com.x8bit.bitwarden,Productivity,Productividad,Free,4.76764,4.7–5.0,5000000.0,1624.0,42.0
+Brazil,br,Bitwarden Password Manager,com.x8bit.bitwarden,Productivity,Productividad,Free,4.9094076,4.7–5.0,5000000.0,1552.0,42.0
+United Kingdom,gb,Bitwarden Password Manager,com.x8bit.bitwarden,Productivity,Productividad,Free,4.7237763,4.7–5.0,5000000.0,1387.0,42.0
+Germany,de,Bitwarden Password Manager,com.x8bit.bitwarden,Productivity,Productividad,Free,4.7594433,4.7–5.0,5000000.0,1827.0,42.0
+United States,us,Keeper Password Manager,com.callpod.android_apps.keeper,Productivity,Productividad,Free,4.6728806,4.5–4.7,10000000.0,23512.0,61.0
+Brazil,br,Keeper Password Manager,com.callpod.android_apps.keeper,Productivity,Productividad,Free,4.6024847,4.5–4.7,10000000.0,1942.0,61.0
+United Kingdom,gb,Keeper Password Manager,com.callpod.android_apps.keeper,Productivity,Productividad,Free,4.427027,4.2–4.5,10000000.0,2070.0,61.0
+United States,us,RoboForm Password Manager,com.siber.roboform,Productivity,Productividad,Free,4.571964,4.5–4.7,1000000.0,8229.0,79.0
+United Kingdom,gb,RoboForm Password Manager,com.siber.roboform,Productivity,Productividad,Free,4.565934,4.5–4.7,1000000.0,1082.0,79.0
+United States,us,NordPass® Password Manager & Digital Vault,com.nordpass.android.app.password.manager,Productivity,Productividad,Free,4.4714284,4.2–4.5,1000000.0,2376.0,79.0
+United States,us,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.5224833,4.5–4.7,50000000.0,88615.0,15.0
+India,in,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.3394723,4.2–4.5,50000000.0,4748.0,15.0
+Brazil,br,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.6928005,4.5–4.7,50000000.0,27318.0,15.0
+Indonesia,id,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.7059927,4.7–5.0,50000000.0,3864.0,15.0
+Mexico,mx,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.602267,4.5–4.7,50000000.0,5709.0,15.0
+United Kingdom,gb,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.443354,4.2–4.5,50000000.0,10839.0,15.0
+Germany,de,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.4611382,4.2–4.5,50000000.0,19922.0,15.0
+Japan,jp,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.126026,4.0–4.2,50000000.0,7665.0,15.0
+South Korea,kr,"Alarm Clock Xtreme: Alarm, Reminders, Timer (Free)",com.alarmclock.xtreme.free,Productivity,Productividad,Free,4.451818,4.2–4.5,50000000.0,7517.0,15.0
+United States,us,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.7056875,4.7–5.0,100000000.0,116776.0,29.0
+India,in,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.705656,4.7–5.0,100000000.0,328445.0,29.0
+Brazil,br,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.793321,4.7–5.0,100000000.0,433614.0,29.0
+Indonesia,id,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.813482,4.7–5.0,100000000.0,211365.0,29.0
+Mexico,mx,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.7974124,4.7–5.0,100000000.0,195999.0,29.0
+United Kingdom,gb,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.668154,4.5–4.7,100000000.0,22002.0,29.0
+Germany,de,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.7021756,4.7–5.0,100000000.0,25103.0,29.0
+Japan,jp,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.560681,4.5–4.7,100000000.0,6791.0,29.0
+South Korea,kr,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.723044,4.7–5.0,100000000.0,13934.0,29.0
+Philippines,ph,Screen Recorder & Video Recorder - XRecorder,videoeditor.videorecorder.screenrecorder,Video Players & Editors,Video Players & Editors,Free,4.793588,4.7–5.0,100000000.0,63911.0,29.0
+United States,us,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.432845,4.2–4.5,100000000.0,34857.0,27.0
+India,in,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.55099,4.5–4.7,100000000.0,82033.0,27.0
+Brazil,br,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.5594783,4.5–4.7,100000000.0,67710.0,27.0
+Indonesia,id,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.6516943,4.5–4.7,100000000.0,86444.0,27.0
+Mexico,mx,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.606479,4.5–4.7,100000000.0,45983.0,27.0
+United Kingdom,gb,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.348077,4.2–4.5,100000000.0,4882.0,27.0
+Germany,de,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.3698897,4.2–4.5,100000000.0,5997.0,27.0
+Japan,jp,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.005425,4.0–4.2,100000000.0,1789.0,27.0
+South Korea,kr,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.2593284,4.2–4.5,100000000.0,2622.0,27.0
+Philippines,ph,"Screen Recorder, Video Recorder, V Recorder Editor",screenrecorder.recorder.editor,Video Players & Editors,Video Players & Editors,Free,4.6334,4.5–4.7,100000000.0,13656.0,27.0
+Brazil,br,AirDroid: Remote access & File,com.sand.airdroid,Tools,Tools,Free,4.170988,4.0–4.2,50000000.0,18550.0,41.0
+Mexico,mx,AirDroid: Remote access & File,com.sand.airdroid,Tools,Tools,Free,4.366071,4.2–4.5,50000000.0,4464.0,41.0
+Japan,jp,AirDroid: Remote access & File,com.sand.airdroid,Tools,Tools,Free,4.1328125,4.0–4.2,50000000.0,1205.0,41.0
+South Korea,kr,AirDroid: Remote access & File,com.sand.airdroid,Tools,Tools,Free,4.16,4.0–4.2,50000000.0,1103.0,41.0
+United States,us,AnyList: Grocery Shopping List & Recipe Organizer,com.purplecover.anylist,Productivity,Productividad,Free,4.8440714,4.7–5.0,1000000.0,7912.0,38.0
+United States,us,Prayer Now | Azan Prayer Time & Muslim Azkar,com.AppRocks.now.prayer,Lifestyle,Lifestyle,Free,4.7848215,4.7–5.0,10000000.0,5758.0,36.0
+India,in,Prayer Now | Azan Prayer Time & Muslim Azkar,com.AppRocks.now.prayer,Lifestyle,Lifestyle,Free,4.7431507,4.7–5.0,10000000.0,1173.0,36.0
+Indonesia,id,Prayer Now | Azan Prayer Time & Muslim Azkar,com.AppRocks.now.prayer,Lifestyle,Lifestyle,Free,4.9172664,4.7–5.0,10000000.0,1108.0,36.0
+United Kingdom,gb,Prayer Now | Azan Prayer Time & Muslim Azkar,com.AppRocks.now.prayer,Lifestyle,Lifestyle,Free,4.724,4.7–5.0,10000000.0,1404.0,36.0
+Germany,de,Prayer Now | Azan Prayer Time & Muslim Azkar,com.AppRocks.now.prayer,Lifestyle,Lifestyle,Free,4.7421203,4.7–5.0,10000000.0,3364.0,36.0
+United States,us,صلاتك Salatuk (Prayer time),com.masarat.salati,Lifestyle,Lifestyle,Free,4.6454105,4.5–4.7,50000000.0,16932.0,31.0
+India,in,صلاتك Salatuk (Prayer time),com.masarat.salati,Lifestyle,Lifestyle,Free,4.6224318,4.5–4.7,50000000.0,12918.0,31.0
+Indonesia,id,صلاتك Salatuk (Prayer time),com.masarat.salati,Lifestyle,Lifestyle,Free,4.7885904,4.7–5.0,50000000.0,5353.0,31.0
+United Kingdom,gb,صلاتك Salatuk (Prayer time),com.masarat.salati,Lifestyle,Lifestyle,Free,4.6550803,4.5–4.7,50000000.0,8401.0,31.0
+Germany,de,صلاتك Salatuk (Prayer time),com.masarat.salati,Lifestyle,Lifestyle,Free,4.605625,4.5–4.7,50000000.0,11964.0,31.0
+Germany,de,"Mawaqit: Prayer times, Mosque, Qibla, Athan",com.kanout.mawaqit,Lifestyle,Lifestyle,Free,4.8253636,4.7–5.0,1000000.0,7428.0,31.0
+United States,us,Beach Buggy Racing,com.vectorunit.purple.googleplay,Racing,Racing,Free,4.50759,4.5–4.7,100000000.0,35109.0,79.0
+India,in,Beach Buggy Racing,com.vectorunit.purple.googleplay,Racing,Racing,Free,4.059382,4.0–4.2,100000000.0,91517.0,79.0
+Brazil,br,Beach Buggy Racing,com.vectorunit.purple.googleplay,Racing,Racing,Free,4.0960956,4.0–4.2,100000000.0,96358.0,79.0
+Mexico,mx,Beach Buggy Racing,com.vectorunit.purple.googleplay,Racing,Racing,Free,4.5609155,4.5–4.7,100000000.0,133642.0,79.0
+United States,us,Hi Translate - Free Voice and Chat Translate,com.zaz.translate,Tools,Tools,Free,4.560917,4.5–4.7,500000000.0,2816.0,67.0
+India,in,Hi Translate - Free Voice and Chat Translate,com.zaz.translate,Tools,Tools,Free,4.241516,4.2–4.5,500000000.0,42737.0,67.0
+Indonesia,id,Hi Translate - Free Voice and Chat Translate,com.zaz.translate,Tools,Tools,Free,4.630985,4.5–4.7,500000000.0,6963.0,67.0
+Germany,de,Hi Translate - Free Voice and Chat Translate,com.zaz.translate,Tools,Tools,Free,4.693333,4.5–4.7,500000000.0,1124.0,67.0
+Philippines,ph,Hi Translate - Free Voice and Chat Translate,com.zaz.translate,Tools,Tools,Free,4.4847,4.2–4.5,500000000.0,1358.0,67.0
+United States,us,SimplyWise: Bill & Receipt Organizer,com.simplywise.mobile,Productivity,Productividad,Free,4.7338476,4.7–5.0,100000.0,1027.0,35.0
+United States,us,WPS PDF Pro - All-powerful PDF Reader & Manager,com.kmo.pdf.editor,Productivity,Productividad,Free,4.109127,4.0–4.2,10000000.0,1404.0,33.0
+India,in,WPS PDF Pro - All-powerful PDF Reader & Manager,com.kmo.pdf.editor,Productivity,Productividad,Free,4.2224216,4.2–4.5,10000000.0,12565.0,33.0
+Indonesia,id,WPS PDF Pro - All-powerful PDF Reader & Manager,com.kmo.pdf.editor,Productivity,Productividad,Free,4.5394287,4.5–4.7,10000000.0,3282.0,33.0
+India,in,Zoho Doc Scanner - Scan Documents & Image to Text,com.zoho.android.documentscanner,Productivity,Productividad,Free,4.256579,4.2–4.5,500000.0,1398.0,52.0
+Indonesia,id,Digital Wellbeing,com.google.android.apps.wellbeing,Tools,Tools,Free,4.3959723,4.2–4.5,10000000000.0,15200.0,15.0
+Mexico,mx,Digital Wellbeing,com.google.android.apps.wellbeing,Tools,Tools,Free,4.160163,4.0–4.2,10000000000.0,6893.0,15.0
+Philippines,ph,Digital Wellbeing,com.google.android.apps.wellbeing,Tools,Tools,Free,4.477563,4.2–4.5,10000000000.0,2454.0,15.0
+India,in,Call Recorder - Automatic Call Recorder,call.recorder.automatic.acr,Tools,Tools,Free,4.1626515,4.0–4.2,50000000.0,38543.0,21.0
+Brazil,br,Call Recorder - Automatic Call Recorder,call.recorder.automatic.acr,Tools,Tools,Free,4.400631,4.2–4.5,50000000.0,1744.0,21.0
+Mexico,mx,Call Recorder - Automatic Call Recorder,call.recorder.automatic.acr,Tools,Tools,Free,4.536111,4.5–4.7,50000000.0,1917.0,21.0
+Germany,de,Call Recorder - Automatic Call Recorder,call.recorder.automatic.acr,Tools,Tools,Free,4.2159624,4.2–4.5,50000000.0,1012.0,21.0
+India,in,绘影字幕,cn.bluepulse.caption,Video Players & Editors,Video Players & Editors,Free,4.1863146,4.0–4.2,5000000.0,3470.0,66.0
+India,in,"Prayer Times - Qibla, Auto Silent & Qaza Namaz",com.dawateislami.namaz,Lifestyle,Lifestyle,Free,4.779972,4.7–5.0,5000000.0,25261.0,35.0
+United Kingdom,gb,"Prayer Times - Qibla, Auto Silent & Qaza Namaz",com.dawateislami.namaz,Lifestyle,Lifestyle,Free,4.606426,4.5–4.7,5000000.0,1423.0,35.0
+United States,us,"Athan: Prayer Times, Azan, Al Quran & Qibla Finder",com.athan,Lifestyle,Lifestyle,Free,4.8698277,4.7–5.0,10000000.0,15161.0,21.0
+Indonesia,id,"Athan: Prayer Times, Azan, Al Quran & Qibla Finder",com.athan,Lifestyle,Lifestyle,Free,4.776824,4.7–5.0,10000000.0,6900.0,21.0
+United Kingdom,gb,"Athan: Prayer Times, Azan, Al Quran & Qibla Finder",com.athan,Lifestyle,Lifestyle,Free,4.822828,4.7–5.0,10000000.0,3619.0,21.0
+Germany,de,"Athan: Prayer Times, Azan, Al Quran & Qibla Finder",com.athan,Lifestyle,Lifestyle,Free,4.747856,4.7–5.0,10000000.0,2412.0,21.0
+India,in,QR Code Generator | QR Scanner | Creator | TIGER,com.qrtiger,Tools,Tools,Free,4.3247013,4.2–4.5,1000000.0,1173.0,29.0
+United States,us,Norton Password Manager,com.symantec.mobile.idsafe,Tools,Tools,Free,4.430693,4.2–4.5,1000000.0,15223.0,76.0
+Brazil,br,Norton Password Manager,com.symantec.mobile.idsafe,Tools,Tools,Free,4.6612377,4.5–4.7,1000000.0,1379.0,76.0
+United Kingdom,gb,Norton Password Manager,com.symantec.mobile.idsafe,Tools,Tools,Free,4.3721414,4.2–4.5,1000000.0,2689.0,76.0
+Germany,de,Norton Password Manager,com.symantec.mobile.idsafe,Tools,Tools,Free,4.4317718,4.2–4.5,1000000.0,2147.0,76.0
+India,in,magicpin: best cashback/deals/coupons on shopping,com.magicpin.local,Lifestyle,Lifestyle,Free,4.296724,4.2–4.5,10000000.0,90610.0,27.0
+India,in,UMANG,in.gov.umang.negd.g2c,Productivity,Productividad,Free,4.5962586,4.5–4.7,100000000.0,235186.0,36.0
+United States,us,Absher | أبشر,sa.gov.moi,Productivity,Productividad,Free,4.5636945,4.5–4.7,10000000.0,1388.0,16.0
+India,in,Absher | أبشر,sa.gov.moi,Productivity,Productividad,Free,4.5515947,4.5–4.7,10000000.0,1060.0,16.0
+United States,us,"Language Translator, Free Translation Voice & Text",translate.speech.text.translation.voicetranslator,Tools,Tools,Free,4.4252872,4.2–4.5,10000000.0,2663.0,29.0
+India,in,"Language Translator, Free Translation Voice & Text",translate.speech.text.translation.voicetranslator,Tools,Tools,Free,4.3610983,4.2–4.5,10000000.0,3533.0,29.0
+Indonesia,id,"Language Translator, Free Translation Voice & Text",translate.speech.text.translation.voicetranslator,Tools,Tools,Free,4.637433,4.5–4.7,10000000.0,2824.0,29.0
+Germany,de,"Language Translator, Free Translation Voice & Text",translate.speech.text.translation.voicetranslator,Tools,Tools,Free,4.3012986,4.2–4.5,10000000.0,1013.0,29.0
+United States,us,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.3030095,4.2–4.5,10000000.0,7562.0,67.0
+India,in,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.2661595,4.2–4.5,10000000.0,1739.0,67.0
+Indonesia,id,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.1444993,4.0–4.2,10000000.0,3395.0,67.0
+Mexico,mx,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.1513762,4.0–4.2,10000000.0,2330.0,67.0
+United Kingdom,gb,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.63964,4.5–4.7,10000000.0,2049.0,67.0
+Germany,de,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.6825824,4.5–4.7,10000000.0,2866.0,67.0
+Philippines,ph,Zoomerang - Short Videos,com.yantech.zoomerang,Video Players & Editors,Video Players & Editors,Free,4.284091,4.2–4.5,10000000.0,1743.0,67.0
+United States,us,Daily Horoscope and Astrology by Yodha,com.yodhaapp.dailyhoroscope,Lifestyle,Lifestyle,Free,4.819853,4.7–5.0,500000.0,1060.0,15.0
+India,in,Daily Horoscope and Astrology by Yodha,com.yodhaapp.dailyhoroscope,Lifestyle,Lifestyle,Free,4.656017,4.5–4.7,500000.0,2872.0,15.0
+United States,us,Glovo: Order Anything. Food Delivery and Much More,com.glovo,Lifestyle,Lifestyle,Free,4.571277,4.5–4.7,100000000.0,4044.0,22.0
+Brazil,br,Glovo: Order Anything. Food Delivery and Much More,com.glovo,Lifestyle,Lifestyle,Free,4.8571978,4.7–5.0,100000000.0,10349.0,22.0
+United Kingdom,gb,Glovo: Order Anything. Food Delivery and Much More,com.glovo,Lifestyle,Lifestyle,Free,4.749372,4.7–5.0,100000000.0,2071.0,22.0
+Germany,de,Glovo: Order Anything. Food Delivery and Much More,com.glovo,Lifestyle,Lifestyle,Free,4.6675034,4.5–4.7,100000000.0,1148.0,22.0
+United States,us,I Am Sober,com.thehungrywasp.iamsober,Lifestyle,Lifestyle,Free,4.7479525,4.7–5.0,10000000.0,12059.0,33.0
+Brazil,br,I Am Sober,com.thehungrywasp.iamsober,Lifestyle,Lifestyle,Free,4.908122,4.7–5.0,10000000.0,5121.0,33.0
+Mexico,mx,I Am Sober,com.thehungrywasp.iamsober,Lifestyle,Lifestyle,Free,4.900103,4.7–5.0,10000000.0,2693.0,33.0
+United Kingdom,gb,I Am Sober,com.thehungrywasp.iamsober,Lifestyle,Lifestyle,Free,4.39265,4.2–4.5,10000000.0,2056.0,33.0
+Germany,de,I Am Sober,com.thehungrywasp.iamsober,Lifestyle,Lifestyle,Free,4.6961327,4.5–4.7,10000000.0,1142.0,33.0
+India,in,Citizen Calculator GST Calculator,com.divinesoftech.calculator,Tools,Tools,Free,4.666542,4.5–4.7,5000000.0,7711.0,16.0
+India,in,Free Video Editor No Watermark & Music Video Maker,superstudio.tianxingjian.com.superstudio,Video Players & Editors,Video Players & Editors,Free,4.4694166,4.2–4.5,5000000.0,2363.0,41.0
+Brazil,br,Free Video Editor No Watermark & Music Video Maker,superstudio.tianxingjian.com.superstudio,Video Players & Editors,Video Players & Editors,Free,4.651282,4.5–4.7,5000000.0,1572.0,41.0
+Indonesia,id,Free Video Editor No Watermark & Music Video Maker,superstudio.tianxingjian.com.superstudio,Video Players & Editors,Video Players & Editors,Free,4.7460675,4.7–5.0,5000000.0,2115.0,41.0
+United States,us,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.4973545,4.2–4.5,100000000.0,11036.0,16.0
+India,in,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.3608694,4.2–4.5,100000000.0,26750.0,16.0
+Brazil,br,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.5804505,4.5–4.7,100000000.0,28197.0,16.0
+Indonesia,id,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.4847655,4.2–4.5,100000000.0,20791.0,16.0
+Mexico,mx,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.5502734,4.5–4.7,100000000.0,12290.0,16.0
+United Kingdom,gb,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.480392,4.2–4.5,100000000.0,1450.0,16.0
+Germany,de,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.3036876,4.2–4.5,100000000.0,2004.0,16.0
+Philippines,ph,Off The Road - OTR Open World Driving,com.dogbytegames.offtheroad,Racing,Racing,Free,4.4299145,4.2–4.5,100000000.0,5798.0,16.0
+United States,us,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.6818404,4.5–4.7,10000000.0,12234.0,28.0
+India,in,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.5313153,4.5–4.7,10000000.0,16819.0,28.0
+Brazil,br,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.7462063,4.7–5.0,10000000.0,12969.0,28.0
+Indonesia,id,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.7568216,4.7–5.0,10000000.0,6577.0,28.0
+Mexico,mx,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.6863637,4.5–4.7,10000000.0,2838.0,28.0
+United Kingdom,gb,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.6695905,4.5–4.7,10000000.0,2155.0,28.0
+Philippines,ph,Vlog Star - free video editor & maker,com.ryzenrise.vlogstar,Video Players & Editors,Video Players & Editors,Free,4.7275243,4.7–5.0,10000000.0,10896.0,28.0
+United States,us,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.591556,4.5–4.7,1000000000.0,67831.0,79.0
+India,in,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.5224986,4.5–4.7,1000000000.0,22523.0,79.0
+Brazil,br,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.7696958,4.7–5.0,1000000000.0,24899.0,79.0
+Indonesia,id,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.7724247,4.7–5.0,1000000000.0,6522.0,79.0
+Mexico,mx,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.7749653,4.7–5.0,1000000000.0,13281.0,79.0
+United Kingdom,gb,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.5322447,4.5–4.7,1000000000.0,11720.0,79.0
+Germany,de,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.446857,4.2–4.5,1000000000.0,13745.0,79.0
+South Korea,kr,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.761688,4.7–5.0,1000000000.0,24422.0,79.0
+Philippines,ph,SmartThings,com.samsung.android.oneconnect,Lifestyle,Lifestyle,Free,4.7022305,4.7–5.0,1000000000.0,1722.0,79.0
+United States,us,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.4901257,4.2–4.5,10000000.0,2026.0,50.0
+India,in,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.582521,4.5–4.7,10000000.0,7949.0,50.0
+Brazil,br,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.6684785,4.5–4.7,10000000.0,5996.0,50.0
+Indonesia,id,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.789837,4.7–5.0,10000000.0,12679.0,50.0
+Mexico,mx,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.810811,4.7–5.0,10000000.0,2169.0,50.0
+Philippines,ph,Video Compressor & Converter - Fast Compress Video,com.videoconverter.videocompressor,Video Players & Editors,Video Players & Editors,Free,4.7936506,4.7–5.0,10000000.0,1519.0,50.0
+India,in,Quick Marathi Keyboard Emoji & Stickers Gifs,com.srctechnosoft.eazytype.marathi.free,Tools,Tools,Free,4.010772,4.0–4.2,1000000.0,2528.0,21.0
+India,in,PDF Cam Scanner - Camera Scanner to PDF,com.cutestudio.pdf.camera.scanner,Productivity,Productividad,Free,4.5357513,4.5–4.7,10000000.0,11925.0,50.0
+India,in,PDF Scanner - Document Scanner App Free,pdfscanner.documentscan.camerascanner.pdfcreator,Tools,Tools,Free,4.661088,4.5–4.7,10000000.0,1558.0,19.0
+Brazil,br,PDF Scanner - Document Scanner App Free,pdfscanner.documentscan.camerascanner.pdfcreator,Tools,Tools,Free,4.8257575,4.7–5.0,10000000.0,3276.0,19.0
+Indonesia,id,PDF Scanner - Document Scanner App Free,pdfscanner.documentscan.camerascanner.pdfcreator,Tools,Tools,Free,4.919173,4.7–5.0,10000000.0,1958.0,19.0
+Mexico,mx,PDF Scanner - Document Scanner App Free,pdfscanner.documentscan.camerascanner.pdfcreator,Tools,Tools,Free,4.8536844,4.7–5.0,10000000.0,3751.0,19.0
+United States,us,QR Code Generator - QR Code Creator & QR Maker,qrcodegenerator.qrcreator.qrmaker.createqrcode,Productivity,Productividad,Free,4.709677,4.7–5.0,5000000.0,1379.0,19.0
+India,in,QR Code Generator - QR Code Creator & QR Maker,qrcodegenerator.qrcreator.qrmaker.createqrcode,Productivity,Productividad,Free,4.714286,4.7–5.0,5000000.0,1962.0,19.0
+Brazil,br,QR Code Generator - QR Code Creator & QR Maker,qrcodegenerator.qrcreator.qrmaker.createqrcode,Productivity,Productividad,Free,4.886476,4.7–5.0,5000000.0,2942.0,19.0
+Indonesia,id,QR Code Generator - QR Code Creator & QR Maker,qrcodegenerator.qrcreator.qrmaker.createqrcode,Productivity,Productividad,Free,4.927757,4.7–5.0,5000000.0,3490.0,19.0
+Mexico,mx,QR Code Generator - QR Code Creator & QR Maker,qrcodegenerator.qrcreator.qrmaker.createqrcode,Productivity,Productividad,Free,4.884058,4.7–5.0,5000000.0,2562.0,19.0
+Brazil,br,Video Editor,com.wevideo.mobile.android,Video Players & Editors,Video Players & Editors,Free,4.0773993,4.0–4.2,10000000.0,6662.0,29.0
+South Korea,kr,Video Editor,com.wevideo.mobile.android,Video Players & Editors,Video Players & Editors,Free,4.2376237,4.2–4.5,10000000.0,1479.0,29.0
+Philippines,ph,Video Editor,com.wevideo.mobile.android,Video Players & Editors,Video Players & Editors,Free,4.064516,4.0–4.2,10000000.0,1097.0,29.0
+United States,us,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.8463683,4.7–5.0,10000000.0,12588.0,40.0
+India,in,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.6991177,4.5–4.7,10000000.0,33791.0,40.0
+Brazil,br,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.866758,4.7–5.0,10000000.0,69944.0,40.0
+Indonesia,id,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.8617983,4.7–5.0,10000000.0,18706.0,40.0
+Mexico,mx,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.848214,4.7–5.0,10000000.0,9826.0,40.0
+United Kingdom,gb,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.8283134,4.7–5.0,10000000.0,1926.0,40.0
+Germany,de,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.7356153,4.7–5.0,10000000.0,3692.0,40.0
+Philippines,ph,"Video Maker & Photo Slideshow, Music - FotoPlay",videoeditor.videomaker.slideshow.fotoplay,Video Players & Editors,Video Players & Editors,Free,4.8923078,4.7–5.0,10000000.0,2152.0,40.0
+United States,us,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.7266555,4.7–5.0,50000000.0,1560.0,17.0
+India,in,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.3220973,4.2–4.5,50000000.0,1118.0,17.0
+Brazil,br,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.727642,4.7–5.0,50000000.0,31447.0,17.0
+Indonesia,id,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.6247067,4.5–4.7,50000000.0,23299.0,17.0
+Mexico,mx,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.7822747,4.7–5.0,50000000.0,20066.0,17.0
+Germany,de,TextSticker - sticker for WhatsApp - WAStickerApps,com.memeandsticker.textsticker,Tools,Tools,Free,4.6133766,4.5–4.7,50000000.0,1524.0,17.0
+United States,us,Kwai - Watch cool and funny videos,com.kwai.video,Video Players & Editors,Video Players & Editors,Free,4.0190153,4.0–4.2,500000000.0,8824.0,56.0
+Brazil,br,Kwai - Watch cool and funny videos,com.kwai.video,Video Players & Editors,Video Players & Editors,Free,4.401762,4.2–4.5,500000000.0,2062957.0,56.0
+Indonesia,id,Kwai - Watch cool and funny videos,com.kwai.video,Video Players & Editors,Video Players & Editors,Free,4.039627,4.0–4.2,500000000.0,5277.0,56.0
+Mexico,mx,Kwai - Watch cool and funny videos,com.kwai.video,Video Players & Editors,Video Players & Editors,Free,4.595967,4.5–4.7,500000000.0,216473.0,56.0
+Philippines,ph,Kwai - Watch cool and funny videos,com.kwai.video,Video Players & Editors,Video Players & Editors,Free,4.368952,4.2–4.5,500000000.0,1312.0,56.0
+United States,us,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.627572,4.5–4.7,10000000.0,6486.0,54.0
+India,in,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.6171203,4.5–4.7,10000000.0,9075.0,54.0
+Brazil,br,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.856455,4.7–5.0,10000000.0,4824.0,54.0
+Indonesia,id,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.8551307,4.7–5.0,10000000.0,1688.0,54.0
+Mexico,mx,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.814119,4.7–5.0,10000000.0,10832.0,54.0
+United Kingdom,gb,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.566411,4.5–4.7,10000000.0,13513.0,54.0
+Germany,de,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.498155,4.2–4.5,10000000.0,6385.0,54.0
+Japan,jp,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.5304956,4.5–4.7,10000000.0,5195.0,54.0
+South Korea,kr,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.7800674,4.7–5.0,10000000.0,8285.0,54.0
+Philippines,ph,TP-Link Tapo,com.tplink.iot,Lifestyle,Lifestyle,Free,4.8688827,4.7–5.0,10000000.0,7592.0,54.0
+United States,us,Vi™ App,com.mventus.selfcare.activity,Productivity,Productividad,Free,4.659621,4.5–4.7,100000000.0,5412.0,37.0
+India,in,Vi™ App,com.mventus.selfcare.activity,Productivity,Productividad,Free,4.381947,4.2–4.5,100000000.0,1351586.0,37.0
+United Kingdom,gb,Vi™ App,com.mventus.selfcare.activity,Productivity,Productividad,Free,4.6041274,4.5–4.7,100000000.0,3555.0,37.0
+India,in,"NoBrokerHood Visitor, Society & Accounting System",com.app.nobrokerhood,Lifestyle,Lifestyle,Free,4.7566895,4.7–5.0,1000000.0,22317.0,20.0
+United States,us,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.672063,4.5–4.7,10000000.0,24992.0,19.0
+India,in,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.3322544,4.2–4.5,10000000.0,13727.0,19.0
+Brazil,br,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.7355123,4.7–5.0,10000000.0,71613.0,19.0
+Indonesia,id,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.702403,4.7–5.0,10000000.0,14940.0,19.0
+Mexico,mx,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.778507,4.7–5.0,10000000.0,33177.0,19.0
+United Kingdom,gb,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.60078,4.5–4.7,10000000.0,2953.0,19.0
+Germany,de,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.5688295,4.5–4.7,10000000.0,5258.0,19.0
+South Korea,kr,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.568182,4.5–4.7,10000000.0,1006.0,19.0
+Philippines,ph,Super Volume Booster -Sound Booster for Android,com.soulapps.superloud.volume.booster.sound.speaker,Tools,Tools,Free,4.618919,4.5–4.7,10000000.0,3910.0,19.0
+United States,us,Video Merge : Easy Video Merger & Video Joiner,com.psma.videomerge,Video Players & Editors,Video Players & Editors,Free,4.658147,4.5–4.7,5000000.0,2683.0,40.0
+India,in,Video Merge : Easy Video Merger & Video Joiner,com.psma.videomerge,Video Players & Editors,Video Players & Editors,Free,4.7133756,4.7–5.0,5000000.0,11474.0,40.0
+Brazil,br,Video Merge : Easy Video Merger & Video Joiner,com.psma.videomerge,Video Players & Editors,Video Players & Editors,Free,4.8599257,4.7–5.0,5000000.0,4865.0,40.0
+Indonesia,id,Video Merge : Easy Video Merger & Video Joiner,com.psma.videomerge,Video Players & Editors,Video Players & Editors,Free,4.818299,4.7–5.0,5000000.0,3707.0,40.0
+United States,us,Tuya Smart,com.tuya.smart,Lifestyle,Lifestyle,Free,4.5374737,4.5–4.7,10000000.0,7062.0,61.0
+Brazil,br,Tuya Smart,com.tuya.smart,Lifestyle,Lifestyle,Free,4.7863755,4.7–5.0,10000000.0,4395.0,61.0
+Mexico,mx,Tuya Smart,com.tuya.smart,Lifestyle,Lifestyle,Free,4.75969,4.7–5.0,10000000.0,3130.0,61.0
+United Kingdom,gb,Tuya Smart,com.tuya.smart,Lifestyle,Lifestyle,Free,4.5550528,4.5–4.7,10000000.0,2238.0,61.0
+Germany,de,Tuya Smart,com.tuya.smart,Lifestyle,Lifestyle,Free,4.469865,4.2–4.5,10000000.0,3515.0,61.0
+India,in,Samsung Smart Switch Mobile,com.sec.android.easyMover,Tools,Tools,Free,4.011721,4.0–4.2,1000000000.0,5963.0,30.0
+Brazil,br,Samsung Smart Switch Mobile,com.sec.android.easyMover,Tools,Tools,Free,4.194136,4.0–4.2,1000000000.0,5927.0,30.0
+Indonesia,id,Samsung Smart Switch Mobile,com.sec.android.easyMover,Tools,Tools,Free,4.5470986,4.5–4.7,1000000000.0,3026.0,30.0
+Mexico,mx,Samsung Smart Switch Mobile,com.sec.android.easyMover,Tools,Tools,Free,4.2815533,4.2–4.5,1000000000.0,1990.0,30.0
+South Korea,kr,Samsung Smart Switch Mobile,com.sec.android.easyMover,Tools,Tools,Free,4.090909,4.0–4.2,1000000000.0,3553.0,30.0
+United States,us,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.5189056,4.5–4.7,50000000.0,15703.0,30.0
+India,in,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.325388,4.2–4.5,50000000.0,3403.0,30.0
+Brazil,br,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.6941266,4.5–4.7,50000000.0,22925.0,30.0
+Indonesia,id,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.6970105,4.5–4.7,50000000.0,7806.0,30.0
+Mexico,mx,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.669188,4.5–4.7,50000000.0,12018.0,30.0
+United Kingdom,gb,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.292683,4.2–4.5,50000000.0,4062.0,30.0
+Germany,de,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.3381295,4.2–4.5,50000000.0,4056.0,30.0
+Philippines,ph,Fing - Network Tools,com.overlook.android.fing,Tools,Tools,Free,4.703763,4.7–5.0,50000000.0,1644.0,30.0
+India,in,fitpro,cn.xiaofengkj.fitpro,Tools,Tools,Free,4.0327454,4.0–4.2,100000000.0,35287.0,22.0
+Indonesia,id,fitpro,cn.xiaofengkj.fitpro,Tools,Tools,Free,4.122661,4.0–4.2,100000000.0,6313.0,22.0
+Mexico,mx,fitpro,cn.xiaofengkj.fitpro,Tools,Tools,Free,4.0641603,4.0–4.2,100000000.0,9571.0,22.0
+Philippines,ph,fitpro,cn.xiaofengkj.fitpro,Tools,Tools,Free,4.2917466,4.2–4.5,100000000.0,1776.0,22.0
+United States,us,Connect IQ™ Store,com.garmin.connectiq,Tools,Tools,Free,4.822098,4.7–5.0,10000000.0,2962.0,30.0
+United Kingdom,gb,Connect IQ™ Store,com.garmin.connectiq,Tools,Tools,Free,4.799097,4.7–5.0,10000000.0,1315.0,30.0
+Germany,de,Connect IQ™ Store,com.garmin.connectiq,Tools,Tools,Free,4.742475,4.7–5.0,10000000.0,1775.0,30.0
+United States,us,QuickBooks Time Tracker,com.tsheets.android.hammerhead,Productivity,Productividad,Free,4.683517,4.5–4.7,5000000.0,8364.0,49.0
+India,in,Document Scanner - Free Scan PDF & Image to Text,document.scanner.scan.pdf.image.text,Productivity,Productividad,Free,4.7135677,4.7–5.0,10000000.0,2272.0,27.0
+Brazil,br,Document Scanner - Free Scan PDF & Image to Text,document.scanner.scan.pdf.image.text,Productivity,Productividad,Free,4.933269,4.7–5.0,10000000.0,4448.0,27.0
+Indonesia,id,Document Scanner - Free Scan PDF & Image to Text,document.scanner.scan.pdf.image.text,Productivity,Productividad,Free,4.8613634,4.7–5.0,10000000.0,1847.0,27.0
+Mexico,mx,Document Scanner - Free Scan PDF & Image to Text,document.scanner.scan.pdf.image.text,Productivity,Productividad,Free,4.8157144,4.7–5.0,10000000.0,3247.0,27.0
+United States,us,T-Mobile Tuesdays: Free Stuff & Great Deals,com.tmobile.tuesdays,Lifestyle,Lifestyle,Free,4.6836853,4.5–4.7,10000000.0,100438.0,28.0
+India,in,happn – Local dating app,com.ftw_and_co.happn,Lifestyle,Lifestyle,Free,4.221744,4.2–4.5,100000000.0,114033.0,71.0
+Brazil,br,happn – Local dating app,com.ftw_and_co.happn,Lifestyle,Lifestyle,Free,4.558026,4.5–4.7,100000000.0,140703.0,71.0
+Mexico,mx,happn – Local dating app,com.ftw_and_co.happn,Lifestyle,Lifestyle,Free,4.4001503,4.2–4.5,100000000.0,13210.0,71.0
+Brazil,br,iFood para Entregadores,br.com.ifood.driver.app,Tools,Tools,Free,4.6808705,4.5–4.7,10000000.0,181720.0,16.0
+Brazil,br,MEU TIM,br.com.timbrasil.meutim,Tools,Tools,Free,4.594371,4.5–4.7,100000000.0,381989.0,66.0
+United States,us,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.411503,4.2–4.5,10000000.0,10647.0,25.0
+India,in,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.5136137,4.5–4.7,10000000.0,5658.0,25.0
+Brazil,br,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.622343,4.5–4.7,10000000.0,29351.0,25.0
+Indonesia,id,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.7113957,4.7–5.0,10000000.0,11235.0,25.0
+Mexico,mx,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.6819034,4.5–4.7,10000000.0,13277.0,25.0
+United Kingdom,gb,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.244186,4.2–4.5,10000000.0,1605.0,25.0
+Germany,de,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.2110453,4.2–4.5,10000000.0,2010.0,25.0
+South Korea,kr,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.024735,4.0–4.2,10000000.0,1194.0,25.0
+Philippines,ph,"Super Screen Recorder–REC Video Record, Screenshot",com.tianxingjian.screenshot,Video Players & Editors,Video Players & Editors,Free,4.6285095,4.5–4.7,10000000.0,1628.0,25.0
+Germany,de,Rossmann - Coupons & Angebote,de.rossmann.app.android,Lifestyle,Lifestyle,Free,4.571674,4.5–4.7,10000000.0,73001.0,58.0
+India,in,"Free Vlog Maker, Music Video Editor - Pelicut",songs.music.images.videomaker,Video Players & Editors,Video Players & Editors,Free,4.554629,4.5–4.7,5000000.0,3458.0,33.0
+Brazil,br,"Free Vlog Maker, Music Video Editor - Pelicut",songs.music.images.videomaker,Video Players & Editors,Video Players & Editors,Free,4.7637796,4.7–5.0,5000000.0,4413.0,33.0
+Indonesia,id,"Free Vlog Maker, Music Video Editor - Pelicut",songs.music.images.videomaker,Video Players & Editors,Video Players & Editors,Free,4.6672053,4.5–4.7,5000000.0,3690.0,33.0
+Mexico,mx,"Free Vlog Maker, Music Video Editor - Pelicut",songs.music.images.videomaker,Video Players & Editors,Video Players & Editors,Free,4.800562,4.7–5.0,5000000.0,2057.0,33.0
+India,in,Brother iPrint&Scan,com.brother.mfc.brprint,Tools,Tools,Free,4.0799255,4.0–4.2,10000000.0,1834.0,63.0
+Brazil,br,Brother iPrint&Scan,com.brother.mfc.brprint,Tools,Tools,Free,4.1804876,4.0–4.2,10000000.0,1086.0,63.0
+India,in,Camli - Video Editor Video Maker & Beauty Camera,com.funcamerastudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.240291,4.2–4.5,5000000.0,4823.0,45.0
+Brazil,br,Camli - Video Editor Video Maker & Beauty Camera,com.funcamerastudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.3320236,4.2–4.5,5000000.0,2936.0,45.0
+Indonesia,id,Camli - Video Editor Video Maker & Beauty Camera,com.funcamerastudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.482987,4.2–4.5,5000000.0,5231.0,45.0
+Mexico,mx,Camli - Video Editor Video Maker & Beauty Camera,com.funcamerastudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.5882354,4.5–4.7,5000000.0,1054.0,45.0
+India,in,Beauty Video - Music Video Editor & Slide Show,beauty.musicvideo.videoeditor.videoshow,Video Players & Editors,Video Players & Editors,Free,4.276699,4.2–4.5,5000000.0,3239.0,20.0
+Indonesia,id,Beauty Video - Music Video Editor & Slide Show,beauty.musicvideo.videoeditor.videoshow,Video Players & Editors,Video Players & Editors,Free,4.078788,4.0–4.2,5000000.0,1069.0,20.0
+United States,us,Smart Home Manager,com.att.shm,Productivity,Productividad,Free,4.407747,4.2–4.5,5000000.0,29106.0,46.0
+United States,us,Sun Signs: Horoscopes,app.horoscope1_5.com,Lifestyle,Lifestyle,Free,4.505618,4.5–4.7,1000000.0,3855.0,49.0
+United States,us,myCricket,com.mizmowireless.acctmgt,Tools,Tools,Free,4.5646567,4.5–4.7,50000000.0,76124.0,29.0
+United States,us,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.363763,4.2–4.5,1000000000.0,224676.0,47.0
+India,in,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.577776,4.5–4.7,1000000000.0,104062.0,47.0
+Brazil,br,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.721906,4.7–5.0,1000000000.0,129749.0,47.0
+Indonesia,id,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.719944,4.7–5.0,1000000000.0,36765.0,47.0
+Mexico,mx,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.7242465,4.7–5.0,1000000000.0,72184.0,47.0
+United Kingdom,gb,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.4018536,4.2–4.5,1000000000.0,57573.0,47.0
+Germany,de,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.4376464,4.2–4.5,1000000000.0,60972.0,47.0
+South Korea,kr,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.0636363,4.0–4.2,1000000000.0,1813.0,47.0
+Philippines,ph,Microsoft SwiftKey Keyboard,com.touchtype.swiftkey,Productivity,Productividad,Free,4.7201366,4.7–5.0,1000000000.0,11854.0,47.0
+United States,us,"Artful Agenda - Plan, Sync & Organize in Style",com.artfulagenda.app,Productivity,Productividad,Free,4.030457,4.0–4.2,500000.0,2222.0,20.0
+India,in,Telugu Keyboard,com.telug.keyboard.for.android,Tools,Tools,Free,4.6657825,4.5–4.7,10000000.0,53114.0,24.0
+India,in,Quick Hindi Keyboard Emoji & Stickers Gifs,com.srctechnosoft.eazytype.hindi.free,Tools,Tools,Free,4.2261486,4.2–4.5,1000000.0,5399.0,20.0
+India,in,INDIA VPN - Free VPN & security unblock Proxy,free.vpnindia.unlimited.fast.secure.proxy.turbo,Tools,Tools,Free,4.0461707,4.0–4.2,5000000.0,15250.0,35.0
+Brazil,br,INDIA VPN - Free VPN & security unblock Proxy,free.vpnindia.unlimited.fast.secure.proxy.turbo,Tools,Tools,Free,4.4793234,4.2–4.5,5000000.0,1585.0,35.0
+Indonesia,id,INDIA VPN - Free VPN & security unblock Proxy,free.vpnindia.unlimited.fast.secure.proxy.turbo,Tools,Tools,Free,4.5709877,4.5–4.7,5000000.0,1008.0,35.0
+United States,us,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.532682,4.5–4.7,500000000.0,18615.0,22.0
+India,in,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.421739,4.2–4.5,500000000.0,940359.0,22.0
+Brazil,br,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.693137,4.5–4.7,500000000.0,8993.0,22.0
+Indonesia,id,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.651624,4.5–4.7,500000000.0,76088.0,22.0
+Mexico,mx,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.728846,4.7–5.0,500000000.0,4709.0,22.0
+United Kingdom,gb,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.5884433,4.5–4.7,500000000.0,2689.0,22.0
+Germany,de,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.621964,4.5–4.7,500000000.0,3268.0,22.0
+Philippines,ph,PLAYit - A New All-in-One Video Player,com.playit.videoplayer,Video Players & Editors,Video Players & Editors,Free,4.702005,4.7–5.0,500000000.0,12384.0,22.0
+India,in,"Bharat Scanner Cam Scanner, PDF Scan Made in India",com.kickhead.camscanner,Productivity,Productividad,Free,4.1450925,4.0–4.2,1000000.0,3339.0,44.0
+Indonesia,id,"Mi Remote controller - for TV, STB, AC and more",com.duokan.phone.remotecontroller,Tools,Tools,Free,4.297427,4.2–4.5,100000000.0,48330.0,34.0
+Brazil,br,Vivo Smart Wi-Fi,br.com.vivo.smart_wifi,Productivity,Productividad,Free,4.4735413,4.2–4.5,1000000.0,18847.0,25.0
+United States,us,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.548892,4.5–4.7,100000000.0,72955.0,35.0
+India,in,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.1916685,4.0–4.2,100000000.0,28714.0,35.0
+Brazil,br,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.6902447,4.5–4.7,100000000.0,112739.0,35.0
+Indonesia,id,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.7344804,4.7–5.0,100000000.0,40803.0,35.0
+Mexico,mx,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.642773,4.5–4.7,100000000.0,23509.0,35.0
+United Kingdom,gb,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.509344,4.5–4.7,100000000.0,21254.0,35.0
+Germany,de,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.4648314,4.2–4.5,100000000.0,41748.0,35.0
+Japan,jp,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.0156417,4.0–4.2,100000000.0,3511.0,35.0
+South Korea,kr,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.4947553,4.2–4.5,100000000.0,1535.0,35.0
+Philippines,ph,"CCleaner: Cache Cleaner, Phone Booster, Optimizer",com.piriform.ccleaner,Tools,Tools,Free,4.608609,4.5–4.7,100000000.0,4630.0,35.0
+United States,us,SLOWLY - Connect to the World!,com.slowlyapp,Lifestyle,Lifestyle,Free,4.4985967,4.2–4.5,5000000.0,3281.0,36.0
+India,in,SLOWLY - Connect to the World!,com.slowlyapp,Lifestyle,Lifestyle,Free,4.0168633,4.0–4.2,5000000.0,3298.0,36.0
+Brazil,br,SLOWLY - Connect to the World!,com.slowlyapp,Lifestyle,Lifestyle,Free,4.6628175,4.5–4.7,5000000.0,2831.0,36.0
+Indonesia,id,SLOWLY - Connect to the World!,com.slowlyapp,Lifestyle,Lifestyle,Free,4.4932203,4.2–4.5,5000000.0,2841.0,36.0
+Philippines,ph,SLOWLY - Connect to the World!,com.slowlyapp,Lifestyle,Lifestyle,Free,4.461832,4.2–4.5,5000000.0,1142.0,36.0
+India,in,AstroVeda (Pro) - My Astrology,com.whiterabbit.mypocketastrologer.astroveda,Lifestyle,Lifestyle,Free,4.49703,4.2–4.5,500000.0,2080.0,16.0
+South Korea,kr,Payroll Calculator,cafit.mive,Productivity,Productividad,Free,4.559671,4.5–4.7,100000.0,1148.0,23.0
+United States,us,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.6821394,4.5–4.7,10000000.0,7120.0,19.0
+India,in,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.776726,4.7–5.0,10000000.0,11996.0,19.0
+Brazil,br,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.849787,4.7–5.0,10000000.0,29272.0,19.0
+Indonesia,id,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.8565,4.7–5.0,10000000.0,14980.0,19.0
+Mexico,mx,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.838777,4.7–5.0,10000000.0,13407.0,19.0
+United Kingdom,gb,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.6823897,4.5–4.7,10000000.0,1325.0,19.0
+Germany,de,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.685,4.5–4.7,10000000.0,1989.0,19.0
+South Korea,kr,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.8125,4.7–5.0,10000000.0,1259.0,19.0
+Philippines,ph,"Easy Notes - Notepad, Notebook, Free Notes App",easynotes.notes.notepad.notebook.privatenotes.note,Productivity,Productividad,Free,4.8597813,4.7–5.0,10000000.0,3346.0,19.0
+United States,us,Work Shift Calendar,com.lrhsoft.shiftercalendar,Productivity,Productividad,Free,4.646154,4.5–4.7,10000000.0,2327.0,15.0
+Brazil,br,Work Shift Calendar,com.lrhsoft.shiftercalendar,Productivity,Productividad,Free,4.8610272,4.7–5.0,10000000.0,1577.0,15.0
+United Kingdom,gb,Work Shift Calendar,com.lrhsoft.shiftercalendar,Productivity,Productividad,Free,4.66014,4.5–4.7,10000000.0,3550.0,15.0
+Germany,de,Work Shift Calendar,com.lrhsoft.shiftercalendar,Productivity,Productividad,Free,4.653745,4.5–4.7,10000000.0,7073.0,15.0
+India,in,Kundli by Astrobix,com.astrobix.kundli,Lifestyle,Lifestyle,Free,4.40625,4.2–4.5,500000.0,1474.0,30.0
+United States,us,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.4116526,4.2–4.5,50000000.0,4440.0,31.0
+India,in,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.1734695,4.0–4.2,50000000.0,11657.0,31.0
+Brazil,br,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.629885,4.5–4.7,50000000.0,2166.0,31.0
+Indonesia,id,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.630719,4.5–4.7,50000000.0,1979.0,31.0
+Mexico,mx,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.435185,4.2–4.5,50000000.0,1369.0,31.0
+United Kingdom,gb,TeamViewer QuickSupport,com.teamviewer.quicksupport.market,Productivity,Productividad,Free,4.3435116,4.2–4.5,50000000.0,1192.0,31.0
+United States,us,Kasa Smart,com.tplink.kasa_android,Lifestyle,Lifestyle,Free,4.717463,4.7–5.0,5000000.0,37711.0,72.0
+Mexico,mx,Kasa Smart,com.tplink.kasa_android,Lifestyle,Lifestyle,Free,4.8802395,4.7–5.0,5000000.0,1387.0,72.0
+United Kingdom,gb,Kasa Smart,com.tplink.kasa_android,Lifestyle,Lifestyle,Free,4.4114585,4.2–4.5,5000000.0,5122.0,72.0
+United States,us,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.3173985,4.2–4.5,100000000.0,22746.0,63.0
+India,in,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.433041,4.2–4.5,100000000.0,9421.0,63.0
+Brazil,br,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.6154685,4.5–4.7,100000000.0,17035.0,63.0
+Indonesia,id,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.5645514,4.5–4.7,100000000.0,5671.0,63.0
+Mexico,mx,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.6550555,4.5–4.7,100000000.0,20109.0,63.0
+United Kingdom,gb,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.2533803,4.2–4.5,100000000.0,7080.0,63.0
+Germany,de,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.1952596,4.0–4.2,100000000.0,18429.0,63.0
+Japan,jp,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.029598,4.0–4.2,100000000.0,2719.0,63.0
+Philippines,ph,Microsoft Translator,com.microsoft.translator,Productivity,Productividad,Free,4.578629,4.5–4.7,100000000.0,1466.0,63.0
+India,in,Malayalam Keyboard,com.clusterdev.malayalamkeyboard,Tools,Tools,Free,4.7072153,4.7–5.0,10000000.0,145233.0,29.0
+United States,us,CalenGoo - Calendar and Tasks,com.calengoo.android,Productivity,Productividad,Paid,4.42,4.2–4.5,100000.0,1787.0,20.0
+Germany,de,CalenGoo - Calendar and Tasks,com.calengoo.android,Productivity,Productividad,Paid,4.5940595,4.5–4.7,100000.0,1065.0,20.0
+India,in,Ezhuthani  - Tamil Keyboard - Voice Keyboard,and.mms.ezhuthani,Productivity,Productividad,Free,4.4688783,4.2–4.5,5000000.0,11623.0,38.0
+United Kingdom,gb,Three,com.hutchison3g.planet3,Tools,Tools,Free,4.177864,4.0–4.2,10000000.0,70370.0,20.0
+Indonesia,id,"Indonesia Social: Date, Chat & Meet Singles Online",com.innovate.IndonesiaSocial,Lifestyle,Lifestyle,Free,4.028708,4.0–4.2,500000.0,3298.0,30.0
+United States,us,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.231437,4.2–4.5,10000000.0,48728.0,29.0
+India,in,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.1029143,4.0–4.2,10000000.0,8997.0,29.0
+Brazil,br,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.287037,4.2–4.5,10000000.0,1011.0,29.0
+Indonesia,id,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.5023475,4.5–4.7,10000000.0,3785.0,29.0
+Mexico,mx,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.4980745,4.2–4.5,10000000.0,1209.0,29.0
+United Kingdom,gb,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.2540803,4.2–4.5,10000000.0,5759.0,29.0
+Philippines,ph,Swagbucks,com.prodege.swagbucksmobile,Lifestyle,Lifestyle,Free,4.3521366,4.2–4.5,10000000.0,1236.0,29.0
+United States,us,ATM: Earn Money From Your Data,com.atm.atm.prod,Lifestyle,Lifestyle,Free,4.530563,4.5–4.7,1000000.0,13113.0,46.0
+Brazil,br,Meu Vivo,br.com.vivo,Tools,Tools,Free,4.4558454,4.2–4.5,100000000.0,820710.0,19.0
+United States,us,PetDesk - Pet Health Reminders,com.locai.petpartner,Lifestyle,Lifestyle,Free,4.772837,4.7–5.0,1000000.0,13225.0,41.0
+United States,us,Tasks.org: Open-source To-Do Lists & Reminders,org.tasks,Productivity,Productividad,Free,4.4401913,4.2–4.5,500000.0,1078.0,26.0
+Brazil,br,"Focus Plant - Stay Focused, Study Timer, Focus App",com.shikudo.focus.google,Productivity,Productividad,Free,4.6755724,4.5–4.7,1000000.0,1283.0,53.0
+Mexico,mx,TheDayBefore (days countdown),com.aboutjsp.thedaybefore,Lifestyle,Lifestyle,Free,4.794979,4.7–5.0,10000000.0,1139.0,22.0
+South Korea,kr,TheDayBefore (days countdown),com.aboutjsp.thedaybefore,Lifestyle,Lifestyle,Free,4.844793,4.7–5.0,10000000.0,26757.0,22.0
+India,in,Easy CV Maker Resume Builder Free PDF Templates,com.ProDataDoctor.CVMaker,Tools,Tools,Free,4.5392942,4.5–4.7,1000000.0,6609.0,22.0
+India,in,"Prayer Times - Mosque Finder, Jamat Time & Qiblah",com.hl.deeniyat.prayertimes,Tools,Tools,Free,4.7834873,4.7–5.0,1000000.0,7590.0,20.0
+United States,us,"Ezan Vakti Pro - Azan, Prayer Times, & Quran",com.mobilexsoft.ezanvakti,Lifestyle,Lifestyle,Free,4.6857924,4.5–4.7,10000000.0,1467.0,30.0
+Indonesia,id,"Ezan Vakti Pro - Azan, Prayer Times, & Quran",com.mobilexsoft.ezanvakti,Lifestyle,Lifestyle,Free,4.6653237,4.5–4.7,10000000.0,12433.0,30.0
+Germany,de,"Ezan Vakti Pro - Azan, Prayer Times, & Quran",com.mobilexsoft.ezanvakti,Lifestyle,Lifestyle,Free,4.6875744,4.5–4.7,10000000.0,9260.0,30.0
+United States,us,RS File : File Manager & Explorer EX,com.rs.explorer.filemanager,Productivity,Productividad,Free,4.3880596,4.2–4.5,10000000.0,1338.0,15.0
+Brazil,br,RS File : File Manager & Explorer EX,com.rs.explorer.filemanager,Productivity,Productividad,Free,4.4220963,4.2–4.5,10000000.0,5778.0,15.0
+Mexico,mx,RS File : File Manager & Explorer EX,com.rs.explorer.filemanager,Productivity,Productividad,Free,4.4462028,4.2–4.5,10000000.0,2704.0,15.0
+Brazil,br,iFood para Parceiros,br.com.ifood.partner,Tools,Tools,Free,4.716699,4.7–5.0,5000000.0,14550.0,36.0
+United States,us,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.5259557,4.5–4.7,10000000.0,7414.0,50.0
+India,in,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.671875,4.5–4.7,10000000.0,6906.0,50.0
+Brazil,br,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.7962976,4.7–5.0,10000000.0,51902.0,50.0
+Mexico,mx,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.78789,4.7–5.0,10000000.0,17330.0,50.0
+United Kingdom,gb,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.4215117,4.2–4.5,10000000.0,1135.0,50.0
+Germany,de,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.50428,4.5–4.7,10000000.0,9107.0,50.0
+South Korea,kr,LOVELY – Your Dating App To Meet Singles Nearby,com.pinkapp,Lifestyle,Lifestyle,Free,4.671875,4.5–4.7,10000000.0,6906.0,50.0
+United States,us,My Horoscope,com.idmobile.horoscope,Lifestyle,Lifestyle,Free,4.335878,4.2–4.5,10000000.0,23889.0,17.0
+Brazil,br,My Horoscope,com.idmobile.horoscope,Lifestyle,Lifestyle,Free,4.357377,4.2–4.5,10000000.0,11634.0,17.0
+United Kingdom,gb,My Horoscope,com.idmobile.horoscope,Lifestyle,Lifestyle,Free,4.3333335,4.2–4.5,10000000.0,2471.0,17.0
+Germany,de,My Horoscope,com.idmobile.horoscope,Lifestyle,Lifestyle,Free,4.07,4.0–4.2,10000000.0,5049.0,17.0
+India,in,Video Editor,com.moviestudio.videoeditor,Video Players & Editors,Video Players & Editors,Free,4.1532845,4.0–4.2,1000000.0,2142.0,18.0
+United States,us,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.0962734,4.0–4.2,10000000.0,14287.0,35.0
+India,in,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.1084633,4.0–4.2,10000000.0,5653.0,35.0
+Brazil,br,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.1725955,4.0–4.2,10000000.0,9111.0,35.0
+Indonesia,id,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.369637,4.2–4.5,10000000.0,3274.0,35.0
+Mexico,mx,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.5231957,4.5–4.7,10000000.0,1958.0,35.0
+Germany,de,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.3955226,4.2–4.5,10000000.0,3539.0,35.0
+South Korea,kr,VidTrim - Video Editor,com.goseet.VidTrim,Video Players & Editors,Video Players & Editors,Free,4.16,4.0–4.2,10000000.0,1853.0,35.0
+Brazil,br,"Social Post Maker for Facebook, Instagram & More",com.desygner.socialposts,Productivity,Productividad,Free,4.775824,4.7–5.0,1000000.0,2058.0,30.0
+United States,us,SnackVideo,com.kwai.bulldog,Video Players & Editors,Video Players & Editors,Free,4.4760456,4.2–4.5,500000000.0,3264.0,55.0
+Indonesia,id,SnackVideo,com.kwai.bulldog,Video Players & Editors,Video Players & Editors,Free,4.305741,4.2–4.5,500000000.0,1617284.0,55.0
+Indonesia,id,Salaam,com.samsung.msci.aceh,Lifestyle,Lifestyle,Free,4.4988184,4.2–4.5,5000000.0,47798.0,34.0
+United States,us,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7925215,4.7–5.0,10000000.0,51010.0,27.0
+India,in,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.542424,4.5–4.7,10000000.0,23152.0,27.0
+Brazil,br,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7150936,4.7–5.0,10000000.0,66897.0,27.0
+Indonesia,id,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7632327,4.7–5.0,10000000.0,140516.0,27.0
+Mexico,mx,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.8638625,4.7–5.0,10000000.0,65800.0,27.0
+United Kingdom,gb,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7269626,4.7–5.0,10000000.0,5858.0,27.0
+Germany,de,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.6756573,4.5–4.7,10000000.0,7896.0,27.0
+South Korea,kr,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7077208,4.7–5.0,10000000.0,1907.0,27.0
+Philippines,ph,Make Money - Free Cash Rewards,com.tvtwo.highest.paying.cash.app.make.money.surveys.rewards.free.income,Lifestyle,Lifestyle,Free,4.7372613,4.7–5.0,10000000.0,35051.0,27.0
+United States,us,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.799433,4.7–5.0,10000000.0,36494.0,26.0
+India,in,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.4777446,4.2–4.5,10000000.0,2873.0,26.0
+Brazil,br,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.7979064,4.7–5.0,10000000.0,101990.0,26.0
+Indonesia,id,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.806479,4.7–5.0,10000000.0,61793.0,26.0
+Mexico,mx,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.834762,4.7–5.0,10000000.0,73410.0,26.0
+United Kingdom,gb,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.7312074,4.7–5.0,10000000.0,3797.0,26.0
+Germany,de,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.7478094,4.7–5.0,10000000.0,7179.0,26.0
+South Korea,kr,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.710027,4.7–5.0,10000000.0,1147.0,26.0
+Philippines,ph,Make Money Now: Big Cash Rewards & Paid Surveys,com.make.money.now.big.cash.reward.app.paid.surveys.earn.money.mini.job,Lifestyle,Lifestyle,Free,4.793287,4.7–5.0,10000000.0,17781.0,26.0
+United States,us,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.5691204,4.5–4.7,10000000.0,4329.0,29.0
+Brazil,br,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.628931,4.5–4.7,10000000.0,2226.0,29.0
+Indonesia,id,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.7352943,4.7–5.0,10000000.0,1229.0,29.0
+Mexico,mx,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.604651,4.5–4.7,10000000.0,1132.0,29.0
+Germany,de,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.397455,4.2–4.5,10000000.0,5594.0,29.0
+Japan,jp,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.25,4.2–4.5,10000000.0,2820.0,29.0
+South Korea,kr,Talking Translator,com.translate.talkingtranslator,Tools,Tools,Free,4.698056,4.5–4.7,10000000.0,7979.0,29.0
+United States,us,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.4470496,4.2–4.5,10000000.0,20349.0,45.0
+India,in,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.2456746,4.2–4.5,10000000.0,26409.0,45.0
+Brazil,br,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.6128783,4.5–4.7,10000000.0,15316.0,45.0
+Indonesia,id,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.4694257,4.2–4.5,10000000.0,8875.0,45.0
+Mexico,mx,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.60797,4.5–4.7,10000000.0,6227.0,45.0
+United Kingdom,gb,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.411467,4.2–4.5,10000000.0,3358.0,45.0
+Germany,de,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.504464,4.5–4.7,10000000.0,2047.0,45.0
+Philippines,ph,Video Editor for Youtube & Video Maker - My Movie,mobi.charmer.mymovie,Video Players & Editors,Video Players & Editors,Free,4.586981,4.5–4.7,10000000.0,4251.0,45.0
+United States,us,Yoti - your digital identity,com.yoti.mobile.android.live,Productivity,Productividad,Free,4.374761,4.2–4.5,10000000.0,1866.0,63.0
+India,in,Yoti - your digital identity,com.yoti.mobile.android.live,Productivity,Productividad,Free,4.231127,4.2–4.5,10000000.0,2316.0,63.0
+United Kingdom,gb,Yoti - your digital identity,com.yoti.mobile.android.live,Productivity,Productividad,Free,4.3477693,4.2–4.5,10000000.0,3021.0,63.0
+United Kingdom,gb,Nielsen Consumer Panel,com.nielsen.consumerpanel,Tools,Tools,Free,4.245614,4.2–4.5,1000000.0,1070.0,31.0
+Germany,de,SMA Energy,de.sma.energy,Tools,Tools,Free,4.404236,4.2–4.5,1000000.0,3258.0,18.0
