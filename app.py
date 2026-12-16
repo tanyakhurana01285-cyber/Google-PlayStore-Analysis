@@ -738,47 +738,43 @@ st.info(
 )
 
 # ==========================================
-            # STEP 11: FREE VS PAID RADAR CHART
-            # STEP 1: CLEAN DATA
-            # ==========================================
-            
-            radar_df = df.copy()
-            
-            # Clean Rating
-            radar_df["Rating"] = pd.to_numeric(
-                radar_df["Rating"], errors="coerce"
-            )
-            
-            # Clean Reviews
-            radar_df["Reviews"] = pd.to_numeric(
-                radar_df["Reviews"], errors="coerce"
-            )
-            
-            # Clean Installs
-            radar_df["Installs"] = (
-                radar_df["Installs"]
-                .astype(str)
-                .str.replace(",", "", regex=False)
-                .str.replace("+", "", regex=False)
-            )
-            
-            radar_df["Installs"] = pd.to_numeric(
-                radar_df["Installs"], errors="coerce"
-            )
-            
-            # Clean Size into MB
-            def radar_size_to_mb(size):
-                if pd.isna(size):
-                    return None
-            
-                size = str(size).strip()
-            
-                if size.endswith("M"):
-                    return float(size.replace("M", ""))
-            
-                elif size.endswith("k"):
-                    return float(size.replace("k", "")) / 1024
+# STEP 11: FREE VS PAID RADAR CHART
+# STEP 1: CLEAN DATA
+# ==========================================
 
+radar_df = df.copy()
+            
+# Clean Rating
+radar_df["Rating"] = pd.to_numeric(
+    radar_df["Rating"], errors="coerce"
+)
+
+# Clean Reviews
+radar_df["Reviews"] = pd.to_numeric(
+    radar_df["Reviews"], errors="coerce"
+)
+
+# Clean Installs
+radar_df["Installs"] = (
+    radar_df["Installs"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+    .str.replace("+", "", regex=False)
+)
+
+radar_df["Installs"] = pd.to_numeric(
+    radar_df["Installs"], errors="coerce"
+)
+
+# Clean Size into MB
+def radar_size_to_mb(size):
+    if pd.isna(size):
+        return None         
+    size = str(size).strip()
+    if size.endswith("M"):
+        return float(size.replace("M", "")) 
+    elif size.endswith("k"):
+        return float(size.replace("k", "")) / 1024
     return None
 
 radar_df["Size_MB"] = radar_df["Size"].apply(
