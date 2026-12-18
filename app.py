@@ -662,80 +662,80 @@ if 18 <= now.hour < 20:
             # ------------------------------------------
     
                
-st.subheader(
-    "Country → Category → App Type → Rating Band"
-)
-
-# ------------------------------------------
-# STEP 10: INTERACTIVE SUNBURST CHART
-# ------------------------------------------
-
-fig = go.Figure(
-    go.Sunburst(
-        ids=chart_df["id"],
-        labels=chart_df["label"],
-        parents=chart_df["parent"],
-        values=chart_df["installs"],
-        branchvalues="total",
-        sort=False,
-        maxdepth=-1,
-        text=chart_df["text"],
-        textinfo="label+text",
-        insidetextorientation="radial",
-
-        marker=dict(
-            colors=chart_df["rating"],
-            colorscale="RdYlGn",
-            cmin=4,
-            cmax=5,
-            colorbar=dict(
-                title="Weighted Rating"
-            ),
-            line=dict(
-                color="white",
-                width=1
+            st.subheader(
+                "Country → Category → App Type → Rating Band"
             )
-        ),
-
-        customdata=chart_df[
-            ["rating", "reviews", "contribution"]
-        ].values,
-
-        hovertemplate=(
-            "<b>%{label}</b><br>"
-            "Installs: %{value:,.0f}<br>"
-            "Weighted Rating: %{customdata[0]:.2f}<br>"
-            "Total Reviews: %{customdata[1]:,.0f}<br>"
-            "Parent Contribution: %{customdata[2]:.2f}%"
-            "<extra></extra>"
-        )
-    )
-)
-
-fig.update_layout(
-    title=(
-        "Google Play Store: Country-Based "
-        "Hierarchical App Analysis"
-    ),
-    height=750,
-    margin=dict(
-        t=70,
-        l=10,
-        r=10,
-        b=10
-    )
-)
-
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
-
-st.info(
-    "Click any segment to drill down into its child level. "
-    "Use the center of the chart to move back to the parent level. "
-    "★ indicates more than 1 million installs."
-)
+            
+            # ------------------------------------------
+            # STEP 10: INTERACTIVE SUNBURST CHART
+            # ------------------------------------------
+            
+            fig = go.Figure(
+                go.Sunburst(
+                    ids=chart_df["id"],
+                    labels=chart_df["label"],
+                    parents=chart_df["parent"],
+                    values=chart_df["installs"],
+                    branchvalues="total",
+                    sort=False,
+                    maxdepth=-1,
+                    text=chart_df["text"],
+                    textinfo="label+text",
+                    insidetextorientation="radial",
+            
+                    marker=dict(
+                        colors=chart_df["rating"],
+                        colorscale="RdYlGn",
+                        cmin=4,
+                        cmax=5,
+                        colorbar=dict(
+                            title="Weighted Rating"
+                        ),
+                        line=dict(
+                            color="white",
+                            width=1
+                        )
+                    ),
+            
+                    customdata=chart_df[
+                        ["rating", "reviews", "contribution"]
+                    ].values,
+            
+                    hovertemplate=(
+                        "<b>%{label}</b><br>"
+                        "Installs: %{value:,.0f}<br>"
+                        "Weighted Rating: %{customdata[0]:.2f}<br>"
+                        "Total Reviews: %{customdata[1]:,.0f}<br>"
+                        "Parent Contribution: %{customdata[2]:.2f}%"
+                        "<extra></extra>"
+                    )
+                )
+            )
+            
+            fig.update_layout(
+                title=(
+                    "Google Play Store: Country-Based "
+                    "Hierarchical App Analysis"
+                ),
+                height=750,
+                margin=dict(
+                    t=70,
+                    l=10,
+                    r=10,
+                    b=10
+                )
+            )
+            
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+            
+            st.info(
+                "Click any segment to drill down into its child level. "
+                "Use the center of the chart to move back to the parent level. "
+                "★ indicates more than 1 million installs."
+            )
 
 # ==========================================
 # STEP 11: FREE VS PAID RADAR CHART
