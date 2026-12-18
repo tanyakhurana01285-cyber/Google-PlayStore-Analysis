@@ -737,7 +737,11 @@ if 18 <= now.hour < 20:
                 "Use the center of the chart to move back to the parent level. "
                 "★ indicates more than 1 million installs."
             )
-
+        else:
+            st.warning(
+              "The Sunburst Chart is available only "
+              "between 6:00 PM and 8:00 PM IST."
+            )
 # ==========================================
 # STEP 11: FREE VS PAID RADAR CHART
 # STEP 1: CLEAN DATA
