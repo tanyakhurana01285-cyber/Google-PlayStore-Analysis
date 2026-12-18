@@ -321,16 +321,17 @@ if 18 <= now.hour < 20:
     # ------------------------------------------
     # STEP 1: CLEAN AND PREPARE DATA
     # ------------------------------------------
-    
     required_columns = [
         "Country",
         "Category",
         "Category Display",
         "App Type",
+        "App Name",
         "Rating",
         "Rating Band",
         "Installs",
-        "Reviews"
+        "Reviews",
+        "Size (MB)"
     ]
     
     missing_columns = [
@@ -343,7 +344,7 @@ if 18 <= now.hour < 20:
     
     else:
         # Convert numeric columns
-        for col in ["Rating", "Installs", "Reviews"]:
+        for col in ["Rating", "Installs", "Reviews", "Size (MB)"]:
             sunburst_df[col] = pd.to_numeric(
                 sunburst_df[col],
                 errors="coerce"
@@ -354,11 +355,21 @@ if 18 <= now.hour < 20:
             subset=required_columns
         ).copy()
     
-        # Keep valid records
+        # Keep only eligible records
         sunburst_df = sunburst_df[
-            (sunburst_df["Installs"] > 0) &
-            (sunburst_df["Reviews"] >= 0) &
-            (sunburst_df["Rating"].between(0, 5))
+            (sunburst_df["Rating"] >= 4.0) &
+            (sunburst_df["Installs"] > 10000) &
+            (sunburst_df["Reviews"] > 1000) &
+            (sunburst_df["Size (MB)"].between(15, 80)) &
+            (~sunburst_df["App Name"].str.contains(
+                r"\d",
+                regex=True,
+                na=False
+            )) &
+            (~sunburst_df["Category"].str.startswith(
+                ("A", "C", "G", "S"),
+                na=False
+            ))
         ].copy()
     
         # Make text columns consistent
