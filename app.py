@@ -157,9 +157,16 @@ for metric in cluster_metrics:
             normalized_cluster_metrics[metric] - mean_value
         ) / std_value
 
-# Calculate equal-weighted composite score
-category_metrics["Composite_Score"] = (
-    normalized_cluster_metrics[cluster_metrics].mean(axis=1)
+# Assign equal weights to all six normalized metrics
+metric_weights = {
+    metric: 1 / len(cluster_metrics)
+    for metric in cluster_metrics
+}
+
+# Calculate weighted composite performance score
+category_metrics["Composite_Score"] = sum(
+    normalized_cluster_metrics[metric] * weight
+    for metric, weight in metric_weights.items()
 )
 
 # Dynamically rank categories
@@ -177,27 +184,10 @@ st.dataframe(
     ].sort_values("Rank"),
     use_container_width=True
 )
-# Metrics
-metrics = [
-    "Weighted_Rating",
-    "Total_Reviews",
-    "Total_Installs",
-    "Average_Size"
-]
-
-# Calculate composite scores
-score_data = normalized_df[metrics].copy()
-score_data["Average_Size"] *= -1
-
-score_data["Composite_Score"] = (
-    score_data["Weighted_Rating"] * 0.35
-    + score_data["Total_Reviews"] * 0.25
-    + score_data["Total_Installs"] * 0.25
-    + score_data["Average_Size"] * 0.15
-)
-
-ranking = score_data.sort_values(
-    "Composite_Score", ascending=False
+# Use the same six-metric composite score for dashboard ranking
+ranking = (
+    category_metrics[["Composite_Score", "Rank"]]
+    .sort_values("Rank")
 )
 
 # Dashboard title
