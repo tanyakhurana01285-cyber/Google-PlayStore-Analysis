@@ -1437,25 +1437,7 @@ if 18 <= now.hour < 21:
             yaxis_title="Data Type",
             height=350
         )
-
-        # Highlight months with growth above 20%
-        high_growth_data = actual_data[
-            actual_data["High Growth"] == True
-        ]
-
-        fig_calendar.add_trace(go.Scatter(
-            x=high_growth_data["Month"],
-            y=["Actual"] * len(high_growth_data),
-            mode="markers",
-            marker=dict(
-                color="orange",
-                size=14,
-                symbol="star"
-            ),
-            name="Growth Above 20%",
-            hovertemplate="High Growth: %{x}<extra></extra>"
-        ))
-
+        
         st.plotly_chart(
             fig_calendar,
             use_container_width=True,
