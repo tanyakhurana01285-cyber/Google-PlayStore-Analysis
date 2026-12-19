@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import plotly.express as px 
 import zipfile
 import plotly.graph_objects as go
+import re
 # Page settings
 st.set_page_config(
     page_title="Google Play Store Analysis",
@@ -755,6 +756,12 @@ radar_df["Rating"] = pd.to_numeric(
 )
 
 # Clean Reviews
+radar_df["Reviews"] = (
+    radar_df["Reviews"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+)
+
 radar_df["Reviews"] = pd.to_numeric(
     radar_df["Reviews"], errors="coerce"
 )
@@ -799,11 +806,28 @@ radar_df["Price"] = pd.to_numeric(
 )
 
 # Clean Android Version
-radar_df["Android_Version"] = pd.to_numeric(
-    radar_df["Android Ver"]
-    .astype(str)
-    .str.extract(r"(\d+(?:\.\d+)?)")[0],
-    errors="coerce"
+def radar_android_version(version):
+    if pd.isna(version):
+        return None
+
+    version = str(version).strip()
+
+    match = re.search(r"(\d+(?:\.\d+)*)", version)
+
+    if not match:
+        return None
+
+    parts = [int(x) for x in match.group(1).split(".")]
+
+    major = parts[0] if len(parts) > 0 else 0
+    minor = parts[1] if len(parts) > 1 else 0
+    patch = parts[2] if len(parts) > 2 else 0
+
+    return major * 1000000 + minor * 1000 + patch
+
+
+radar_df["Android_Version"] = radar_df["Android Ver"].apply(
+    radar_android_version
 )
 
 # Display cleaning results
@@ -840,7 +864,7 @@ radar_df["Revenue"] = (
 # Apply eligibility filters
 radar_df = radar_df[
     (radar_df["Installs"] >= 10000) &
-    (radar_df["Android_Version"] > 4.0) &
+    (radar_df["Android_Version"] > 4000000) &
     (radar_df["Size_MB"] > 15) &
     (radar_df["Content Rating"] == "Everyone") &
     (radar_df["App"].astype(str).str.len() <= 30) &
