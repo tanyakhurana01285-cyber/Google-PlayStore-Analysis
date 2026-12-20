@@ -1454,7 +1454,7 @@ if 18 <= now.hour < 21:
             monthly_data[monthly_data["High Growth"]]["Month"].tolist()
         )
 
-               # Generate rolling three-month moving-average forecast
+        # Generate rolling three-month moving-average forecast
         monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
 
         # Prepare historical installs for forecasting
@@ -1528,7 +1528,11 @@ if 18 <= now.hour < 21:
                 "<b>Reviews:</b> %{customdata[2]}<br>"
                 "<b>Status:</b> %{customdata[3]}<extra></extra>"
             ),
-            colorscale="Blues",
+            colorscale=[
+                [0, "#0A0A0A"],
+                [0.5, "#007BA7"],
+                [1, "#58B8D2"]
+            ],
             name="Actual",
             showscale=True,
             colorbar=dict(title="Installs")
@@ -1545,8 +1549,8 @@ if 18 <= now.hour < 21:
             marker=dict(
                 symbol="square",
                 size=18,
-                color="red",
-                line=dict(color="black", width=1)
+                color="#FF2D95",
+                line=dict(color="#FFFFFF", width=1)
             ),
             name="Growth Above 20%",
             hovertemplate=(
@@ -1571,7 +1575,11 @@ if 18 <= now.hour < 21:
                 "<b>Reviews:</b> %{customdata[2]}<br>"
                 "<b>Status:</b> %{customdata[3]}<extra></extra>"
             ),
-            colorscale="Oranges",
+            colorscale=[
+                [0, "#0A0A0A"],
+                [0.5, "#FF2D95"],
+                [1, "#FF9ACD"]
+            ],
             name="Forecast",
             showscale=False
         ))
@@ -1589,6 +1597,9 @@ if 18 <= now.hour < 21:
         )
 
         fig_calendar.update_layout(
+            paper_bgcolor="#0A0A0A",
+            plot_bgcolor="#0A0A0A",
+            font=dict(color="#FFFFFF"),
             title=f"Monthly App Update Activity - {translated_category}",
             xaxis_title="Month",
             yaxis_title="Data Type",
@@ -1910,8 +1921,8 @@ if 17 <= hexbin_now.hour < 19:
                         x=1.02
                     ),
                     line=dict(
-                        color="white",
-                        width=0.5
+                    color="#FFFFFF",
+                    width=0.5
                     )
                 ),
                 customdata=hex_summary[
@@ -1982,8 +1993,8 @@ if 17 <= hexbin_now.hour < 19:
                         size=11,
                         symbol="diamond",
                         line=dict(
-                            color="white",
-                            width=1
+                        color="#FFFFFF",
+                        width=0.5
                         )
                     ),
                     text=hex_outliers["App"],
@@ -2594,8 +2605,8 @@ if 16 <= stream_now.hour < 18:
                                 size=13,
                                 symbol="diamond",
                                 line=dict(
-                                    color="darkred",
-                                    width=2
+                                color="#007BA7",
+                                width=2
                                 )
                             ),
                             text=[
@@ -2672,14 +2683,14 @@ if 16 <= stream_now.hour < 18:
                             y=category_anomalies["Growth"],
                             mode="markers+text",
                             marker=dict(
-                                color="red",
+                                color="#FF2D95",
                                 size=13,
                                 symbol="diamond",
                                 line=dict(
-                                    color="darkred",
+                                    color="#007BA7",
                                     width=2
                                 )
-                            ),
+                            )
                             text=[
                                 "Anomaly"
                                 for _ in range(
@@ -2716,7 +2727,7 @@ if 16 <= stream_now.hour < 18:
             fig_stream.add_hline(
                 y=-25,
                 line_dash="dash",
-                line_color="red",
+                line_color="#FF2D95",
                 annotation_text="-25% Growth Threshold"
             )
 
@@ -2790,7 +2801,7 @@ if 16 <= stream_now.hour < 18:
             )
 
             st.caption(
-                "Red diamond markers identify unusual periods. "
+                "Neon Rose diamond markers identify unusual periods. "
                 "An anomaly is detected when absolute monthly "
                 "growth exceeds 25% OR the absolute rolling "
                 "Z-score exceeds 2."
