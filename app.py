@@ -1974,3 +1974,697 @@ else:
         "only between 5:00 PM and 7:00 PM IST."
     )
 
+
+# ==========================================================
+# TASK 6: INTERACTIVE MONTHLY APP INSTALLS STREAMGRAPH
+# ==========================================================
+
+stream_now = datetime.now(ZoneInfo("Asia/Kolkata"))
+
+if 16 <= stream_now.hour < 18:
+
+    st.divider()
+    st.subheader("Interactive Monthly App Installs Streamgraph")
+
+    # ------------------------------------------------------
+    # STEP 1: PREPARE INDEPENDENT DATA
+    # ------------------------------------------------------
+
+    stream_df = df.copy()
+
+    # Clean application names and categories
+    stream_df["App"] = (
+        stream_df["App"].astype(str).str.strip()
+    )
+
+    stream_df["Category"] = (
+        stream_df["Category"].astype(str).str.strip()
+    )
+
+    # ------------------------------------------------------
+    # STEP 2: CLEAN NUMERIC COLUMNS
+    # ------------------------------------------------------
+
+    stream_df["Rating"] = pd.to_numeric(
+        stream_df["Rating"],
+        errors="coerce"
+    )
+
+    stream_df["Reviews"] = pd.to_numeric(
+        stream_df["Reviews"].astype(str)
+        .str.replace(",", "", regex=False),
+        errors="coerce"
+    )
+
+    stream_df["Installs"] = pd.to_numeric(
+        stream_df["Installs"].astype(str)
+        .str.replace(",", "", regex=False)
+        .str.replace("+", "", regex=False),
+        errors="coerce"
+    )
+
+    # Convert app size into MB
+    def stream_size_to_mb(size):
+        try:
+            size = str(size).strip()
+
+            if size.endswith("M"):
+                return float(size[:-1])
+
+            elif size.endswith("k"):
+                return float(size[:-1]) / 1024
+
+            return None
+
+        except (ValueError, TypeError):
+            return None
+
+    stream_df["Size_MB"] = stream_df["Size"].apply(
+        stream_size_to_mb
+    )
+
+    # Convert Last Updated into datetime
+    stream_df["Last Updated"] = pd.to_datetime(
+        stream_df["Last Updated"],
+        errors="coerce"
+    )
+
+    # ------------------------------------------------------
+    # STEP 3: APPLY CATEGORY AND ELIGIBILITY FILTERS
+    # ------------------------------------------------------
+
+    stream_df = stream_df[
+        (stream_df["Category"].str.startswith(
+            ("T", "P", "B"), na=False
+        )) &
+        (stream_df["Rating"] >= 4.2) &
+        (stream_df["Reviews"] > 1000) &
+        (stream_df["Size_MB"].between(20, 80)) &
+        (stream_df["Installs"] >= 10000) &
+        (~stream_df["App"].str.contains(
+            r"\d", regex=True, na=False
+        ))
+    ].copy()
+
+    # Remove records without update dates
+    stream_df = stream_df.dropna(
+        subset=["Last Updated"]
+    ).copy()
+
+    # ------------------------------------------------------
+    # STEP 4: CREATE MONTHLY TIMELINE
+    # ------------------------------------------------------
+
+    if not stream_df.empty:
+
+        stream_df["Month"] = (
+            stream_df["Last Updated"]
+            .dt.to_period("M")
+        )
+
+        # Aggregate installs by category and month
+        monthly_stream_data = (
+            stream_df.groupby(
+                ["Month", "Category"]
+            )["Installs"]
+            .sum()
+            .reset_index()
+        )
+
+        # Create a complete monthly timeline
+        all_months = pd.period_range(
+            start=stream_df["Month"].min(),
+            end=stream_df["Month"].max(),
+            freq="M"
+        )
+
+        all_categories = sorted(
+            stream_df["Category"].unique().tolist()
+        )
+
+        # Create category-month pivot table
+        stream_pivot = (
+            monthly_stream_data.pivot(
+                index="Month",
+                columns="Category",
+                values="Installs"
+            )
+            .reindex(
+                index=all_months,
+                columns=all_categories,
+                fill_value=0
+            )
+            .fillna(0)
+        )
+
+        stream_pivot.index = (
+            stream_pivot.index.astype(str)
+        )
+
+        # --------------------------------------------------
+        # STEP 5: CALCULATE MONTH-OVER-MONTH GROWTH
+        # --------------------------------------------------
+
+        stream_growth = (
+            stream_pivot.pct_change(
+                fill_method=None
+            ) * 100
+        )
+
+        stream_growth = stream_growth.replace(
+            [np.inf, -np.inf],
+            np.nan
+        )
+
+        # --------------------------------------------------
+        # STEP 6: CALCULATE ROLLING Z-SCORE
+        # --------------------------------------------------
+
+        # Use the previous three months as the baseline
+        rolling_mean = (
+            stream_growth.shift(1)
+            .rolling(
+                window=3,
+                min_periods=3
+            )
+            .mean()
+        )
+
+        rolling_std = (
+            stream_growth.shift(1)
+            .rolling(
+                window=3,
+                min_periods=3
+            )
+            .std(ddof=0)
+        )
+
+        rolling_zscore = (
+            (stream_growth - rolling_mean)
+            / rolling_std.replace(0, np.nan)
+        )
+
+        # --------------------------------------------------
+        # STEP 7: DETECT UNUSUAL MONTHLY CHANGES
+        # --------------------------------------------------
+
+        growth_anomaly = (
+            stream_growth.abs() > 25
+        )
+
+        zscore_anomaly = (
+            rolling_zscore.abs() > 2
+        )
+
+        anomaly_mask = (
+            growth_anomaly | zscore_anomaly
+        )
+
+        # Combine anomaly information
+        anomaly_records = []
+
+        for category in all_categories:
+
+            for month in stream_pivot.index:
+
+                if anomaly_mask.loc[month, category]:
+
+                    reasons = []
+
+                    if growth_anomaly.loc[month, category]:
+                        reasons.append(
+                            "Growth change above 25%"
+                        )
+
+                    if zscore_anomaly.loc[month, category]:
+                        reasons.append(
+                            "Rolling Z-score above 2 in absolute value"
+                        )
+
+                    anomaly_records.append({
+                        "Month": month,
+                        "Category": category,
+                        "Installs": stream_pivot.loc[
+                            month, category
+                        ],
+                        "Growth": stream_growth.loc[
+                            month, category
+                        ],
+                        "Rolling Z-score": rolling_zscore.loc[
+                            month, category
+                        ],
+                        "Reason": " + ".join(reasons)
+                    })
+
+        anomaly_df = pd.DataFrame(
+            anomaly_records,
+            columns=[
+                "Month",
+                "Category",
+                "Installs",
+                "Growth",
+                "Rolling Z-score",
+                "Reason"
+            ]
+        )
+
+        # --------------------------------------------------
+        # STEP 8: CALCULATE CUMULATIVE INSTALLS
+        # --------------------------------------------------
+
+        cumulative_stream = stream_pivot.cumsum()
+
+        # --------------------------------------------------
+        # STEP 9: CATEGORY TRANSLATIONS
+        # --------------------------------------------------
+
+        stream_translations = {
+            "TRAVEL_AND_LOCAL": "Voyages et local",
+            "PRODUCTIVITY": "Productividad",
+            "PHOTOGRAPHY": "写真"
+        }
+
+        def stream_category_label(category):
+            return stream_translations.get(
+                str(category).upper(),
+                category
+            )
+
+        # --------------------------------------------------
+        # STEP 10: DISPLAY DATA SUMMARY
+        # --------------------------------------------------
+
+        st.write(
+            "Eligible apps:",
+            len(stream_df)
+        )
+
+        st.write(
+            "Eligible categories:",
+            len(all_categories)
+        )
+
+        st.write(
+            "Complete monthly periods:",
+            len(all_months)
+        )
+
+        st.write(
+            "Detected unusual periods:",
+            len(anomaly_df)
+        )
+
+        # --------------------------------------------------
+        # STEP 11: INTERACTIVE VISUALIZATION CONTROL
+        # --------------------------------------------------
+
+        st.subheader("Streamgraph Visualization Controls")
+
+        stream_mode = st.radio(
+            "Select visualization metric:",
+            [
+                "Monthly Installs",
+                "Cumulative Installs",
+                "Growth Percentage"
+            ],
+            horizontal=True,
+            key="streamgraph_metric_selector"
+        )
+
+        # --------------------------------------------------
+        # STEP 12: PREPARE SELECTED DATA
+        # --------------------------------------------------
+
+        if stream_mode == "Monthly Installs":
+
+            display_stream_data = stream_pivot.copy()
+
+        elif stream_mode == "Cumulative Installs":
+
+            display_stream_data = cumulative_stream.copy()
+
+        else:
+
+            display_stream_data = stream_growth.fillna(0).copy()
+
+        # --------------------------------------------------
+        # STEP 13: CREATE INTERACTIVE STREAMGRAPH
+        # --------------------------------------------------
+
+        fig_stream = go.Figure()
+
+        stream_colors = px.colors.qualitative.Set2
+
+        if stream_mode in [
+            "Monthly Installs",
+            "Cumulative Installs"
+        ]:
+
+            # Monthly installs use a centered streamgraph.
+            # Cumulative installs use a zero-based stacked area.
+
+            if stream_mode == "Monthly Installs":
+
+                monthly_totals = (
+                    display_stream_data.sum(axis=1)
+                )
+
+                lower_boundary = -monthly_totals / 2
+
+            else:
+
+                lower_boundary = pd.Series(
+                    0.0,
+                    index=display_stream_data.index
+                )
+
+            # Invisible initial boundary
+            fig_stream.add_trace(
+                go.Scatter(
+                    x=display_stream_data.index,
+                    y=lower_boundary,
+                    mode="lines",
+                    line=dict(
+                        width=0,
+                        color="rgba(0,0,0,0)"
+                    ),
+                    hoverinfo="skip",
+                    showlegend=False
+                )
+            )
+
+            current_boundary = lower_boundary.copy()
+
+            category_upper_boundaries = {}
+
+            # Build stacked category areas
+            for i, category in enumerate(all_categories):
+
+                category_values = (
+                    display_stream_data[category]
+                )
+
+                upper_boundary = (
+                    current_boundary + category_values
+                )
+
+                category_color = stream_colors[
+                    i % len(stream_colors)
+                ]
+
+                category_label = stream_category_label(
+                    category
+                )
+
+                fig_stream.add_trace(
+                    go.Scatter(
+                        x=display_stream_data.index,
+                        y=upper_boundary,
+                        mode="lines",
+                        name=category_label,
+                        stackgroup=None,
+                        fill="tonexty",
+                        line=dict(
+                            width=0.8,
+                            color=category_color
+                        ),
+                        fillcolor=category_color,
+                        hovertemplate=(
+                            "Month: %{x}<br>"
+                            "Category: " + category_label + "<br>"
+                            "Boundary value: %{y:,.0f}<extra></extra>"
+                        )
+                    )
+                )
+
+                category_upper_boundaries[
+                    category
+                ] = upper_boundary
+
+                current_boundary = upper_boundary
+
+            # Highlight anomalous periods
+            for i, category in enumerate(all_categories):
+
+                category_anomalies = anomaly_df[
+                    anomaly_df["Category"] == category
+                ]
+
+                if not category_anomalies.empty:
+
+                    anomaly_y = [
+                        category_upper_boundaries[
+                            category
+                        ].loc[month]
+                        for month in category_anomalies["Month"]
+                    ]
+
+                    fig_stream.add_trace(
+                        go.Scatter(
+                            x=category_anomalies["Month"],
+                            y=anomaly_y,
+                            mode="markers+text",
+                            marker=dict(
+                                color="red",
+                                size=13,
+                                symbol="diamond",
+                                line=dict(
+                                    color="darkred",
+                                    width=2
+                                )
+                            ),
+                            text=[
+                                "Anomaly"
+                                for _ in range(
+                                    len(category_anomalies)
+                                )
+                            ],
+                            textposition="top center",
+                            name=(
+                                stream_category_label(category)
+                                + " Anomaly"
+                            ),
+                            customdata=category_anomalies[
+                                [
+                                    "Growth",
+                                    "Rolling Z-score",
+                                    "Reason"
+                                ]
+                            ].to_numpy(),
+                            hovertemplate=(
+                                "Month: %{x}<br>"
+                                "Growth: %{customdata[0]:.2f}%<br>"
+                                "Rolling Z-score: %{customdata[1]:.2f}<br>"
+                                "Reason: %{customdata[2]}"
+                                "<extra></extra>"
+                            )
+                        )
+                    )
+
+        else:
+
+            # Growth percentage is displayed as category lines
+            # because growth can contain both positive and negative values.
+
+            for i, category in enumerate(all_categories):
+
+                category_label = stream_category_label(
+                    category
+                )
+
+                category_color = stream_colors[
+                    i % len(stream_colors)
+                ]
+
+                fig_stream.add_trace(
+                    go.Scatter(
+                        x=display_stream_data.index,
+                        y=display_stream_data[category],
+                        mode="lines+markers",
+                        name=category_label,
+                        line=dict(
+                            color=category_color,
+                            width=2
+                        ),
+                        connectgaps=False,
+                        hovertemplate=(
+                            "Month: %{x}<br>"
+                            "Category: " + category_label + "<br>"
+                            "Growth: %{y:.2f}%<extra></extra>"
+                        )
+                    )
+                )
+
+                category_anomalies = anomaly_df[
+                    anomaly_df["Category"] == category
+                ]
+
+                if not category_anomalies.empty:
+
+                    fig_stream.add_trace(
+                        go.Scatter(
+                            x=category_anomalies["Month"],
+                            y=category_anomalies["Growth"],
+                            mode="markers+text",
+                            marker=dict(
+                                color="red",
+                                size=13,
+                                symbol="diamond",
+                                line=dict(
+                                    color="darkred",
+                                    width=2
+                                )
+                            ),
+                            text=[
+                                "Anomaly"
+                                for _ in range(
+                                    len(category_anomalies)
+                                )
+                            ],
+                            textposition="top center",
+                            name=(
+                                category_label + " Anomaly"
+                            ),
+                            customdata=category_anomalies[
+                                [
+                                    "Rolling Z-score",
+                                    "Reason"
+                                ]
+                            ].to_numpy(),
+                            hovertemplate=(
+                                "Month: %{x}<br>"
+                                "Growth: %{y:.2f}%<br>"
+                                "Rolling Z-score: %{customdata[0]:.2f}<br>"
+                                "Reason: %{customdata[1]}"
+                                "<extra></extra>"
+                            )
+                        )
+                    )
+
+            fig_stream.add_hline(
+                y=25,
+                line_dash="dash",
+                line_color="red",
+                annotation_text="+25% Growth Threshold"
+            )
+
+            fig_stream.add_hline(
+                y=-25,
+                line_dash="dash",
+                line_color="red",
+                annotation_text="-25% Growth Threshold"
+            )
+
+        # --------------------------------------------------
+        # STEP 14: FINAL CHART FORMATTING
+        # --------------------------------------------------
+
+        if stream_mode == "Growth Percentage":
+            y_axis_title = "Monthly Growth (%)"
+
+        elif stream_mode == "Cumulative Installs":
+            y_axis_title = "Cumulative Installs"
+
+        else:
+            y_axis_title = "Monthly Installs"
+
+        fig_stream.update_layout(
+            title=(
+                "Google Play App Category - "
+                + stream_mode
+            ),
+            xaxis_title="Month",
+            yaxis_title=y_axis_title,
+            height=700,
+            template="plotly_white",
+            hovermode="x unified",
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="left",
+                x=0
+            )
+        )
+
+        fig_stream.update_xaxes(
+            type="category",
+            categoryorder="array",
+            categoryarray=display_stream_data.index.tolist()
+        )
+
+        st.plotly_chart(
+            fig_stream,
+            use_container_width=True,
+            key="interactive_monthly_streamgraph"
+        )
+
+        # --------------------------------------------------
+        # STEP 15: DISPLAY ANOMALY SUMMARY
+        # --------------------------------------------------
+
+        st.subheader("Unusual Monthly Changes")
+
+        if not anomaly_df.empty:
+
+            anomaly_display = anomaly_df.copy()
+
+            anomaly_display["Category"] = (
+                anomaly_display["Category"].apply(
+                    stream_category_label
+                )
+            )
+
+            st.dataframe(
+                anomaly_display.round(2),
+                use_container_width=True
+            )
+
+            st.caption(
+                "Red diamond markers identify unusual periods. "
+                "An anomaly is detected when absolute monthly "
+                "growth exceeds 25% OR the absolute rolling "
+                "Z-score exceeds 2."
+            )
+
+        else:
+
+            st.info(
+                "No unusual monthly changes were detected "
+                "using the selected thresholds."
+            )
+
+        # --------------------------------------------------
+        # STEP 16: DISPLAY MONTHLY DATA
+        # --------------------------------------------------
+
+        st.subheader("Monthly Category Install Data")
+
+        st.dataframe(
+            display_stream_data.round(2),
+            use_container_width=True
+        )
+
+        st.caption(
+            "Important: The source dataset provides total install "
+            "estimates and each app's Last Updated date, not "
+            "historical monthly install records. Therefore, "
+            "installs are grouped by the month each app was "
+            "last updated. Missing category-month combinations "
+            "are filled with zero. Cumulative values are "
+            "cumulative sums of these grouped estimates."
+        )
+
+    else:
+
+        st.warning(
+            "No eligible apps found for the Task 6 filters."
+        )
+
+else:
+
+    st.warning(
+        "The Interactive Monthly App Installs Streamgraph "
+        "is available only between 4:00 PM and 6:00 PM IST."
+    )
