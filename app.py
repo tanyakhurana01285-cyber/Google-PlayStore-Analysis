@@ -1973,3 +1973,4 @@ else:
         "The Interactive Hexbin Density Chart is available "
         "only between 5:00 PM and 7:00 PM IST."
     )
+
