@@ -1204,89 +1204,87 @@ st.dataframe(
     ].round(2)
 )
 
-
+# STEP 11: TIME-RESTRICTED RADAR CHART
 # ==========================================
-        # STEP 11: TIME-RESTRICTED RADAR CHART
-        # ==========================================
 
-        now = datetime.now(ZoneInfo("Asia/Kolkata"))
+now = datetime.now(ZoneInfo("Asia/Kolkata"))
 
-        if 13 <= now.hour < 14:
+if 13 <= now.hour < 14:
 
-            st.subheader("Free vs Paid Apps Radar Chart")
+    st.subheader("Free vs Paid Apps Radar Chart")
 
-            if not radar_plot_data.empty:
+    if not radar_plot_data.empty:
 
-                fig_radar = go.Figure()
+        fig_radar = go.Figure()
 
-                for app_type in ["Free", "Paid"]:
+        for app_type in ["Free", "Paid"]:
 
-                    app_data = radar_plot_data[
-                        radar_plot_data["Type"] == app_type
-                    ]
+            app_data = radar_plot_data[
+                radar_plot_data["Type"] == app_type
+            ]
 
-                    if not app_data.empty:
+            if not app_data.empty:
 
-                        values = [
-                            app_data.iloc[0][metric + "_Normalized"]
-                            for metric in radar_metrics
-                        ]
-
-                        fig_radar.add_trace(
-                            go.Scatterpolar(
-                                line=dict(
-                                    color="#007BA7" if app_type == "Free" else "#FF2D95",
-                                    width=3
-                                ),
-                                fillcolor=(
-                                    "rgba(0,123,167,0.25)"
-                                    if app_type == "Free"
-                                    else "rgba(255,45,149,0.25)"
-                                ),
-                                r=values + [values[0]],
-                                theta=radar_metrics + [radar_metrics[0]],
-                                fill="toself",
-                                name=app_type
-                            )
-                        )
-
-                fig_radar.update_layout(
-                    paper_bgcolor="#0A0A0A",
-                    plot_bgcolor="#0A0A0A",
-                    font=dict(color="#FFFFFF"),
-                    polar=dict(
-                        bgcolor="#0A0A0A",
-                        radialaxis=dict(
-                            visible=True,
-                            range=[0, 100],
-                            color="#FFFFFF",
-                            gridcolor="#007BA7"
-                        ),
-                        angularaxis=dict(
-                            color="#FFFFFF",
-                            gridcolor="#007BA7"
-                        )
-                    ),
-                    title=f"Free vs Paid: {selected_radar_category}",
-                    showlegend=True
-                )
-
-                st.plotly_chart(
-                    fig_radar,
-                    use_container_width=True
-                )
-
-                best_app = radar_plot_data.loc[
-                    radar_plot_data["Performance_Score"].idxmax()
+                values = [
+                    app_data.iloc[0][metric + "_Normalized"]
+                    for metric in radar_metrics
                 ]
 
-                st.success(
-                    f"Better Performing App Type: {best_app['Type']} "
-                    f"(Score: {best_app['Performance_Score']:.2f})"
+                fig_radar.add_trace(
+                    go.Scatterpolar(
+                        line=dict(
+                            color="#007BA7" if app_type == "Free" else "#FF2D95",
+                            width=3
+                        ),
+                        fillcolor=(
+                            "rgba(0,123,167,0.25)"
+                            if app_type == "Free"
+                            else "rgba(255,45,149,0.25)"
+                        ),
+                        r=values + [values[0]],
+                        theta=radar_metrics + [radar_metrics[0]],
+                        fill="toself",
+                        name=app_type
+                    )
                 )
 
-            else:
-                st.warning("No data available for this selection.")
+        fig_radar.update_layout(
+            paper_bgcolor="#0A0A0A",
+            plot_bgcolor="#0A0A0A",
+            font=dict(color="#FFFFFF"),
+            polar=dict(
+                bgcolor="#0A0A0A",
+                radialaxis=dict(
+                    visible=True,
+                    range=[0, 100],
+                    color="#FFFFFF",
+                    gridcolor="#007BA7"
+                ),
+                angularaxis=dict(
+                    color="#FFFFFF",
+                    gridcolor="#007BA7"
+                )
+            ),
+            title=f"Free vs Paid: {selected_radar_category}",
+            showlegend=True
+        )
+
+        st.plotly_chart(
+            fig_radar,
+            use_container_width=True
+        )
+
+        best_app = radar_plot_data.loc[
+            radar_plot_data["Performance_Score"].idxmax()
+        ]
+
+        st.success(
+            f"Better Performing App Type: {best_app['Type']} "
+            f"(Score: {best_app['Performance_Score']:.2f})"
+        )
+
+    else:
+        st.warning("No data available for this selection.")
 
 else:
     st.warning(
