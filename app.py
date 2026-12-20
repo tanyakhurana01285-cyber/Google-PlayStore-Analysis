@@ -2720,7 +2720,7 @@ if 16 <= stream_now.hour < 18:
             fig_stream.add_hline(
                 y=25,
                 line_dash="dash",
-                line_color="red",
+                line_color="#FF2D95",
                 annotation_text="+25% Growth Threshold"
             )
 
