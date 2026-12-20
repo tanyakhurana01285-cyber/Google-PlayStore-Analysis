@@ -1868,7 +1868,11 @@ if 17 <= hexbin_now.hour < 19:
                     symbol="hexagon",
                     size=22,
                     color=hex_summary["Average_Installs"],
-                    colorscale="Viridis",
+                    colorscale=[
+                        [0, "#0A0A0A"],
+                        [0.5, "#007BA7"],
+                        [1, "#FF2D95"]
+                    ],
                     showscale=True,
                     colorbar=dict(
                         title="Average<br>Installs",
@@ -1910,12 +1914,12 @@ if 17 <= hexbin_now.hour < 19:
                     y=game_hex_df["Rating"],
                     mode="markers",
                     marker=dict(
-                        color="pink",
+                        color="#FF2D95",
                         size=7,
                         opacity=0.75,
                         symbol="circle",
                         line=dict(
-                            color="deeppink",
+                            color="#007BA7",
                             width=0.7
                         )
                     ),
@@ -1976,7 +1980,7 @@ if 17 <= hexbin_now.hour < 19:
             go.Histogram(
                 x=hexbin_df["Size_MB"],
                 marker=dict(
-                    color="lightblue"
+                    color="#007BA7"
                 ),
                 name="App Size Distribution",
                 showlegend=False,
@@ -2019,7 +2023,10 @@ if 17 <= hexbin_now.hour < 19:
                 "App Size vs Rating - Hexbin Density Analysis"
             ),
             height=750,
-            template="plotly_white",
+            template="plotly_dark",
+            paper_bgcolor="#0A0A0A",
+            plot_bgcolor="#0A0A0A",
+            font=dict(color="#FFFFFF"),
             hovermode="closest",
             bargap=0.05,
             showlegend=True
