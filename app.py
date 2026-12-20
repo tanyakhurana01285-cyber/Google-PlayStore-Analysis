@@ -16,7 +16,109 @@ st.set_page_config(
     page_title="Google Play Store Analysis",
     layout="wide"
 )
+# ==========================================
+# JET BLACK, CERULEAN BLUE & NEON ROSE THEME
+# ==========================================
 
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #0A0A0A;
+    border-right: 2px solid #007BA7;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #007BA7 !important;
+    font-weight: 700 !important;
+}
+
+/* Text */
+.stApp p,
+.stApp label {
+    color: #FFFFFF;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: #151515;
+    border: 1px solid #007BA7;
+    border-left: 5px solid #FF2D95;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 123, 167, 0.18);
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #FF2D95;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #007BA7;
+    color: #FFFFFF;
+    border: 1px solid #007BA7;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #FF2D95;
+    color: #FFFFFF;
+    border: 1px solid #FF2D95;
+}
+
+/* Input fields */
+.stTextInput input {
+    background-color: #151515;
+    color: #FFFFFF;
+    border-radius: 9px;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid #007BA7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Charts */
+[data-testid="stPlotlyChart"] {
+    background-color: #151515;
+    border: 1px solid #007BA7;
+    border-radius: 14px;
+    padding: 8px;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Dividers */
+hr {
+    border-color: #FF2D95;
+}
+
+</style>
+""", unsafe_allow_html=True)
 # Load project files
 category_data = pd.read_csv(
     "category_performance.csv", index_col=0
