@@ -2690,7 +2690,7 @@ if 16 <= stream_now.hour < 18:
                                     color="#007BA7",
                                     width=2
                                 )
-                            )
+                            ),
                             text=[
                                 "Anomaly"
                                 for _ in range(
