@@ -2481,6 +2481,10 @@ if 16 <= stream_now.hour < 18:
             "#164E63",
             "#9E1B62"
         ]
+        if stream_mode in [
+            "Monthly Installs",
+            "Cumulative Installs"
+        ]:
             # Monthly installs use a centered streamgraph.
             # Cumulative installs use a zero-based stacked area.
 
