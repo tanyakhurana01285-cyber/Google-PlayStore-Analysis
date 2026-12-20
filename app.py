@@ -9,6 +9,8 @@ import plotly.express as px
 import zipfile
 import plotly.graph_objects as go
 import re
+import numpy as np
+from plotly.subplots import make_subplots
 # Page settings
 st.set_page_config(
     page_title="Google Play Store Analysis",
@@ -1459,3 +1461,515 @@ else:
         "between 6:00 PM and 9:00 PM IST."
     )
 
+
+# ==========================================================
+# TASK 5: INTERACTIVE HEXBIN DENSITY CHART
+# ==========================================================
+
+# Display chart only between 5 PM and 7 PM IST
+hexbin_now = datetime.now(ZoneInfo("Asia/Kolkata"))
+
+if 17 <= hexbin_now.hour < 19:
+
+    st.divider()
+    st.subheader("Interactive App Size vs Rating Hexbin Density Chart")
+
+    # ------------------------------------------------------
+    # STEP 1: PREPARE INDEPENDENT DATA
+    # ------------------------------------------------------
+
+    hexbin_df = df.copy()
+
+    # Load user reviews and calculate average subjectivity
+    hex_reviews_df = pd.read_csv("googleplaystore_user_reviews.csv")
+
+    hex_reviews_df["App"] = (
+        hex_reviews_df["App"].astype(str).str.strip()
+    )
+
+    hex_reviews_df["Sentiment_Subjectivity"] = pd.to_numeric(
+        hex_reviews_df["Sentiment_Subjectivity"],
+        errors="coerce"
+    )
+
+    hex_subjectivity = (
+        hex_reviews_df.dropna(subset=["Sentiment_Subjectivity"])
+        .groupby("App")["Sentiment_Subjectivity"]
+        .mean()
+        .reset_index(name="Average_Subjectivity")
+    )
+
+    hexbin_df["App"] = hexbin_df["App"].astype(str).str.strip()
+
+    hexbin_df = hexbin_df.merge(
+        hex_subjectivity,
+        on="App",
+        how="left"
+    )
+
+    # ------------------------------------------------------
+    # STEP 2: CLEAN NUMERIC COLUMNS
+    # ------------------------------------------------------
+
+    def hex_size_to_mb(size):
+        try:
+            size = str(size).strip()
+
+            if size.endswith("M"):
+                return float(size[:-1])
+
+            elif size.endswith("k"):
+                return float(size[:-1]) / 1024
+
+            return None
+
+        except (ValueError, TypeError):
+            return None
+
+    def hex_clean_number(value):
+        try:
+            value = str(value).strip().replace(",", "")
+
+            if value.endswith("+"):
+                value = value[:-1]
+
+            if value.endswith("M"):
+                return float(value[:-1]) * 1000000
+
+            if value.endswith("k") or value.endswith("K"):
+                return float(value[:-1]) * 1000
+
+            return float(value)
+
+        except (ValueError, TypeError):
+            return None
+
+    hexbin_df["Size_MB"] = hexbin_df["Size"].apply(
+        hex_size_to_mb
+    )
+
+    hexbin_df["Rating"] = pd.to_numeric(
+        hexbin_df["Rating"],
+        errors="coerce"
+    )
+
+    hexbin_df["Installs"] = hexbin_df["Installs"].apply(
+        hex_clean_number
+    )
+
+    hexbin_df["Reviews"] = hexbin_df["Reviews"].apply(
+        hex_clean_number
+    )
+
+    # ------------------------------------------------------
+    # STEP 3: APPLY CATEGORY AND ELIGIBILITY FILTERS
+    # ------------------------------------------------------
+
+    eligible_hex_categories = [
+        "Game",
+        "Beauty",
+        "Business",
+        "Comics",
+        "Communication",
+        "Dating",
+        "Entertainment",
+        "Social",
+        "Events"
+    ]
+
+    hexbin_df = hexbin_df[
+        (hexbin_df["Category"].isin(eligible_hex_categories)) &
+        (hexbin_df["Rating"] > 3.5) &
+        (hexbin_df["Installs"] > 50000) &
+        (hexbin_df["Reviews"] > 500) &
+        (hexbin_df["Size_MB"].between(10, 100)) &
+        (hexbin_df["Average_Subjectivity"] > 0.5) &
+        (~hexbin_df["App"].str.contains("S", case=False, na=False))
+    ].copy()
+
+    # ------------------------------------------------------
+    # STEP 4: CATEGORY TRANSLATIONS
+    # ------------------------------------------------------
+
+    hex_category_translations = {
+        "BEAUTY": "सुंदरता",
+        "BUSINESS": "வணிகம்",
+        "DATING": "Partnersuche"
+    }
+
+    hexbin_df["Category Display"] = (
+        hexbin_df["Category"].map(
+            lambda x: hex_category_translations.get(x.upper(), x)
+        )
+    )
+
+    # ------------------------------------------------------
+    # STEP 5: CHECK ELIGIBLE DATA
+    # ------------------------------------------------------
+
+    if not hexbin_df.empty:
+
+        # --------------------------------------------------
+        # STEP 6: CATEGORY-LEVEL IQR OUTLIER DETECTION
+        # --------------------------------------------------
+
+        hex_outlier_list = []
+
+        for category in hexbin_df["Category"].unique():
+
+            category_data = hexbin_df[
+                hexbin_df["Category"] == category
+            ].copy()
+
+            size_q1 = category_data["Size_MB"].quantile(0.25)
+            size_q3 = category_data["Size_MB"].quantile(0.75)
+            size_iqr = size_q3 - size_q1
+
+            rating_q1 = category_data["Rating"].quantile(0.25)
+            rating_q3 = category_data["Rating"].quantile(0.75)
+            rating_iqr = rating_q3 - rating_q1
+
+            size_lower = size_q1 - 1.5 * size_iqr
+            size_upper = size_q3 + 1.5 * size_iqr
+
+            rating_lower = rating_q1 - 1.5 * rating_iqr
+            rating_upper = rating_q3 + 1.5 * rating_iqr
+
+            category_outliers = category_data[
+                (
+                    (category_data["Size_MB"] < size_lower) |
+                    (category_data["Size_MB"] > size_upper) |
+                    (category_data["Rating"] < rating_lower) |
+                    (category_data["Rating"] > rating_upper)
+                )
+            ].copy()
+
+            hex_outlier_list.append(category_outliers)
+
+        if hex_outlier_list:
+            hex_outliers = pd.concat(
+                hex_outlier_list,
+                ignore_index=True
+            )
+        else:
+            hex_outliers = pd.DataFrame()
+
+        # --------------------------------------------------
+        # STEP 7: CREATE HEXAGONAL DENSITY BINS
+        # --------------------------------------------------
+
+        x_min = hexbin_df["Size_MB"].min()
+        x_max = hexbin_df["Size_MB"].max()
+
+        y_min = hexbin_df["Rating"].min()
+        y_max = hexbin_df["Rating"].max()
+
+        x_range = max(x_max - x_min, 0.001)
+        y_range = max(y_max - y_min, 0.001)
+
+        # Normalize both axes for consistent hexagonal bins
+        hexbin_df["_x_norm"] = (
+            (hexbin_df["Size_MB"] - x_min) / x_range
+        )
+
+        hexbin_df["_y_norm"] = (
+            (hexbin_df["Rating"] - y_min) / y_range
+        )
+
+        hex_radius = 0.045
+        hex_vertical_spacing = np.sqrt(3) * hex_radius
+
+        hexbin_df["_hex_col"] = (
+            hexbin_df["_x_norm"] / (1.5 * hex_radius)
+        ).round().astype(int)
+
+        hexbin_df["_hex_row"] = (
+            (
+                hexbin_df["_y_norm"] -
+                (hexbin_df["_hex_col"] % 2) *
+                hex_vertical_spacing / 2
+            ) / hex_vertical_spacing
+        ).round().astype(int)
+
+        # Calculate hexagon centers and average installs
+        hex_summary = (
+            hexbin_df.groupby(
+                ["_hex_col", "_hex_row"]
+            )
+            .agg(
+                Average_Installs=("Installs", "mean"),
+                App_Count=("App", "count")
+            )
+            .reset_index()
+        )
+
+        hex_summary["Center_X"] = (
+            hex_summary["_hex_col"] *
+            1.5 * hex_radius
+        )
+
+        hex_summary["Center_Y"] = (
+            hex_summary["_hex_row"] +
+            (hex_summary["_hex_col"] % 2) * 0.5
+        ) * hex_vertical_spacing
+
+        hex_summary["Size_MB"] = (
+            x_min + hex_summary["Center_X"] * x_range
+        )
+
+        hex_summary["Rating"] = (
+            y_min + hex_summary["Center_Y"] * y_range
+        )
+
+        # --------------------------------------------------
+        # STEP 8: CREATE INTERACTIVE CHART WITH MARGINALS
+        # --------------------------------------------------
+
+        fig_hexbin = make_subplots(
+            rows=2,
+            cols=2,
+            shared_xaxes="columns",
+            shared_yaxes="rows",
+            row_heights=[0.20, 0.80],
+            column_widths=[0.82, 0.18],
+            vertical_spacing=0.04,
+            horizontal_spacing=0.04,
+            specs=[
+                [{"type": "xy"}, {"type": "xy"}],
+                [{"type": "xy"}, {"type": "xy"}]
+            ]
+        )
+
+        # Main hexbin density layer
+        fig_hexbin.add_trace(
+            go.Scatter(
+                x=hex_summary["Size_MB"],
+                y=hex_summary["Rating"],
+                mode="markers",
+                marker=dict(
+                    symbol="hexagon",
+                    size=22,
+                    color=hex_summary["Average_Installs"],
+                    colorscale="Viridis",
+                    showscale=True,
+                    colorbar=dict(
+                        title="Average<br>Installs",
+                        x=1.02
+                    ),
+                    line=dict(
+                        color="white",
+                        width=0.5
+                    )
+                ),
+                customdata=hex_summary[
+                    ["Average_Installs", "App_Count"]
+                ],
+                name="Hexbin Density",
+                hovertemplate=(
+                    "App Size: %{x:.2f} MB<br>"
+                    "Rating: %{y:.2f}<br>"
+                    "Average Installs: %{customdata[0]:,.0f}<br>"
+                    "Apps in Region: %{customdata[1]}<extra></extra>"
+                )
+            ),
+            row=2,
+            col=1
+        )
+
+        # --------------------------------------------------
+        # STEP 9: HIGHLIGHT GAME APPS IN PINK
+        # --------------------------------------------------
+
+        game_hex_df = hexbin_df[
+            hexbin_df["Category"] == "Game"
+        ]
+
+        if not game_hex_df.empty:
+
+            fig_hexbin.add_trace(
+                go.Scatter(
+                    x=game_hex_df["Size_MB"],
+                    y=game_hex_df["Rating"],
+                    mode="markers",
+                    marker=dict(
+                        color="pink",
+                        size=7,
+                        opacity=0.75,
+                        symbol="circle",
+                        line=dict(
+                            color="deeppink",
+                            width=0.7
+                        )
+                    ),
+                    text=game_hex_df["App"],
+                    name="Game Apps",
+                    hovertemplate=(
+                        "Game App: %{text}<br>"
+                        "Size: %{x:.2f} MB<br>"
+                        "Rating: %{y:.2f}<extra></extra>"
+                    )
+                ),
+                row=2,
+                col=1
+            )
+
+        # --------------------------------------------------
+        # STEP 10: OVERLAY LABELLED IQR OUTLIERS
+        # --------------------------------------------------
+
+        if not hex_outliers.empty:
+
+            fig_hexbin.add_trace(
+                go.Scatter(
+                    x=hex_outliers["Size_MB"],
+                    y=hex_outliers["Rating"],
+                    mode="markers+text",
+                    marker=dict(
+                        color="red",
+                        size=11,
+                        symbol="diamond",
+                        line=dict(
+                            color="white",
+                            width=1
+                        )
+                    ),
+                    text=hex_outliers["App"],
+                    textposition="top center",
+                    customdata=hex_outliers[
+                        ["Category Display"]
+                    ],
+                    name="IQR Outliers",
+                    hovertemplate=(
+                        "App: %{text}<br>"
+                        "Category: %{customdata[0]}<br>"
+                        "Size: %{x:.2f} MB<br>"
+                        "Rating: %{y:.2f}<extra></extra>"
+                    )
+                ),
+                row=2,
+                col=1
+            )
+
+        # --------------------------------------------------
+        # STEP 11: MARGINAL DISTRIBUTION - APP SIZE
+        # --------------------------------------------------
+
+        fig_hexbin.add_trace(
+            go.Histogram(
+                x=hexbin_df["Size_MB"],
+                marker=dict(
+                    color="lightblue"
+                ),
+                name="App Size Distribution",
+                showlegend=False,
+                hovertemplate=(
+                    "App Size: %{x:.2f} MB<br>"
+                    "Count: %{y}<extra></extra>"
+                )
+            ),
+            row=1,
+            col=1
+        )
+
+        # --------------------------------------------------
+        # STEP 12: MARGINAL DISTRIBUTION - RATING
+        # --------------------------------------------------
+
+        fig_hexbin.add_trace(
+            go.Histogram(
+                y=hexbin_df["Rating"],
+                marker=dict(
+                    color="lightgreen"
+                ),
+                name="Rating Distribution",
+                showlegend=False,
+                hovertemplate=(
+                    "Rating: %{y:.2f}<br>"
+                    "Count: %{x}<extra></extra>"
+                )
+            ),
+            row=2,
+            col=2
+        )
+
+        # --------------------------------------------------
+        # STEP 13: FINAL CHART FORMATTING
+        # --------------------------------------------------
+
+        fig_hexbin.update_layout(
+            title=(
+                "App Size vs Rating - Hexbin Density Analysis"
+            ),
+            height=750,
+            template="plotly_white",
+            hovermode="closest",
+            bargap=0.05,
+            showlegend=True
+        )
+
+        fig_hexbin.update_xaxes(
+            title_text="App Size (MB)",
+            row=2,
+            col=1
+        )
+
+        fig_hexbin.update_yaxes(
+            title_text="App Rating",
+            row=2,
+            col=1
+        )
+
+        fig_hexbin.update_xaxes(
+            showticklabels=False,
+            row=1,
+            col=1
+        )
+
+        fig_hexbin.update_yaxes(
+            showticklabels=False,
+            row=2,
+            col=2
+        )
+
+        fig_hexbin.update_xaxes(
+            showgrid=False,
+            row=1,
+            col=1
+        )
+
+        fig_hexbin.update_yaxes(
+            showgrid=False,
+            row=2,
+            col=2
+        )
+
+        # --------------------------------------------------
+        # STEP 14: DISPLAY CHART AND OUTLIER SUMMARY
+        # --------------------------------------------------
+
+        st.plotly_chart(
+            fig_hexbin,
+            use_container_width=True,
+            key="interactive_hexbin_density_chart"
+        )
+
+        st.write(
+            "Eligible apps:",
+            len(hexbin_df)
+        )
+
+        st.write(
+            "Category-level IQR outliers:",
+            len(hex_outliers)
+        )
+
+    else:
+        st.warning(
+            "No eligible apps found for the selected Task 5 filters."
+        )
+
+else:
+    st.warning(
+        "The Interactive Hexbin Density Chart is available "
+        "only between 5:00 PM and 7:00 PM IST."
+    )
