@@ -1249,18 +1249,24 @@ if 18 <= now.hour < 21:
         st.write("Top 5 Categories:", top5_calendar_categories)
 
         # Category selector
-        selected_calendar_category = st.selectbox(
-            "Select App Category",
-            top5_calendar_categories,
-            key="calendar_category_dropdown"
-        )
+category_translations = {
+    "BEAUTY": "सुंदरता",
+    "BUSINESS": "வணிகம்",
+    "DATING": "Partnersuche"
+}
 
-        selected_calendar_df = calendar_df[
-            calendar_df["Category"] == selected_calendar_category
-        ].copy()
+selected_calendar_category = st.selectbox(
+    "Select App Category",
+    top5_calendar_categories,
+    format_func=lambda x: category_translations.get(x, x),
+    key="calendar_category_dropdown"
+)
 
-        st.write("Apps in selected category:", len(selected_calendar_df))
+selected_calendar_df = calendar_df[
+    calendar_df["Category"] == selected_calendar_category
+].copy()
 
+st.write("Apps in selected category:", len(selected_calendar_df))
         # Monthly app update activity
         monthly_data = (
             selected_calendar_df.groupby("Month")
