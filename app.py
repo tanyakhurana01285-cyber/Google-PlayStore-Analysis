@@ -402,16 +402,23 @@ if 15 <= now.hour < 17:
         display_data,
         row_linkage=cluster_linkage,
         col_cluster=False,
-        cmap="coolwarm",
+        cmap=sns.blend_palette(
+        ["#0A0A0A", "#007BA7", "#FF2D95"],
+        as_cmap=True
+        ),
         annot=True,
         fmt=".2f",
         linewidths=0.5,
         figsize=(14, 9)
     )
 
+    graph.fig.patch.set_facecolor("#0A0A0A")
+    graph.ax_heatmap.set_facecolor("#0A0A0A")
+
     graph.fig.suptitle(
-        "Top 10 App Categories – Performance Heatmap",
-        y=1.02
+    "Top 10 App Categories – Performance Heatmap",
+    y=1.02,
+    color="#FFFFFF"
     )
 
     st.pyplot(graph.fig)
@@ -807,7 +814,11 @@ if 18 <= now.hour < 20:
             
                     marker=dict(
                         colors=chart_df["rating"],
-                        colorscale="RdYlGn",
+                        colorscale=[
+                        [0, "#0A0A0A"],
+                        [0.5, "#007BA7"],
+                        [1, "#FF2D95"]
+                        ],
                         cmin=4,
                         cmax=5,
                         colorbar=dict(
@@ -835,6 +846,9 @@ if 18 <= now.hour < 20:
             )
             
             fig.update_layout(
+                paper_bgcolor="#0A0A0A",
+                plot_bgcolor="#0A0A0A",
+                font=dict(color="#FFFFFF"),
                 title=(
                     "Google Play Store: Country-Based "
                     "Hierarchical App Analysis"
@@ -1213,13 +1227,22 @@ if 13 <= now.hour < 14:
 
             if not app_data.empty:
 
-                values = [
+                                values = [
                     app_data.iloc[0][metric + "_Normalized"]
                     for metric in radar_metrics
                 ]
 
                 fig_radar.add_trace(
                     go.Scatterpolar(
+                        line=dict(
+                            color="#007BA7" if app_type == "Free" else "#FF2D95",
+                            width=3
+                        ),
+                        fillcolor=(
+                            "rgba(0,123,167,0.25)"
+                            if app_type == "Free"
+                            else "rgba(255,45,149,0.25)"
+                        ),
                         r=values + [values[0]],
                         theta=radar_metrics + [radar_metrics[0]],
                         fill="toself",
@@ -1228,16 +1251,25 @@ if 13 <= now.hour < 14:
                 )
 
         fig_radar.update_layout(
+            paper_bgcolor="#0A0A0A",
+            plot_bgcolor="#0A0A0A",
+            font=dict(color="#FFFFFF"),
             polar=dict(
+                bgcolor="#0A0A0A",
                 radialaxis=dict(
                     visible=True,
-                    range=[0, 100]
+                    range=[0, 100],
+                    color="#FFFFFF",
+                    gridcolor="#007BA7"
+                ),
+                angularaxis=dict(
+                    color="#FFFFFF",
+                    gridcolor="#007BA7"
                 )
             ),
             title=f"Free vs Paid: {selected_radar_category}",
             showlegend=True
         )
-
         st.plotly_chart(
             fig_radar,
             use_container_width=True
@@ -2001,7 +2033,7 @@ if 17 <= hexbin_now.hour < 19:
             go.Histogram(
                 y=hexbin_df["Rating"],
                 marker=dict(
-                    color="lightgreen"
+                    color="#FF2D95"
                 ),
                 name="Rating Distribution",
                 showlegend=False,
@@ -2438,13 +2470,18 @@ if 16 <= stream_now.hour < 18:
 
         fig_stream = go.Figure()
 
-        stream_colors = px.colors.qualitative.Set2
-
-        if stream_mode in [
-            "Monthly Installs",
-            "Cumulative Installs"
-        ]:
-
+        stream_colors = [
+            "#007BA7",
+            "#FF2D95",
+            "#2C9AB7",
+            "#FF70B7",
+            "#005F7F",
+            "#C21870",
+            "#58B8D2",
+            "#FF9ACD",
+            "#164E63",
+            "#9E1B62"
+        ]
             # Monthly installs use a centered streamgraph.
             # Cumulative installs use a zero-based stacked area.
 
@@ -2550,7 +2587,7 @@ if 16 <= stream_now.hour < 18:
                             y=anomaly_y,
                             mode="markers+text",
                             marker=dict(
-                                color="red",
+                                color="#FF2D95",
                                 size=13,
                                 symbol="diamond",
                                 line=dict(
@@ -2701,7 +2738,10 @@ if 16 <= stream_now.hour < 18:
             xaxis_title="Month",
             yaxis_title=y_axis_title,
             height=700,
-            template="plotly_white",
+            template="plotly_dark",
+            paper_bgcolor="#0A0A0A",
+            plot_bgcolor="#0A0A0A",
+            font=dict(color="#FFFFFF"),
             hovermode="x unified",
             showlegend=True,
             legend=dict(
