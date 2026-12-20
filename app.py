@@ -119,6 +119,22 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
+st.markdown("""
+<div style="
+    background: linear-gradient(120deg, #0A0A0A, #007BA7);
+    padding: 28px;
+    border-radius: 16px;
+    border: 2px solid #FF2D95;
+    margin-bottom: 25px;
+">
+    <h1 style="color: #FF2D95; margin: 0;">
+        GOOGLE PLAY ANALYTICS
+    </h1>
+    <p style="color: #FFFFFF; font-size: 16px; margin: 8px 0 0;">
+        App Performance | Ratings | Installs | Market Insights
+    </p>
+</div>
+""", unsafe_allow_html=True)
 # Load project files
 category_data = pd.read_csv(
     "category_performance.csv", index_col=0
