@@ -1219,7 +1219,7 @@ if 13 <= now.hour < 14:
 
         fig_radar = go.Figure()
 
-        for app_type in ["Free", "Paid"]:
+                for app_type in ["Free", "Paid"]:
 
             app_data = radar_plot_data[
                 radar_plot_data["Type"] == app_type
@@ -1227,7 +1227,7 @@ if 13 <= now.hour < 14:
 
             if not app_data.empty:
 
-                                values = [
+                values = [
                     app_data.iloc[0][metric + "_Normalized"]
                     for metric in radar_metrics
                 ]
@@ -1270,6 +1270,7 @@ if 13 <= now.hour < 14:
             title=f"Free vs Paid: {selected_radar_category}",
             showlegend=True
         )
+
         st.plotly_chart(
             fig_radar,
             use_container_width=True
@@ -1283,7 +1284,6 @@ if 13 <= now.hour < 14:
             f"Better Performing App Type: {best_app['Type']} "
             f"(Score: {best_app['Performance_Score']:.2f})"
         )
-
     else:
         st.warning("No data available for this selection.")
 
