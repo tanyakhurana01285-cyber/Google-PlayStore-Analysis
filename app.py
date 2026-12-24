@@ -1577,6 +1577,8 @@ if 18 <= now.hour < 21:
 
         actual_lookup = actual_data.set_index("Month")
         forecast_lookup = forecast_data.set_index("Month")
+        st.write("Forecast dataframe columns:", forecast_data.columns.tolist())
+        st.write("Forecast dataframe values:", forecast_data.to_dict("records"))
         st.write("Forecast lookup:", forecast_lookup)
         st.write("Forecast months:", forecast_lookup.index.tolist())
         st.write("All months:", all_months)
