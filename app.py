@@ -1347,11 +1347,13 @@ if 18 <= now.hour < 21:
     calendar_df["Rating"] = pd.to_numeric(
         calendar_df["Rating"], errors="coerce"
     )
-
+    
     calendar_df["Reviews"] = pd.to_numeric(
-        calendar_df["Reviews"], errors="coerce"
+        calendar_df["Reviews"].astype(str)
+        .str.replace(",", "", regex=False),
+        errors="coerce"
     )
-
+    
     calendar_df["Installs"] = pd.to_numeric(
         calendar_df["Installs"].astype(str)
         .str.replace(",", "", regex=False)
