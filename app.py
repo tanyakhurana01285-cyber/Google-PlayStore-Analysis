@@ -1430,15 +1430,6 @@ if 18 <= now.hour < 21:
         selected_calendar_df = calendar_df[
         calendar_df["Category"] == selected_calendar_category
         ].copy()
-        st.write("DEBUG - Selected category rows:", len(selected_calendar_df))
-
-        st.write("DEBUG - Installs valid:", selected_calendar_df["Installs"].notna().sum())
-        st.write("DEBUG - Reviews valid:", selected_calendar_df["Reviews"].notna().sum())
-        
-        st.write("DEBUG - Installs sample:", selected_calendar_df["Installs"].head(10).tolist())
-        st.write("DEBUG - Reviews sample:", selected_calendar_df["Reviews"].head(10).tolist())
-        
-        st.write("DEBUG - Data types:", selected_calendar_df[["Installs", "Reviews"]].dtypes)
 
         st.write("Apps in selected category:", len(selected_calendar_df))
         # Check selected category data
@@ -1495,8 +1486,7 @@ if 18 <= now.hour < 21:
         history_reviews = (
             monthly_data["Reviews"].astype(float).tolist()
         )
-        st.write("DEBUG - Historical Installs:", history_installs)
-        st.write("DEBUG - Historical Reviews:", history_reviews)
+        
 
         forecast_rows = []
 
@@ -1558,9 +1548,7 @@ if 18 <= now.hour < 21:
             history_reviews.append(next_reviews)
 
         forecast_df = pd.DataFrame(forecast_rows)
-        st.write("DEBUG - Forecast rows:", forecast_rows)
-        st.write("DEBUG - Forecast dataframe:", forecast_df)
-        st.write("DEBUG - Forecast data types:", forecast_df.dtypes)
+        
         st.write("Forecast Debug:", forecast_df[
             ["Month", "Installs", "Growth", "Rolling Average", "Reviews"]
         ])
@@ -1590,15 +1578,11 @@ if 18 <= now.hour < 21:
         forecast_lookup = forecast_data.set_index("Month")
 
         actual_values = []
-        st.write("DEBUG - All months:", all_months)
-        st.write("DEBUG - Forecast values:", forecast_values)
-        st.write("DEBUG - Forecast customdata:", forecast_customdata)
+        
         forecast_values = []
         actual_customdata = []
         forecast_customdata = []
-        st.write("DEBUG - All months:", all_months)
-        st.write("DEBUG - Forecast lookup:", forecast_lookup)
-        st.write("DEBUG - Forecast customdata:", forecast_customdata)
+        
 
         for month in all_months:
             if month in actual_lookup.index:
@@ -1610,9 +1594,7 @@ if 18 <= now.hour < 21:
                     row["Reviews"],
                     row["Status"]
                 ])
-                st.write("DEBUG - All months:", all_months)
-                st.write("DEBUG - Forecast values:", forecast_values)
-                st.write("DEBUG - Forecast customdata:", forecast_customdata)
+               
             else:
                 actual_values.append(None)
                 actual_customdata.append([None, None, None, None])
