@@ -1600,6 +1600,8 @@ if 18 <= now.hour < 21:
                 ])
                 st.write("Forecast customdata:", forecast_customdata)
                 st.write("Forecast customdata length:", len(forecast_customdata))
+                st.write("FINAL Forecast customdata:", forecast_customdata)
+                st.write("FINAL length:", len(forecast_customdata))
                
             else:
                 actual_values.append(None)
