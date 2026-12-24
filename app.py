@@ -1541,6 +1541,9 @@ if 18 <= now.hour < 21:
             history_reviews.append(next_reviews)
 
         forecast_df = pd.DataFrame(forecast_rows)
+        st.write("Forecast Debug:", forecast_df[
+            ["Month", "Installs", "Growth", "Rolling Average", "Reviews"]
+        ])
         combined_data = pd.concat(
             [monthly_data, forecast_df],
             ignore_index=True
