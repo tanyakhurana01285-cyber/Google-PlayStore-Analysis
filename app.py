@@ -1666,7 +1666,11 @@ if 18 <= now.hour < 21:
             height=400,
             margin=dict(l=80, r=40, t=70, b=100)
         )
-
+        st.plotly_chart(
+            fig_calendar,
+            use_container_width=True,
+            key="monthly_calendar_heatmap"
+        )
     else:
         st.warning("No eligible apps found for the selected filters.")
 
