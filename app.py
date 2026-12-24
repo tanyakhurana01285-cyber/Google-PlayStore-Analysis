@@ -1590,6 +1590,9 @@ if 18 <= now.hour < 21:
         forecast_lookup = forecast_data.set_index("Month")
 
         actual_values = []
+        st.write("DEBUG - All months:", all_months)
+        st.write("DEBUG - Forecast values:", forecast_values)
+        st.write("DEBUG - Forecast customdata:", forecast_customdata)
         forecast_values = []
         actual_customdata = []
         forecast_customdata = []
