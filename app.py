@@ -1521,25 +1521,53 @@ if 18 <= now.hour < 21:
             combined_data["Status"] == "Forecast"
         ]
 
-        # Create heatmap
+        
+        # Create heatmap with a shared month axis
         fig_calendar = go.Figure()
+
+        all_months = combined_data["Month"].tolist()
+
+        actual_lookup = actual_data.set_index("Month")
+        forecast_lookup = forecast_data.set_index("Month")
+
+        actual_values = []
+        forecast_values = []
+        actual_customdata = []
+        forecast_customdata = []
+
+        for month in all_months:
+            if month in actual_lookup.index:
+                row = actual_lookup.loc[month]
+                actual_values.append(float(row["Installs"]))
+                actual_customdata.append([
+                    row["Growth"],
+                    row["Rolling Average"],
+                    row["Reviews"],
+                    row["Status"]
+                ])
+            else:
+                actual_values.append(None)
+                actual_customdata.append([None, None, None, None])
+
+            if month in forecast_lookup.index:
+                row = forecast_lookup.loc[month]
+                forecast_values.append(float(row["Installs"]))
+                forecast_customdata.append([
+                    row["Growth"],
+                    row["Rolling Average"],
+                    row["Reviews"],
+                    row["Status"]
+                ])
+            else:
+                forecast_values.append(None)
+                forecast_customdata.append([None, None, None, None])
 
         # Actual values
         fig_calendar.add_trace(go.Heatmap(
-            x=actual_data["Month"],
+            x=all_months,
             y=["Actual"],
-            z=[actual_data["Installs"].tolist()],
-            customdata=actual_data[
-                ["Growth", "Rolling Average", "Reviews", "Status"]
-            ].to_numpy().reshape(1, -1, 4),
-            hovertemplate=(
-                "<b>Month:</b> %{x}<br>"
-                "<b>Installs:</b> %{z:,.0f}<br>"
-                "<b>Growth:</b> %{customdata[0]:.2f}%<br>"
-                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
-                "<b>Reviews:</b> %{customdata[2]}<br>"
-                "<b>Status:</b> %{customdata[3]}<extra></extra>"
-            ),
+            z=[actual_values],
+            customdata=[actual_customdata],
             colorscale=[
                 [0, "#0A0A0A"],
                 [0.5, "#007BA7"],
@@ -1547,8 +1575,40 @@ if 18 <= now.hour < 21:
             ],
             name="Actual",
             showscale=True,
-            colorbar=dict(title="Installs")
+            colorbar=dict(title="Installs"),
+            hovertemplate=(
+                "<b>Month:</b> %{x}<br>"
+                "<b>Installs:</b> %{z:,.0f}<br>"
+                "<b>Growth:</b> %{customdata[0]}<br>"
+                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
+                "<b>Reviews:</b> %{customdata[2]}<br>"
+                "<b>Status:</b> %{customdata[3]}<extra></extra>"
+            )
         ))
+
+        # Forecast values
+        fig_calendar.add_trace(go.Heatmap(
+            x=all_months,
+            y=["Forecast"],
+            z=[forecast_values],
+            customdata=[forecast_customdata],
+            colorscale=[
+                [0, "#0A0A0A"],
+                [0.5, "#FF2D95"],
+                [1, "#FF9ACD"]
+            ],
+            name="Forecast",
+            showscale=False,
+            hovertemplate=(
+                "<b>Month:</b> %{x}<br>"
+                "<b>Installs:</b> %{z:,.0f}<br>"
+                "<b>Growth:</b> %{customdata[0]}<br>"
+                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
+                "<b>Reviews:</b> %{customdata[2]}<br>"
+                "<b>Status:</b> %{customdata[3]}<extra></extra>"
+            )
+        ))
+
         # Highlight months with growth above 20%
         high_growth_data = actual_data[
             actual_data["Growth"] > 20
@@ -1571,31 +1631,8 @@ if 18 <= now.hour < 21:
                 "Growth exceeded 20%<extra></extra>"
             )
         ))
-        # Forecast values
-        fig_calendar.add_trace(go.Heatmap(
-            x=forecast_data["Month"],
-            y=["Forecast"],
-            z=[forecast_data["Installs"].tolist()],
-            customdata=forecast_data[
-                ["Growth", "Rolling Average", "Reviews", "Status"]
-            ].to_numpy().reshape(1, -1, 4),
-            hovertemplate=(
-                "<b>Month:</b> %{x}<br>"
-                "<b>Installs:</b> %{z:,.0f}<br>"
-                "<b>Growth:</b> %{customdata[0]}<br>"
-                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
-                "<b>Reviews:</b> %{customdata[2]}<br>"
-                "<b>Status:</b> %{customdata[3]}<extra></extra>"
-            ),
-            colorscale=[
-                [0, "#0A0A0A"],
-                [0.5, "#FF2D95"],
-                [1, "#FF9ACD"]
-            ],
-            name="Forecast",
-            showscale=False
-        ))
 
+        
         # Category translations
         category_translations = {
             "BEAUTY": "सुंदरता",
