@@ -1594,6 +1594,8 @@ if 18 <= now.hour < 21:
                     row["Reviews"],
                     row["Status"]
                 ])
+                st.write("Forecast customdata:", forecast_customdata)
+                st.write("Forecast customdata length:", len(forecast_customdata))
                
             else:
                 actual_values.append(None)
