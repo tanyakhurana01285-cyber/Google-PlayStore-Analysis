@@ -1433,6 +1433,8 @@ if 18 <= now.hour < 21:
         # Monthly app update activity
         monthly_data = (
             selected_calendar_df.groupby("Month")
+            st.write("Selected calendar rows:", len(selected_calendar_df))
+            st.write("Selected calendar data:", selected_calendar_df.head())
             .agg(
                 Installs=("Installs", "sum"),
                 Reviews=("Reviews", "sum")
