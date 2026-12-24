@@ -1466,45 +1466,81 @@ if 18 <= now.hour < 21:
             monthly_data[monthly_data["High Growth"]]["Month"].tolist()
         )
 
+        
         # Generate rolling three-month moving-average forecast
-        monthly_data = monthly_data.sort_values("Month").reset_index(drop=True)
+        monthly_data = monthly_data.sort_values(
+            "Month"
+        ).reset_index(drop=True)
 
-        # Prepare historical installs for forecasting
-        history = (
-            monthly_data["Installs"]
-            .dropna()
-            .astype(float)
-            .tolist()
+        # Prepare historical installs and reviews
+        history_installs = (
+            monthly_data["Installs"].astype(float).tolist()
         )
 
-        forecast_values = []
+        history_reviews = (
+            monthly_data["Reviews"].astype(float).tolist()
+        )
 
-        for _ in range(3):
-            recent_values = history[-3:]
-            next_forecast = sum(recent_values) / len(recent_values)
-
-            forecast_values.append(next_forecast)
-            history.append(next_forecast)
+        forecast_rows = []
 
         last_month = pd.Period(
-            monthly_data["Month"].max(), freq="M"
+            monthly_data["Month"].max(),
+            freq="M"
         )
+
         forecast_months = pd.period_range(
             start=last_month + 1,
             periods=3,
             freq="M"
         )
 
-        forecast_df = pd.DataFrame({
-            "Month": forecast_months.astype(str),
-            "Installs": forecast_values,
-            "Reviews": [None] * 3,
-            "Growth": [None] * 3,
-            "Rolling Average": forecast_values,
-            "High Growth": [False] * 3,
-            "Status": ["Forecast"] * 3
-        })
+        # Generate three forecast months
+        for forecast_month in forecast_months:
 
+            # Forecast installs using the previous three months
+            recent_installs = history_installs[-3:]
+
+            next_forecast = (
+                sum(recent_installs) / len(recent_installs)
+            )
+
+            # Forecast reviews using the previous three months
+            recent_reviews = history_reviews[-3:]
+
+            next_reviews = (
+                sum(recent_reviews) / len(recent_reviews)
+            )
+
+            # Calculate forecast month-over-month growth
+            previous_installs = history_installs[-1]
+
+            next_growth = (
+                (next_forecast - previous_installs)
+                / previous_installs * 100
+                if previous_installs > 0 else 0
+            )
+
+            # Calculate rolling average including forecast month
+            next_rolling_average = (
+                sum(history_installs[-2:] + [next_forecast])
+                / len(history_installs[-2:] + [next_forecast])
+            )
+
+            forecast_rows.append({
+                "Month": str(forecast_month),
+                "Installs": next_forecast,
+                "Reviews": next_reviews,
+                "Growth": next_growth,
+                "Rolling Average": next_rolling_average,
+                "High Growth": next_growth > 20,
+                "Status": "Forecast"
+            })
+
+            # Add forecast values to history for next iteration
+            history_installs.append(next_forecast)
+            history_reviews.append(next_reviews)
+
+        forecast_df = pd.DataFrame(forecast_rows)
         combined_data = pd.concat(
             [monthly_data, forecast_df],
             ignore_index=True
