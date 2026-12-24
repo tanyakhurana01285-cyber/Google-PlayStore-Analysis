@@ -1650,15 +1650,21 @@ if 18 <= now.hour < 21:
             plot_bgcolor="#0A0A0A",
             font=dict(color="#FFFFFF"),
             title=f"Monthly App Update Activity - {translated_category}",
-            xaxis_title="Month",
-            yaxis_title="Data Type",
-            height=350
-        )
-        
-        st.plotly_chart(
-            fig_calendar,
-            use_container_width=True,
-            key="monthly_calendar_heatmap"
+            xaxis=dict(
+                title="Month",
+                type="category",
+                categoryorder="array",
+                categoryarray=all_months,
+                tickangle=-45
+            ),
+            yaxis=dict(
+                title="Data Type",
+                type="category",
+                categoryorder="array",
+                categoryarray=["Actual", "Forecast"]
+            ),
+            height=400,
+            margin=dict(l=80, r=40, t=70, b=100)
         )
 
     else:
