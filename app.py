@@ -1567,7 +1567,8 @@ if 18 <= now.hour < 21:
         forecast_data = combined_data[
             combined_data["Status"] == "Forecast"
         ]
-
+        st.write("Forecast rows:", len(forecast_data))
+        st.write("Forecast dataframe:", forecast_data)
         
         # Create heatmap with a shared month axis
         fig_calendar = go.Figure()
