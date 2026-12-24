@@ -1605,7 +1605,7 @@ if 18 <= now.hour < 21:
                 "<b>Growth:</b> %{customdata[0]}<br>"
                 "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
                 "<b>Reviews:</b> %{customdata[2]}<br>"
-                "<b>Status:</b> %{customdata[3]}<extra></extra>"
+                "<b>Status:</b> Forecast<extra></extra>"
             )
         ))
 
