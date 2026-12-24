@@ -1430,6 +1430,15 @@ if 18 <= now.hour < 21:
         selected_calendar_df = calendar_df[
         calendar_df["Category"] == selected_calendar_category
         ].copy()
+        st.write("DEBUG - Selected category rows:", len(selected_calendar_df))
+
+        st.write("DEBUG - Installs valid:", selected_calendar_df["Installs"].notna().sum())
+        st.write("DEBUG - Reviews valid:", selected_calendar_df["Reviews"].notna().sum())
+        
+        st.write("DEBUG - Installs sample:", selected_calendar_df["Installs"].head(10).tolist())
+        st.write("DEBUG - Reviews sample:", selected_calendar_df["Reviews"].head(10).tolist())
+        
+        st.write("DEBUG - Data types:", selected_calendar_df[["Installs", "Reviews"]].dtypes)
 
         st.write("Apps in selected category:", len(selected_calendar_df))
         # Check selected category data
@@ -1549,6 +1558,9 @@ if 18 <= now.hour < 21:
             history_reviews.append(next_reviews)
 
         forecast_df = pd.DataFrame(forecast_rows)
+        st.write("DEBUG - Forecast rows:", forecast_rows)
+        st.write("DEBUG - Forecast dataframe:", forecast_df)
+        st.write("DEBUG - Forecast data types:", forecast_df.dtypes)
         st.write("Forecast Debug:", forecast_df[
             ["Month", "Installs", "Growth", "Rolling Average", "Reviews"]
         ])
