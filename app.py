@@ -1603,10 +1603,10 @@ if 18 <= now.hour < 21:
                 "<b>Month:</b> %{x}<br>"
                 "<b>Installs:</b> %{z:,.0f}<br>"
                 "<b>Growth:</b> %{customdata[0]}<br>"
-                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
+                "<b>Rolling Average:</b> %{customdata[1]}<br>"
                 "<b>Reviews:</b> %{customdata[2]}<br>"
                 "<b>Status:</b> Forecast<extra></extra>"
-            )
+            )        
         ))
 
         # Highlight months with growth above 20%
