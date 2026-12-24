@@ -1604,7 +1604,22 @@ if 18 <= now.hour < 21:
                 st.write("Forecast customdata length:", len(forecast_customdata))
                 st.write("FINAL Forecast customdata:", forecast_customdata)
                 st.write("FINAL length:", len(forecast_customdata))
-               
+                
+               # Align forecast data with the shared month axis
+                forecast_aligned = forecast_lookup.reindex(all_months)
+                
+                forecast_values = forecast_aligned["Installs"].tolist()
+                
+                forecast_customdata = (
+                    forecast_aligned[
+                        ["Growth", "Rolling Average", "Reviews", "Status"]
+                    ]
+                    .astype(object)
+                    .where(pd.notna(forecast_aligned[
+                        ["Growth", "Rolling Average", "Reviews", "Status"]
+                    ]), None)
+                    .values.tolist()
+                )
             else:
                 actual_values.append(None)
                 actual_customdata.append([None, None, None, None])
