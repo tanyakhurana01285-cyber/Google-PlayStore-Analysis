@@ -1480,6 +1480,8 @@ if 18 <= now.hour < 21:
         history_reviews = (
             monthly_data["Reviews"].astype(float).tolist()
         )
+        st.write("DEBUG - Historical Installs:", history_installs)
+        st.write("DEBUG - Historical Reviews:", history_reviews)
 
         forecast_rows = []
 
