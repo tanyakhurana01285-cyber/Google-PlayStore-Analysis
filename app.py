@@ -388,8 +388,6 @@ if 15 <= now.hour < 17:
         else:
             display_labels.append(category)
 
-    display_data.index = display_labels
-
     # Hierarchical clustering based on normalized metrics
     cluster_linkage = linkage(
         normalized_cluster_metrics[cluster_metrics],
@@ -409,11 +407,25 @@ if 15 <= now.hour < 17:
         annot=True,
         fmt=".2f",
         linewidths=0.5,
+        tree_kws={"colors": "#FFFFFF", "linewidths": 1.5},
         figsize=(14, 9)
     )
 
     graph.fig.patch.set_facecolor("#0A0A0A")
     graph.ax_heatmap.set_facecolor("#0A0A0A")
+    row_labels = graph.ax_heatmap.get_yticklabels()
+    graph.ax_heatmap.set_yticklabels(
+        [
+            f"{i + 1}. {label.get_text()}"
+            for i, label in enumerate(row_labels)
+        ],
+        color="#FFFFFF",
+        rotation=0
+    )
+    graph.cax.tick_params(
+        colors="#FFFFFF",
+        labelsize=10
+    )
 
     graph.fig.suptitle(
     "Top 10 App Categories – Performance Heatmap",
