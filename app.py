@@ -1610,6 +1610,9 @@ if 18 <= now.hour < 21:
                     row["Reviews"],
                     row["Status"]
                 ])
+                st.write("DEBUG - All months:", all_months)
+                st.write("DEBUG - Forecast values:", forecast_values)
+                st.write("DEBUG - Forecast customdata:", forecast_customdata)
             else:
                 actual_values.append(None)
                 actual_customdata.append([None, None, None, None])
