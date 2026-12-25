@@ -457,7 +457,12 @@ if 15 <= now.hour < 17:
         [f"{tick:.1f}" for tick in graph.cax.get_yticks()],
         color="#FFFFFF"
     )
-
+    if choice == "Raw Data":
+        graph.cax.yaxis.set_major_formatter(
+            plt.FuncFormatter(
+                lambda x, pos: f"{x:.1e}"
+            )
+        )
     graph.fig.suptitle(
         "Top 10 App Categories – Performance Heatmap",
         y=1.02,
