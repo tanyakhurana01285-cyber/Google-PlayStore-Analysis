@@ -1466,12 +1466,8 @@ if 18 <= now.hour < 21:
         selected_calendar_df = calendar_df[
         calendar_df["Category"] == selected_calendar_category
         ].copy()
-
-        st.write("Apps in selected category:", len(selected_calendar_df))
+        
         # Check selected category data
-        st.write("Selected calendar rows:", len(selected_calendar_df))
-        st.write("Selected calendar data:", selected_calendar_df.head())
-
         # Monthly app update activity
         monthly_data = (
             selected_calendar_df.groupby("Month")
@@ -1584,6 +1580,9 @@ if 18 <= now.hour < 21:
             history_reviews.append(next_reviews)
 
         forecast_df = pd.DataFrame(forecast_rows)
+        st.write("Forecast Growth:", forecast_df["Growth"].tolist())
+        st.write("Forecast Rolling Average:", forecast_df["Rolling Average"].tolist())
+        st.write("Forecast Reviews:", forecast_df["Reviews"].tolist())
         
         st.write("Forecast Debug:", forecast_df[
             ["Month", "Installs", "Growth", "Rolling Average", "Reviews"]
@@ -1593,7 +1592,6 @@ if 18 <= now.hour < 21:
             ignore_index=True
         )
 
-        st.write("Actual and forecast data:", combined_data)
 
         # Separate actual and forecast values
         actual_data = combined_data[
@@ -1613,12 +1611,6 @@ if 18 <= now.hour < 21:
 
         actual_lookup = actual_data.set_index("Month")
         forecast_lookup = forecast_data.set_index("Month")
-        st.write("Forecast dataframe columns:", forecast_data.columns.tolist())
-        st.write("Forecast dataframe values:", forecast_data.to_dict("records"))
-        st.write("Forecast lookup:", forecast_lookup)
-        st.write("Forecast months:", forecast_lookup.index.tolist())
-        st.write("All months:", all_months)
-
         actual_values = []
         
         forecast_values = []
@@ -1688,9 +1680,6 @@ if 18 <= now.hour < 21:
             )
         ))
         
-        st.write("Forecast values:", forecast_values)
-        st.write("Forecast customdata:", forecast_customdata)
-        st.write("Forecast shape:", np.array(forecast_customdata, dtype=object).shape)
 
         # Forecast values
         fig_calendar.add_trace(go.Heatmap(
