@@ -1447,8 +1447,6 @@ if 18 <= now.hour < 21:
             .index.tolist()
         )
 
-        st.write("Top 5 Categories:", top5_calendar_categories)
-
         # Category selector
         category_translations = {
             "BEAUTY": "सुंदरता",
@@ -1496,14 +1494,6 @@ if 18 <= now.hour < 21:
         )
 
         monthly_data["Status"] = "Actual"
-
-        st.write("Monthly data:", monthly_data)
-
-        st.write(
-            "Months with growth above 20%:",
-            monthly_data[monthly_data["High Growth"]]["Month"].tolist()
-        )
-
         
         # Generate rolling three-month moving-average forecast
         monthly_data = monthly_data.sort_values(
@@ -1652,6 +1642,9 @@ if 18 <= now.hour < 21:
                 forecast_customdata.append([None, None, None, None])
     # Actual values
         fig_calendar.add_trace(go.Heatmap(
+        st.write("Forecast customdata array:", np.array(forecast_customdata, dtype=object))
+        st.write("Forecast customdata shape:", np.array(forecast_customdata, dtype=object).shape)
+        st.write("Forecast first month:", forecast_customdata[0])    
             x=all_months,
             y=["Actual"],
             z=[actual_values],
