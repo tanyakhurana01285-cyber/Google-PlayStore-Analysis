@@ -1660,7 +1660,10 @@ if 18 <= now.hour < 21:
                 "<b>Status:</b> %{customdata[3]}<extra></extra>"
             )
         ))
-
+        
+        st.write("Forecast values:", forecast_values)
+        st.write("Forecast customdata:", forecast_customdata)
+        st.write("Forecast shape:", np.array(forecast_customdata, dtype=object).shape)
         # Forecast values
         fig_calendar.add_trace(go.Heatmap(
             x=all_months,
