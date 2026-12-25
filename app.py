@@ -1667,9 +1667,6 @@ if 18 <= now.hour < 21:
 
         # Forecast values
         fig_calendar.add_trace(go.Heatmap(
-        st.write("Forecast customdata array:", np.array(forecast_customdata, dtype=object))
-        st.write("Forecast customdata shape:", np.array(forecast_customdata, dtype=object).shape)
-        st.write("Forecast first month:", forecast_customdata[0])
             x=all_months,
             y=["Forecast"],
             z=[forecast_values],
