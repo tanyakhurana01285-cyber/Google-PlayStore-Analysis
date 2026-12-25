@@ -414,7 +414,6 @@ if 15 <= now.hour < 17:
         figsize=(16, 10),
         cbar_kws={
             "label": "Performance Score",
-            "ticks": [-1, 0, 1]
         }
     )
 
