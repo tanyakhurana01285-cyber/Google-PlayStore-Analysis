@@ -1623,46 +1623,38 @@ if 18 <= now.hour < 21:
         
         forecast_values = []
         actual_customdata = []
-        forecast_customdata = []
+        # Initialize aligned data
+        actual_values = []
+        actual_customdata = []
         
+        forecast_values = []
+        forecast_customdata = []
 
+        # Align Actual and Forecast data with the shared month axis
         for month in all_months:
+
+            # Actual data
             if month in actual_lookup.index:
                 row = actual_lookup.loc[month]
+
                 actual_values.append(float(row["Installs"]))
+
                 actual_customdata.append([
                     row["Growth"],
                     row["Rolling Average"],
                     row["Reviews"],
                     row["Status"]
                 ])
-                st.write("Forecast customdata:", forecast_customdata)
-                st.write("Forecast customdata length:", len(forecast_customdata))
-                st.write("FINAL Forecast customdata:", forecast_customdata)
-                st.write("FINAL length:", len(forecast_customdata))
-                
-               # Align forecast data with the shared month axis
-                forecast_aligned = forecast_lookup.reindex(all_months)
-                
-                forecast_values = forecast_aligned["Installs"].tolist()
-                
-                forecast_customdata = (
-                    forecast_aligned[
-                        ["Growth", "Rolling Average", "Reviews", "Status"]
-                    ]
-                    .astype(object)
-                    .where(pd.notna(forecast_aligned[
-                        ["Growth", "Rolling Average", "Reviews", "Status"]
-                    ]), None)
-                    .values.tolist()
-                )
             else:
                 actual_values.append(None)
                 actual_customdata.append([None, None, None, None])
 
+            # Forecast data
             if month in forecast_lookup.index:
                 row = forecast_lookup.loc[month]
+
                 forecast_values.append(float(row["Installs"]))
+
                 forecast_customdata.append([
                     row["Growth"],
                     row["Rolling Average"],
@@ -1672,13 +1664,12 @@ if 18 <= now.hour < 21:
             else:
                 forecast_values.append(None)
                 forecast_customdata.append([None, None, None, None])
-
-        # Actual values
+    # Actual values
         fig_calendar.add_trace(go.Heatmap(
             x=all_months,
             y=["Actual"],
             z=[actual_values],
-            customdata=[forecast_customdata],
+            customdata=[actual_customdata],
             colorscale=[
                 [0, "#0A0A0A"],
                 [0.5, "#007BA7"],
@@ -1700,6 +1691,7 @@ if 18 <= now.hour < 21:
         st.write("Forecast values:", forecast_values)
         st.write("Forecast customdata:", forecast_customdata)
         st.write("Forecast shape:", np.array(forecast_customdata, dtype=object).shape)
+
         # Forecast values
         fig_calendar.add_trace(go.Heatmap(
             x=all_months,
