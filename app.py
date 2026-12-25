@@ -1697,7 +1697,7 @@ if 18 <= now.hour < 21:
             x=all_months,
             y=["Forecast"],
             z=[forecast_values],
-            customdata=[forecast_customdata],
+            customdata=np.array(forecast_customdata, dtype=object).reshape(1, len(all_months), 4),
             colorscale=[
                 [0, "#0A0A0A"],
                 [0.5, "#FF2D95"],
