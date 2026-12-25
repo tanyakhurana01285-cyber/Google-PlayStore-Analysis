@@ -405,6 +405,7 @@ if 15 <= now.hour < 17:
         as_cmap=True
         ),
         annot=True,
+        annot_kws={"size": 10, "color": "#FFFFFF"},
         fmt=".2f",
         linewidths=0.5,
         tree_kws={
@@ -432,13 +433,13 @@ if 15 <= now.hour < 17:
         ],
         color="#FFFFFF",
         rotation=0,
-        fontsize=9
+        fontsize=12
     )
     
     graph.ax_heatmap.tick_params(
         axis="y",
         colors="#FFFFFF",
-        labelsize=9,
+        labelsize=12,
         length=0
     )
     graph.cax.tick_params(
@@ -458,11 +459,12 @@ if 15 <= now.hour < 17:
     )
 
     graph.fig.suptitle(
-    "Top 10 App Categories – Performance Heatmap",
-    y=1.02,
-    color="#FFFFFF"
+        "Top 10 App Categories – Performance Heatmap",
+        y=1.02,
+        color="#FFFFFF",
+        fontsize=16,
+        fontweight="bold"
     )
-
     st.pyplot(graph.fig)
     plt.close(graph.fig)
 
