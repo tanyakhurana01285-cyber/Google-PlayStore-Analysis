@@ -406,7 +406,7 @@ if 15 <= now.hour < 17:
         ),
         annot=True,
         annot_kws={"size": 10, "color": "#FFFFFF"},
-        fmt=".2f" if choice == "Normalized Data" else ".2g",
+        fmt=".2f" if choice == "Normalized Data" else ",.0f",
         linewidths=0.5,
         tree_kws={
             "colors": "#00BFFF",
