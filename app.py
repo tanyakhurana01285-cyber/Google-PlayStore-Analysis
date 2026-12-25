@@ -1580,10 +1580,6 @@ if 18 <= now.hour < 21:
             history_reviews.append(next_reviews)
 
         forecast_df = pd.DataFrame(forecast_rows)
-        st.write("Forecast Growth:", forecast_df["Growth"].tolist())
-        st.write("Forecast Rolling Average:", forecast_df["Rolling Average"].tolist())
-        st.write("Forecast Reviews:", forecast_df["Reviews"].tolist())
-        
         st.write("Forecast Debug:", forecast_df[
             ["Month", "Installs", "Growth", "Rolling Average", "Reviews"]
         ])
@@ -1601,8 +1597,6 @@ if 18 <= now.hour < 21:
         forecast_data = combined_data[
             combined_data["Status"] == "Forecast"
         ]
-        st.write("Forecast rows:", len(forecast_data))
-        st.write("Forecast dataframe:", forecast_data)
         
         # Create heatmap with a shared month axis
         fig_calendar = go.Figure()
@@ -1697,9 +1691,9 @@ if 18 <= now.hour < 21:
             hovertemplate=(
                 "<b>Month:</b> %{x}<br>"
                 "<b>Installs:</b> %{z:,.0f}<br>"
-                "<b>Growth:</b> %{customdata[0]:.2f}%<br>"
-                "<b>Rolling Average:</b> %{customdata[1]:,.0f}<br>"
-                "<b>Reviews:</b> %{customdata[2]:,.0f}<br>"
+                "<b>Growth:</b> %{customdata[0][0]:.2f}%<br>"
+                "<b>Rolling Average:</b> %{customdata[0][1]:,.0f}<br>"
+                "<b>Reviews:</b> %{customdata[0][2]:,.0f}<br>"
                 "<b>Status:</b> Forecast<extra></extra>"
             )        
         ))
