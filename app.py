@@ -460,7 +460,12 @@ if 15 <= now.hour < 17:
     if choice == "Raw Data":
         graph.cax.yaxis.set_major_formatter(
             plt.FuncFormatter(
-                lambda x, pos: f"{x:.1e}"
+                if choice == "Raw Data":
+                graph.cax.yaxis.set_major_formatter(
+                    plt.FuncFormatter(
+                        lambda x, pos: f"{x:,.0f}"
+                    )
+                )
             )
         )
     graph.fig.suptitle(
