@@ -1091,7 +1091,6 @@ top5_radar_categories = (
 
 st.subheader("Top 5 Categories by Installs")
 
-st.write(top5_radar_categories)
 # ==========================================
 # STEP 4: CALCULATE PERFORMANCE METRICS
 # ==========================================
