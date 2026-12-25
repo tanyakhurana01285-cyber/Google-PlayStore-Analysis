@@ -450,25 +450,19 @@ if 15 <= now.hour < 17:
         width=1
     )
     
+    
     graph.cax.yaxis.label.set_color("#FFFFFF")
     graph.cax.yaxis.label.set_size(11)
     
-    graph.cax.set_yticklabels(
-        [f"{tick:.1f}" for tick in graph.cax.get_yticks()],
-        color="#FFFFFF"
-    )
     if choice == "Raw Data":
         graph.cax.yaxis.set_major_formatter(
             plt.FuncFormatter(
-                if choice == "Raw Data":
-                graph.cax.yaxis.set_major_formatter(
-                    plt.FuncFormatter(
-                        lambda x, pos: f"{x:,.0f}"
-                    )
-                )
+                lambda x, pos: f"{x:,.0f}"
             )
         )
+    
     graph.fig.suptitle(
+
         "Top 10 App Categories – Performance Heatmap",
         y=1.02,
         color="#FFFFFF",
