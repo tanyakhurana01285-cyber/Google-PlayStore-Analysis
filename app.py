@@ -407,24 +407,55 @@ if 15 <= now.hour < 17:
         annot=True,
         fmt=".2f",
         linewidths=0.5,
-        tree_kws={"colors": "#FFFFFF", "linewidths": 1.5},
-        figsize=(14, 9)
+        tree_kws={
+            "colors": "#00BFFF",
+            "linewidths": 2.0
+        },
+        figsize=(16, 10),
+        cbar_kws={
+            "label": "Performance Score",
+            "ticks": [-1, 0, 1]
+        }
     )
 
     graph.fig.patch.set_facecolor("#0A0A0A")
     graph.ax_heatmap.set_facecolor("#0A0A0A")
-    row_labels = graph.ax_heatmap.get_yticklabels()
+    row_labels = graph.dendrogram_row.reordered_ind
+
+    ordered_categories = [
+        display_labels[i] for i in row_labels
+    ]
+    
     graph.ax_heatmap.set_yticklabels(
         [
-            f"{i + 1}. {label.get_text()}"
-            for i, label in enumerate(row_labels)
+            f"{i + 1}. {category}"
+            for i, category in enumerate(ordered_categories)
         ],
         color="#FFFFFF",
-        rotation=0
+        rotation=0,
+        fontsize=9
+    )
+    
+    graph.ax_heatmap.tick_params(
+        axis="y",
+        colors="#FFFFFF",
+        labelsize=9,
+        length=0
     )
     graph.cax.tick_params(
+        axis="y",
         colors="#FFFFFF",
-        labelsize=10
+        labelsize=11,
+        length=5,
+        width=1
+    )
+    
+    graph.cax.yaxis.label.set_color("#FFFFFF")
+    graph.cax.yaxis.label.set_size(11)
+    
+    graph.cax.set_yticklabels(
+        [f"{tick:.1f}" for tick in graph.cax.get_yticks()],
+        color="#FFFFFF"
     )
 
     graph.fig.suptitle(
